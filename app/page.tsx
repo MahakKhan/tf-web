@@ -255,19 +255,14 @@ export default async function Home() {
       </section>
 
       {/* CTA band */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#f1d28f] via-gold to-[#b98334] py-24 text-center text-navy">
-        <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-white/30 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-navy/25 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/60" />
-        <div className="relative mx-auto max-w-3xl px-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-navy/70"><T>Let&rsquo;s talk</T></p>
-          <h2 className="mt-4 text-4xl md:text-5xl"><T>Ready to Find Your Place in South Florida?</T></h2>
-          <p className="mx-auto mt-4 max-w-xl text-navy/85">Let&rsquo;s talk about your goals. No pressure &mdash; just honest advice from someone who knows the market.</p>
+      <section className="bg-gradient-to-b from-gold-light to-gold py-20 text-center text-navy">
+        <div className="mx-auto max-w-3xl px-5">
+          <h2 className="text-4xl md:text-5xl"><T>Ready to Find Your Place in South Florida?</T></h2>
+          <p className="mt-4 text-navy/80">Let&rsquo;s talk about your goals. No pressure &mdash; just honest advice from someone who knows the market.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="rounded bg-navy px-7 py-3.5 font-semibold text-white shadow-lg hover:bg-navy-soft"><T>Contact Me</T></Link>
-            <a href={site.whatsapp} className="rounded border-2 border-navy px-7 py-3.5 font-semibold hover:bg-navy hover:text-white"><T>Message on WhatsApp</T></a>
+            <Link href="/contact" className="rounded bg-navy px-7 py-3.5 font-semibold text-white hover:bg-navy-soft"><T>Contact Me</T></Link>
+            <a href={site.whatsapp} className="rounded border border-navy px-7 py-3.5 font-semibold hover:bg-navy hover:text-white"><T>Message on WhatsApp</T></a>
           </div>
-          <p className="mt-8 text-sm font-medium text-navy/70"><T>English &amp; Español</T> &nbsp;•&nbsp; <T>Replies within the hour</T> &nbsp;•&nbsp; <T>No obligation</T></p>
         </div>
       </section>
     </>
