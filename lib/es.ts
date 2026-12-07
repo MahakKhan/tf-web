@@ -79,6 +79,7 @@ export const es: Record<string, string> = {
   "Verified Client": "Cliente verificado", "Stay informed": "Manténgase informado", "Be the first to know": "Sea el primero en enterarse",
   "New listings, pre-construction launches and market updates, straight to your inbox.": "Nuevas propiedades, lanzamientos de preconstrucción y novedades del mercado directamente en su correo.",
   "Subscribe": "Suscribirme", "Subscribing…": "Suscribiendo…", "You’re subscribed. Watch your inbox for new listings and market updates.": "Su suscripción está lista. Revise su correo para ver nuevas propiedades y novedades del mercado.",
+  "Let's talk": "Hablemos",
   "Ready to Find Your Place in South Florida?": "¿Listo para encontrar su lugar en el sur de Florida?",
   "Let’s talk about your goals. No pressure — just honest advice from someone who knows the market.": "Hablemos de sus metas. Sin presión: solo consejo honesto de alguien que conoce el mercado.",
   "Contact Me": "Contácteme", "Message on WhatsApp": "Escribir por WhatsApp", "Your email address": "Su correo electrónico",

@@ -255,13 +255,16 @@ export default async function Home() {
       </section>
 
       {/* CTA band */}
-      <section className="bg-gradient-to-b from-gold-light to-gold py-20 text-center text-navy">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-4xl md:text-5xl"><T>Ready to Find Your Place in South Florida?</T></h2>
-          <p className="mt-4 text-navy/80">Let&rsquo;s talk about your goals. No pressure &mdash; just honest advice from someone who knows the market.</p>
+      <section className="relative overflow-hidden bg-navy-deep py-24 text-center text-white">
+        <Image src="/site/hero-bay-view.jpg" alt="" fill sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy/50 to-navy-deep/80" />
+        <div className="relative mx-auto max-w-3xl px-5">
+          <Eyebrow light><T>Let&rsquo;s talk</T></Eyebrow>
+          <h2 className="mt-4 text-4xl md:text-5xl"><T>Ready to Find Your Place in South Florida?</T></h2>
+          <p className="mx-auto mt-4 max-w-xl text-white/80">Let&rsquo;s talk about your goals. No pressure &mdash; just honest advice from someone who knows the market.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="rounded bg-navy px-7 py-3.5 font-semibold text-white hover:bg-navy-soft"><T>Contact Me</T></Link>
-            <a href={site.whatsapp} className="rounded border border-navy px-7 py-3.5 font-semibold hover:bg-navy hover:text-white"><T>Message on WhatsApp</T></a>
+            <Link href="/contact" className="rounded bg-gold px-7 py-3.5 font-semibold text-navy hover:bg-gold-light"><T>Contact Me</T></Link>
+            <a href={site.whatsapp} className="rounded border border-white/60 px-7 py-3.5 font-semibold text-white hover:bg-white hover:text-navy"><T>Message on WhatsApp</T></a>
           </div>
         </div>
       </section>

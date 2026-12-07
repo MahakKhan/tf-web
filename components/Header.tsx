@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SavedLink from "./SavedLink";
+import MobileMenu from "./MobileMenu";
 import { LangToggle } from "@/lib/i18n";
 import { nav, site } from "@/lib/site";
 
@@ -37,19 +38,7 @@ export default function Header() {
           <a href={`tel:${site.tel}`} className="whitespace-nowrap text-sm font-medium hover:text-gold">{site.phone}</a>
           <a href={site.whatsapp} className="whitespace-nowrap rounded bg-gold px-4 py-2.5 text-sm font-semibold text-navy hover:bg-gold-light">Book a Call</a>
         </div>
-        <details className="relative lg:hidden">
-          <summary className="cursor-pointer list-none rounded border border-white/30 px-3 py-2 text-sm">Menu</summary>
-          <div className="absolute right-0 top-12 w-64 border border-[#123566] bg-navy p-3 shadow-xl">
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="block px-3 py-2 hover:bg-gold hover:text-navy">{n.label}</Link>
-            ))}
-            <Link href="/faq" className="block px-3 py-2 hover:bg-gold hover:text-navy">FAQ</Link>
-            <Link href="/contact" className="block px-3 py-2 hover:bg-gold hover:text-navy">Contact</Link>
-            <Link href="/account" className="block px-3 py-2 hover:bg-gold hover:text-navy">My account</Link>
-            <div className="mt-3 flex justify-center"><LangToggle /></div>
-            <a href={site.whatsapp} className="mt-3 block rounded bg-gold px-3 py-2 text-center font-semibold text-navy">Book a Call</a>
-          </div>
-        </details>
+        <MobileMenu items={nav.map((n) => ({ href: n.href, label: n.label }))} whatsapp={site.whatsapp} />
       </div>
     </header>
   );
