@@ -1,0 +1,52 @@
+"use client";
+import { useEffect, useRef } from "react";
+import "leaflet/dist/leaflet.css";
+
+export type Pin = { id: number; lat: number; lng: number; title: string; price: string; href: string };
+
+export default function ListingsMap({ pins, activeId, onPick }: { pins: Pin[]; activeId: number | null; onPick: (id: number) => void }) {
+  const el = useRef<HTMLDivElement>(null);
+  const state = useRef<{ L?: typeof import("leaflet"); map?: import("leaflet").Map; layer?: import("leaflet").LayerGroup; markers: Map<number, import("leaflet").Marker> }>({ markers: new Map() });
+
+  useEffect(() => {
+    let dead = false;
+    (async () => {
+      const L = (await import("leaflet")).default;
+      if (dead || !el.current || state.current.map) return;
+      const map = L.map(el.current, { scrollWheelZoom: false }).setView([25.95, -80.2], 10);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors", maxZoom: 18 }).addTo(map);
+      state.current.L = L; state.current.map = map; state.current.layer = L.layerGroup().addTo(map);
+      map.once("focus", () => map.scrollWheelZoom.enable());
+      map.on("blur", () => map.scrollWheelZoom.disable());
+      draw();
+    })();
+    return () => { dead = true; state.current.map?.remove(); state.current.map = undefined; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function draw() {
+    const { L, map, layer, markers } = state.current;
+    if (!L || !map || !layer) return;
+    layer.clearLayers(); markers.clear();
+    pins.forEach((p) => {
+      const icon = L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 34], html: `<div data-pin="${p.id}" style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#D4A24C;border:3px solid #031A3B;box-shadow:0 2px 6px rgba(0,0,0,.35)"></div>` });
+      const m = L.marker([p.lat, p.lng], { icon }).addTo(layer);
+      m.bindPopup(`<a href="${p.href}" style="font-weight:600;color:#031A3B">${p.title.replace(/</g, "&lt;")}</a><br/><span style="color:#B98334">${p.price}</span>`);
+      m.on("click", () => onPick(p.id));
+      markers.set(p.id, m);
+    });
+    if (pins.length) map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng] as [number, number])), { padding: [40, 40], maxZoom: 13 });
+  }
+
+  useEffect(draw, [pins]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    state.current.markers.forEach((m, id) => {
+      const d = m.getElement()?.querySelector<HTMLElement>("[data-pin]");
+      if (d) { d.style.background = id === activeId ? "#031A3B" : "#D4A24C"; d.style.borderColor = id === activeId ? "#D4A24C" : "#031A3B"; }
+      m.setZIndexOffset(id === activeId ? 1000 : 0);
+    });
+  }, [activeId, pins]);
+
+  return <div ref={el} className="h-full w-full" />;
+}

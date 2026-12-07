@@ -1,0 +1,11 @@
+export const testimonials = [
+  ["Daniel Suied", "Working with our realtor was an outstanding experience. He was incredibly knowledgeable about the local market, always available to answer questions, and kept us informed every step of the way. I highly recommend him to anyone looking for a realtor who truly knows the area and puts their clients first."],
+  ["Tony Kalach", "Thank you Tony for your excellent service and outstanding knowledge, you are a great and helpful person to work with."],
+  ["T Echague", "Tony went above and beyond to find us a home. Which was a bit challenging because we were not local at the time. He knew the areas well and the market. He also gave us great insight on the houses' projected value and growth."],
+  ["DeAndre James", "It was professional of course but Tony made it good time looking for house he was respectful & patient. I would highly recommend Tony to be anybody real estate agent. Thank you Tony for everything."],
+  ["Justin", "Working with Tony was an absolute pleasure! His deep knowledge of the local market, excellent communication skills, and unwavering dedication to finding us the perfect home made the entire process smooth and stress-free."],
+  ["Jose Marcelo Brandon", "I found Tony online when I was looking to buy my first apartment. He did a great job negotiating the right price. Two years later I decided to sell it and Tony came immediately to mind. He sold it quickly and for the price I was asking. I've recommended him to everyone I know."],
+  ["Scott Einiger", "Tony is one of the most professional brokerage agents that we have worked with. He is responsive, cares about his clients and is diligent in following up. He not only helped us purchase our property but found a local agent of the same high quality in another area to help us sell our beach home."],
+  ["Mitch", "Tony is the most professional real estate person I have ever dealt with. With my past purchases of over eight properties and several rentals up north and in Florida I never had to worry about anything. He took care of the most intricate details."],
+  ["Stuart Siller", "I have known Tony for 10 plus years. Tremendous integrity and work ethic. He did full due diligence, presented beautiful options, and was always timely with the client in viewings. He executed with full professionalism."],
+] as const;

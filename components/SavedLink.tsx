@@ -1,0 +1,12 @@
+"use client";
+import Link from "next/link";
+import { useFavs } from "@/lib/saved";
+
+export default function SavedLink() {
+  const { ids } = useFavs();
+  return (
+    <Link href="/saved" aria-label="Saved homes" className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-lg hover:border-gold hover:text-gold">
+      ♡{ids.length > 0 && <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-navy">{ids.length}</span>}
+    </Link>
+  );
+}
