@@ -255,16 +255,17 @@ export default async function Home() {
       </section>
 
       {/* CTA band */}
-      <section className="relative overflow-hidden bg-navy-deep py-24 text-center text-white">
-        <Image src="/site/hero-bay-view.jpg" alt="" fill sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy/50 to-navy-deep/80" />
+      <section className="relative overflow-hidden bg-gold py-24 text-center text-navy">
+        <Image src="/site/hero-bay-view.jpg" alt="" fill sizes="100vw" className="scale-110 object-cover blur-[6px]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-gold-light/95 via-gold/90 to-gold-dark/90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-white/25 via-transparent to-white/20" />
         <div className="relative mx-auto max-w-3xl px-5">
-          <Eyebrow light><T>Let&rsquo;s talk</T></Eyebrow>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-navy/70"><T>Let&rsquo;s talk</T></p>
           <h2 className="mt-4 text-4xl md:text-5xl"><T>Ready to Find Your Place in South Florida?</T></h2>
-          <p className="mx-auto mt-4 max-w-xl text-white/80">Let&rsquo;s talk about your goals. No pressure &mdash; just honest advice from someone who knows the market.</p>
+          <p className="mx-auto mt-4 max-w-xl text-navy/85">Let&rsquo;s talk about your goals. No pressure &mdash; just honest advice from someone who knows the market.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="rounded bg-gold px-7 py-3.5 font-semibold text-navy hover:bg-gold-light"><T>Contact Me</T></Link>
-            <a href={site.whatsapp} className="rounded border border-white/60 px-7 py-3.5 font-semibold text-white hover:bg-white hover:text-navy"><T>Message on WhatsApp</T></a>
+            <Link href="/contact" className="rounded bg-navy px-7 py-3.5 font-semibold text-white shadow-lg hover:bg-navy-soft"><T>Contact Me</T></Link>
+            <a href={site.whatsapp} className="rounded border border-navy bg-white/20 px-7 py-3.5 font-semibold backdrop-blur-sm hover:bg-navy hover:text-white"><T>Message on WhatsApp</T></a>
           </div>
         </div>
       </section>
