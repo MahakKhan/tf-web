@@ -44,7 +44,7 @@ export default async function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[640px] flex-col items-center justify-center bg-navy px-5 pb-28 pt-20 text-center text-white">
+      <section className="relative flex min-h-[640px] flex-col items-center justify-center bg-navy px-5 pb-8 pt-20 text-center text-white md:pb-28">
         <HeroSlider slides={heroSlides} />
         <div className="relative max-w-4xl">
           <Eyebrow light><T>Miami • Broward • Palm Beach</T></Eyebrow>
@@ -55,7 +55,7 @@ export default async function Home() {
             <a href={site.whatsapp} className="rounded border border-white/60 px-7 py-3.5 font-semibold hover:bg-white hover:text-navy"><T>WhatsApp Tony</T></a>
           </div>
         </div>
-        <form action="/listings" className="absolute inset-x-5 bottom-0 mx-auto grid max-w-6xl translate-y-1/2 gap-3 rounded-lg bg-white p-4 text-left shadow-2xl md:grid-cols-6">
+        <form action="/listings" className="relative z-10 mx-auto mt-10 grid w-full max-w-6xl gap-3 rounded-lg bg-white p-4 text-left shadow-2xl md:absolute md:inset-x-5 md:bottom-0 md:mt-0 md:translate-y-1/2 md:grid-cols-6">
           <select name="status" className={sel}><Opt value="">Status</Opt><Opt>For Sale</Opt><Opt>For Rent</Opt></select>
           <select name="type" className={sel}><Opt value="">Type</Opt><Opt>Condo</Opt><Opt>Single Family Home</Opt><Opt>Apartment</Opt></select>
           <select name="city" className={sel}><Opt value="">All cities</Opt>{cities.map((c) => <option key={c}>{c}</option>)}</select>
@@ -66,7 +66,7 @@ export default async function Home() {
       </section>
 
       {/* Featured */}
-      <section className="mx-auto max-w-7xl px-5 pb-20 pt-40 text-center">
+      <section className="mx-auto max-w-7xl px-5 pb-20 pt-16 text-center md:pt-40">
         <Eyebrow><T>Featured</T></Eyebrow>
         <h2 className="mt-3 text-4xl text-navy md:text-5xl"><T>Featured Listings</T></h2>
         <p className="mx-auto mt-3 max-w-2xl text-navy/70"><T>Hand-picked homes and residences across Miami, Weston, Aventura and Miami Beach.</T></p>
