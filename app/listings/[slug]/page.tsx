@@ -91,8 +91,8 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
         </div>
         <div className="mt-6"><Gallery images={images} title={l.title} /></div>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-3">
-          <div className="space-y-8 lg:col-span-2">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-3">
+          <div className="min-w-0 space-y-8 lg:col-span-2">
             <Card title="Overview">
               <div className="grid gap-6 md:grid-cols-2">
                 <dl>{shownFacts.map(([k, v]) => <Row key={k} k={k} v={v} />)}{l.mls && <Row k="MLS #" v={l.mls} />}</dl>

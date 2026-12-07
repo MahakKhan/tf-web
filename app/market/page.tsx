@@ -18,7 +18,7 @@ export default function Market() {
             <div key={t} className="rounded-lg bg-white p-6 shadow-sm"><h2 className="text-xl text-navy"><T>{t}</T></h2><p className="mt-2 text-sm text-navy/70"><T>{d}</T></p></div>
           ))}
         </div>
-        <div className="mt-10 text-center"><Link href="/contact" className="rounded bg-gold px-7 py-3.5 font-semibold text-navy hover:bg-gold-light"><T>Ask Tony about your area</T></Link> <a href={site.whatsapp} className="ml-3 rounded border border-navy px-7 py-3.5 font-semibold text-navy hover:bg-navy hover:text-white"><T>WhatsApp Tony</T></a></div>
+        <div className="mt-10 flex flex-wrap justify-center gap-3"><Link href="/contact" className="rounded bg-gold px-7 py-3.5 font-semibold text-navy hover:bg-gold-light"><T>Ask Tony about your area</T></Link><a href={site.whatsapp} className="rounded border border-navy px-7 py-3.5 font-semibold text-navy hover:bg-navy hover:text-white"><T>WhatsApp Tony</T></a></div>
       </section>
     </>
   );
