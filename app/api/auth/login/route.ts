@@ -14,7 +14,7 @@ export async function POST(req: Request) {
     await setSessionCookie({ uid: "admin", role: "admin", email: aEmail, name: "Tony" });
     return Response.json({ ok: true, role: "admin" });
   }
-  const u = readJson<User[]>("users", []).find((x) => x.email === email);
+  const u = (await readJson<User[]>("users", [])).find((x) => x.email === email);
   if (!u || !checkPassword(password, u.hash)) return Response.json({ ok: false, error: "Wrong email or password." }, { status: 401 });
   await setSessionCookie({ uid: u.id, role: "user", email: u.email, name: u.name });
   return Response.json({ ok: true, role: "user" });

@@ -8,8 +8,8 @@ const Arrow = ({ v }: { v: number }) => (
   </span>
 );
 
-export default function MarketSnapshot({ dark = false }: { dark?: boolean }) {
-  const { month: marketMonth, source: marketSource, counties: market, condo } = getMarket();
+export default async function MarketSnapshot({ dark = false }: { dark?: boolean }) {
+  const { month: marketMonth, source: marketSource, counties: market, condo } = (await getMarket());
   return (
     <div>
       <div className="grid gap-6 md:grid-cols-3">

@@ -10,7 +10,7 @@ import { T } from "@/lib/i18n";
 import { pageMeta, breadcrumbs } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   return Object.keys(neighborhoods).map((slug) => ({ slug }));
 }
 
@@ -25,7 +25,7 @@ async function Neighborhood({ params }: PageProps<"/neighborhoods/[slug]">) {
   const { slug } = await params;
   const n = neighborhoods[slug];
   if (!n) notFound();
-  const here = getListings().filter((l) => l.city === n.name);
+  const here = (await getListings()).filter((l) => l.city === n.name);
   return (
     <>
       <JsonLd data={breadcrumbs([["Home", "/"], ["Neighborhoods", "/neighborhoods"], [n.name, `/neighborhoods/${slug}`]])} />

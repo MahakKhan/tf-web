@@ -35,12 +35,12 @@ const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boole
 );
 const sel = "rounded border border-silver-dark bg-white px-3 py-3.5 text-sm text-navy";
 
-export default function Home() {
-  const all = getListings();
+export default async function Home() {
+  const all = (await getListings());
   const featured = all.filter((l) => !isDevelopment(l) && l.featured);
   const homes = (featured.length ? featured : all.filter((l) => !isDevelopment(l))).slice(0, 3);
   const devs = all.filter(isDevelopment);
-  const localNews = getLocalNews();
+  const localNews = (await getLocalNews());
   return (
     <>
       {/* Hero */}

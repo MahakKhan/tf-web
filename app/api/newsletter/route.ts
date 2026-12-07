@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   const email = String(b?.email ?? "").trim().toLowerCase().slice(0, 160);
   if (!/^\S+@\S+\.\S+$/.test(email)) return Response.json({ ok: false }, { status: 400 });
   let isNew = false;
-  update<Subscriber[]>("subscribers", [], (cur) => {
+  await update<Subscriber[]>("subscribers", [], (cur) => {
     if (!cur.some((x) => x.email === email)) { cur.unshift({ id: uid(), email, createdAt: new Date().toISOString() }); isNew = true; }
     return cur;
   });

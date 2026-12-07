@@ -11,13 +11,13 @@ import { T } from "@/lib/i18n";
 import { pageMeta, breadcrumbs, abs, SITE_NAME } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
-export function generateStaticParams() {
-  return getListings().filter(isDevelopment).map((l) => ({ slug: l.slug }));
+export async function generateStaticParams() {
+  return (await getListings()).filter(isDevelopment).map((l) => ({ slug: l.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/developments/[slug]">) {
   const { slug } = await params;
-  const l = getListing(slug);
+  const l = (await getListing(slug));
   if (!l) return {};
   const d = l.description && !/is one of the new developments featured by/i.test(l.description) ? l.description.replace(/\s+/g, " ").slice(0, 158) : `${l.title}${l.city ? ` in ${l.city}, Florida` : ""}: pre-construction and new-development condos. Request floor plans, pricing and early access from Tony Fakiri.`;
   return pageMeta({ title: `${l.title}${l.city ? `, ${l.city} FL` : ""}: New Development Condos`, description: d, path: hrefFor(l), image: l.image });
@@ -27,7 +27,7 @@ const placeholder = /is one of the new developments featured by/i;
 
 async function Project({ params }: PageProps<"/developments/[slug]">) {
   const { slug } = await params;
-  const l = getListing(slug);
+  const l = (await getListing(slug));
   if (!l || !isDevelopment(l)) notFound();
   const tags = tagsFor(l);
   const where = l.city || "South Florida";
@@ -35,7 +35,7 @@ async function Project({ params }: PageProps<"/developments/[slug]">) {
   const ld = breadcrumbs([["Home", "/"], ["New Developments", "/developments"], [l.title, hrefFor(l)]]);
   const intro = real ? l.description : `${l.title} is a pre-construction residential development in ${where}. Tony can share current pricing, floor plans, deposit structure and availability, including units not yet released to the public.`;
   const images = (l.gallery.length ? l.gallery : [l.image]).filter((x): x is string => !!x);
-  const others = getListings().filter((x) => isDevelopment(x) && x.id !== l.id && tagsFor(x).some((t) => tags.includes(t))).slice(0, 3);
+  const others = (await getListings()).filter((x) => isDevelopment(x) && x.id !== l.id && tagsFor(x).some((t) => tags.includes(t))).slice(0, 3);
 
   return (
     <>

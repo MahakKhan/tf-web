@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const favs: number[] = Array.isArray(b?.favs) ? b.favs.filter((x: unknown) => Number.isInteger(x)).slice(0, 200) : [];
   const searches = Array.isArray(b?.searches) ? b.searches.slice(0, 50).map((x: { id?: unknown; label?: unknown; query?: unknown }) => ({ id: String(x?.id ?? uid()).slice(0, 40), label: String(x?.label ?? "").slice(0, 120), query: String(x?.query ?? "").slice(0, 500) })) : [];
   let created: User | null = null;
-  update<User[]>("users", [], (cur) => {
+  await update<User[]>("users", [], (cur) => {
     if (cur.some((u) => u.email === email)) return cur;
     created = { id: uid(), email, name, hash: hashPassword(password), createdAt: new Date().toISOString(), favs, searches };
     cur.push(created);

@@ -5,7 +5,7 @@ import ListingsAdmin from "./ListingsAdmin";
 import PostsAdmin from "./PostsAdmin";
 import MarketAdmin from "./MarketAdmin";
 
-type Overview = { homes: number; developments: number; featured: number; leads: number; newLeads: number; subscribers: number; users: number; posts: number; mailConfigured: boolean; recent: { id: string; createdAt: string; name: string; interest: string; status: string }[] };
+type Overview = { homes: number; developments: number; featured: number; leads: number; newLeads: number; subscribers: number; users: number; posts: number; mailConfigured: boolean; storageOk?: boolean; recent: { id: string; createdAt: string; name: string; interest: string; status: string }[] };
 type Lead = { id: string; createdAt: string; kind: string; interest: string; name: string; email: string; phone: string; message: string; fields: Record<string, unknown>; status: "new" | "contacted" | "closed"; emailed: boolean };
 type Tab = "dashboard" | "leads" | "listings" | "developments" | "news" | "market" | "subscribers" | "accounts";
 
@@ -41,6 +41,7 @@ function Dashboard({ go }: { go: (t: Tab) => void }) {
   const stats: [string, number, Tab][] = [["Homes", o.homes, "listings"], ["Developments", o.developments, "developments"], ["New leads", o.newLeads, "leads"], ["All leads", o.leads, "leads"], ["Subscribers", o.subscribers, "subscribers"], ["Visitor accounts", o.users, "accounts"], ["News posts", o.posts, "news"], ["Featured homes", o.featured, "listings"]];
   return (
     <div className="space-y-8">
+      {o.storageOk === false && <div className="rounded border border-rose-300 bg-rose-50 p-4 text-sm text-rose-900"><b>Storage is not connected.</b> Edits, leads and photos can&rsquo;t be saved until an Upstash Redis database and a Vercel Blob store are added to this project.</div>}
       {!o.mailConfigured && <div className="rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"><b>Email alerts are off.</b> New leads are saved here, but Tony won&rsquo;t get an email until <code>RESEND_API_KEY</code> is set on the server.</div>}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{stats.map(([t, n, tab]) => <button key={t} onClick={() => go(tab)} className={ui.card + " text-left hover:shadow-md"}><p className="text-xs uppercase tracking-wider text-navy/55">{t}</p><p className="mt-1 font-display text-4xl text-navy">{n}</p></button>)}</div>
       <div className={ui.card}>

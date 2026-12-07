@@ -15,8 +15,8 @@ const Heading = ({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?
   <div className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-dark">{eyebrow}</p><h2 className="mt-3 text-4xl text-navy md:text-5xl">{title}</h2><div className="mx-auto mt-4 h-px w-24 bg-gold" />{sub && <p className="mx-auto mt-4 max-w-2xl text-navy/70">{sub}</p>}</div>
 );
 
-export default function Collection() {
-  const all = getListings();
+export default async function Collection() {
+  const all = (await getListings());
   const homes = all.filter(isFeatured);
   const branded = all.filter((l) => isDevelopment(l) && tagsFor(l).includes("Branded")).slice(0, 6);
   const [lead, ...rest] = homes;

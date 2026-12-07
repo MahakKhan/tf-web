@@ -16,13 +16,13 @@ import { T } from "@/lib/i18n";
 import { pageMeta, breadcrumbs, abs, SITE_NAME } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
-export function generateStaticParams() {
-  return getListings().map((l) => ({ slug: l.slug }));
+export async function generateStaticParams() {
+  return (await getListings()).map((l) => ({ slug: l.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/listings/[slug]">) {
   const { slug } = await params;
-  const l = getListing(slug);
+  const l = (await getListing(slug));
   if (!l) return {};
   const where = [l.address, l.city].filter(Boolean).join(", ");
   return pageMeta({ title: `${l.title}${l.city && !l.title.includes(l.city) ? `, ${l.city}` : ""}, FL${l.price ? ` · ${money(l.price)}` : ""}`, description: (l.description || `${l.title} in ${where}, Florida. Listed by Tony Fakiri.`).replace(/\s+/g, " ").slice(0, 158), path: hrefFor(l), image: l.image });
@@ -40,10 +40,10 @@ const Row = ({ k, v }: { k: string; v: string }) => (
 
 async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
   const { slug } = await params;
-  const l = getListing(slug);
+  const l = (await getListing(slug));
   if (!l) notFound();
   if (isDevelopment(l)) redirect(hrefFor(l));
-  const listings = getListings();
+  const listings = (await getListings());
   const homes = listings.filter((x) => !isDevelopment(x));
   const hi = homes.indexOf(l);
   const prev = homes[(hi + homes.length - 1) % homes.length];

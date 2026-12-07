@@ -8,8 +8,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ title: "South Florida Real Estate News & Market Guides", description: "Local news on new developments, openings and neighborhood changes in Miami, Broward and Palm Beach, plus plain-language guides for buyers and sellers.", path: "/news" });
 
-export default function News() {
-  const localNews = getLocalNews(), guides = getGuides();
+export default async function News() {
+  const localNews = (await getLocalNews()), guides = (await getGuides());
   return (
     <>
       <PageHero eyebrow="Insights" title="News & Market Guides" image="/site/hero-boardwalk.jpg"><T>Plain-language guides for buying, selling and investing in South Florida.</T></PageHero>

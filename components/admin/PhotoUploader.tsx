@@ -2,6 +2,19 @@
 import { useRef, useState } from "react";
 import { ui } from "./api";
 
+/** Shrinks big photos in the browser so each upload stays well under the host's request-size limit. */
+async function shrink(f: File): Promise<File> {
+  if (f.size < 3 * 1024 * 1024) return f;
+  try {
+    const bmp = await createImageBitmap(f);
+    const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob: Blob | null = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
+    return blob ? new File([blob], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f;
+  } catch { return f; }
+}
+
 /** Upload photos, reorder them (first = main photo) and remove them. */
 export default function PhotoUploader({ value, onChange, single = false }: { value: string[]; onChange: (v: string[]) => void; single?: boolean }) {
   const ref = useRef<HTMLInputElement>(null);
@@ -9,13 +22,16 @@ export default function PhotoUploader({ value, onChange, single = false }: { val
   async function upload(files: FileList | null) {
     if (!files?.length) return;
     setBusy(true); setMsg("");
-    const fd = new FormData(); [...files].forEach((f) => fd.append("files", f));
-    const r = await fetch("/api/admin/upload", { method: "POST", body: fd }).then((x) => x.json()).catch(() => null);
+    const urls: string[] = [], errors: string[] = [];
+    for (const f of [...files].slice(0, single ? 1 : 20)) {
+      const fd = new FormData(); fd.append("files", await shrink(f));
+      const r = await fetch("/api/admin/upload", { method: "POST", body: fd }).then((x) => x.json()).catch(() => null);
+      if (r?.urls?.length) urls.push(...r.urls); else errors.push(...(r?.errors?.length ? r.errors : [r?.error || `${f.name}: upload failed`]));
+    }
     setBusy(false);
     if (ref.current) ref.current.value = "";
-    if (!r) return setMsg("Upload failed.");
-    if (r.urls?.length) onChange(single ? [r.urls[0]] : [...value, ...r.urls]);
-    setMsg(r.errors?.length ? r.errors.join(" · ") : "");
+    if (urls.length) onChange(single ? [urls[0]] : [...value, ...urls]);
+    setMsg(errors.join(" · "));
   }
   const move = (i: number, d: number) => { const a = [...value]; const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; onChange(a); };
   return (
@@ -37,7 +53,7 @@ export default function PhotoUploader({ value, onChange, single = false }: { val
       </div>
       <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" multiple={!single} className="hidden" onChange={(e) => upload(e.target.files)} />
       <button type="button" disabled={busy} onClick={() => ref.current?.click()} className={ui.btn2 + " mt-3"}>{busy ? "Uploading…" : single ? "Upload image" : "Upload photos"}</button>
-      <span className="ml-3 text-xs text-navy/55">JPG, PNG or WebP · up to 12 MB each{single ? "" : " · the first photo is the main one"}</span>
+      <span className="ml-3 text-xs text-navy/55">JPG, PNG or WebP · large photos are shrunk automatically{single ? "" : " · the first photo is the main one"}</span>
       {msg && <p className="mt-2 text-sm text-rose-700">{msg}</p>}
     </div>
   );

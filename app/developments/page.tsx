@@ -8,8 +8,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ title: "New Construction & Pre-Construction Condos in Miami, FL", description: "Branded, beachfront and waterfront pre-construction condos in Miami, Sunny Isles Beach, Bay Harbor Islands and Pompano Beach. Early access, floor plans and pricing from Tony Fakiri.", path: "/developments" });
 
-export default function Developments() {
-  const devs: Dev[] = getListings().filter(isDevelopment).map((l) => ({ id: l.id, slug: l.slug, title: l.title, city: l.city, image: l.image, status: l.status, tags: tagsFor(l) }));
+export default async function Developments() {
+  const devs: Dev[] = (await getListings()).filter(isDevelopment).map((l) => ({ id: l.id, slug: l.slug, title: l.title, city: l.city, image: l.image, status: l.status, tags: tagsFor(l) }));
   return (
     <>
       <PageHero eyebrow="Pre-construction" title="New Developments" image="/site/hero-bay-view.jpg">

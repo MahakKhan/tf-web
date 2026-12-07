@@ -8,17 +8,17 @@ import { T } from "@/lib/i18n";
 import { pageMeta, breadcrumbs, abs, SITE_NAME } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
-export function generateStaticParams() { return getPosts().map((a) => ({ slug: a.slug })); }
+export async function generateStaticParams() { return (await getPosts()).map((a) => ({ slug: a.slug })); }
 export async function generateMetadata({ params }: PageProps<"/news/[slug]">) {
-  const { slug } = await params; const a = getPost(slug);
+  const { slug } = await params; const a = (await getPost(slug));
   return a ? pageMeta({ title: a.title, description: a.excerpt, path: `/news/${a.slug}`, image: a.image, type: "article" }) : {};
 }
 
 async function Article({ params }: PageProps<"/news/[slug]">) {
   const { slug } = await params;
-  const a = getPost(slug);
+  const a = (await getPost(slug));
   if (!a) notFound();
-  const more = getPosts().filter((x) => x.slug !== a.slug && x.kind === a.kind).slice(0, 2);
+  const more = (await getPosts()).filter((x) => x.slug !== a.slug && x.kind === a.kind).slice(0, 2);
   const ld = [
     { "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.excerpt, image: abs(a.image), mainEntityOfPage: abs(`/news/${a.slug}`),
       author: { "@type": "Person", name: "Tony Fakiri" }, publisher: { "@id": abs("/#agent") }, about: a.city ? `${a.city}, Florida real estate` : "South Florida real estate" },

@@ -21,10 +21,10 @@ export async function POST(req: Request) {
   const label = interest || "General enquiry";
 
   const lead: Lead = { id: uid(), createdAt: new Date().toISOString(), kind, interest: label, name, email, phone, message: s(b.message || b.notes || b.comments, 4000), fields, status: "new", emailed: false };
-  update<Lead[]>("leads", [], (cur) => { cur.unshift(lead); return cur; });
+  await update<Lead[]>("leads", [], (cur) => { cur.unshift(lead); return cur; });
 
   // Email is a bonus: the lead is already saved and visible in the admin inbox.
   const sent = await sendToTony(`New website lead: ${label}`, fields, email || undefined);
-  if (sent) update<Lead[]>("leads", [], (cur) => cur.map((l) => (l.id === lead.id ? { ...l, emailed: true } : l)));
+  if (sent) await update<Lead[]>("leads", [], (cur) => cur.map((l) => (l.id === lead.id ? { ...l, emailed: true } : l)));
   return Response.json({ ok: true, emailed: sent });
 }

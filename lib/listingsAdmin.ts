@@ -1,5 +1,5 @@
 import "server-only";
-import { getListings, slugTaken } from "./listings";
+import { slugTaken } from "./listings";
 import { slugify, type Listing } from "./listingTypes";
 
 const str = (v: unknown, n = 300) => String(v ?? "").trim().slice(0, n);
@@ -10,13 +10,13 @@ const STATUS = ["For Sale", "For Rent", "Off Market", "Pre-construction", "Sold"
 export type ListingInput = Record<string, unknown>;
 
 /** Validate + normalise form input into a Listing. Returns an error string on bad input. */
-export function buildListing(b: ListingInput, id: number, existing?: Listing): Listing | string {
+export async function buildListing(b: ListingInput, id: number, existing?: Listing): Promise<Listing | string> {
   const title = str(b.title, 160);
   if (!title) return "Title is required.";
   const kind = b.kind === "development" ? "development" : "home";
   let slug = slugify(str(b.slug, 120) || title);
   if (!slug) return "Could not make a web address from that title.";
-  if (slugTaken(slug, id)) { if (existing) return "Another listing already uses that web address (slug)."; let n = 2; while (slugTaken(`${slug}-${n}`, id)) n++; slug = `${slug}-${n}`; }
+  if (await slugTaken(slug, id)) { if (existing) return "Another listing already uses that web address (slug)."; let n = 2; while (await slugTaken(`${slug}-${n}`, id)) n++; slug = `${slug}-${n}`; }
   const status = STATUS.includes(str(b.status)) ? str(b.status) : "For Sale";
   const gallery = (Array.isArray(b.gallery) ? b.gallery : []).map((x) => str(x, 500)).filter(okUrl).slice(0, 60);
   const text = str(b.description, 12000);
@@ -39,6 +39,5 @@ export function buildListing(b: ListingInput, id: number, existing?: Listing): L
     lat: lat != null && Number.isFinite(lat) && Math.abs(lat) <= 90 ? lat : null,
     lng: lng != null && Number.isFinite(lng) && Math.abs(lng) <= 180 ? lng : null,
   };
-  void getListings;
   return l;
 }
