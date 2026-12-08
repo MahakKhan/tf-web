@@ -70,9 +70,9 @@ export default async function Home() {
         <Eyebrow><T>Featured</T></Eyebrow>
         <h2 className="mt-3 text-4xl text-navy md:text-5xl"><T>Featured Listings</T></h2>
         <p className="mx-auto mt-3 max-w-2xl text-navy/70"><T>Hand-picked homes and residences across Miami, Weston, Aventura and Miami Beach.</T></p>
-        <div className="mt-12 grid gap-6 text-left md:grid-cols-3">
+        <div className="mt-12 flex flex-wrap justify-center gap-6 text-left">
           {homes.map((l) => (
-            <Link key={l.id} href={`/listings/${l.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-lg bg-navy">
+            <Link key={l.id} href={`/listings/${l.slug}`} className="group relative block aspect-[3/4] w-full overflow-hidden rounded-lg bg-navy md:w-[calc((100%-3rem)/3)]">
               {l.image && <Image src={l.image} alt={l.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" />}
               <span className="absolute left-4 top-4 rounded bg-gold px-3 py-1 text-xs font-semibold text-navy"><T>Featured</T></span>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/60 to-transparent p-6 pt-24 text-white">
