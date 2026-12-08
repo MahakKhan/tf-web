@@ -4,7 +4,7 @@ import LeadForm from "@/components/LeadForm";
 import ListingCard from "@/components/ListingCard";
 import PageHero from "@/components/PageHero";
 import { tagsFor } from "@/lib/developments";
-import { getListings, hrefFor, isDevelopment, isFeatured, money } from "@/lib/listings";
+import { getListings, hrefFor, isActive, isDevelopment, isFeatured, money } from "@/lib/listings";
 import { T } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 
@@ -17,7 +17,7 @@ const Heading = ({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?
 
 export default async function Collection() {
   const all = (await getListings());
-  const homes = all.filter(isFeatured);
+  const homes = all.filter((l) => isFeatured(l) && isActive(l));
   const branded = all.filter((l) => isDevelopment(l) && tagsFor(l).includes("Branded")).slice(0, 6);
   const [lead, ...rest] = homes;
   return (

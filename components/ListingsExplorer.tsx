@@ -35,7 +35,7 @@ export default function ListingsExplorer({ items }: { items: Item[] }) {
   const shown = useMemo(() => {
     const q = v.q.trim().toLowerCase();
     const r = items.filter((i) =>
-      (!q || `${i.title} ${i.city}`.toLowerCase().includes(q)) && (!v.city || i.city === v.city) && (!v.status || i.status === v.status) && (!v.type || i.type === v.type) &&
+      (!q || `${i.title} ${i.city}`.toLowerCase().includes(q)) && (!v.city || i.city === v.city) && (v.status ? i.status === v.status : !/^(off market|sold)$/i.test(i.status)) && (!v.type || i.type === v.type) &&
       (!v.beds || Number(i.beds || 0) >= Number(v.beds)) && (!v.baths || Number(i.baths || 0) >= Number(v.baths)) &&
       (!v.minArea || Number(i.size || 0) >= Number(v.minArea)) && (!v.maxArea || (i.size && Number(i.size) <= Number(v.maxArea))) &&
       (!v.mls || (i.mls || "").toLowerCase().includes(v.mls.toLowerCase())) &&
@@ -106,7 +106,7 @@ export default function ListingsExplorer({ items }: { items: Item[] }) {
                     <p className="mt-1 text-xl font-semibold text-navy">{money(i.price)}</p>
                     <h3 className="mt-2 !font-sans text-base font-semibold text-navy"><Link href={i.href} className="hover:text-gold-dark">{i.title}</Link></h3>
                     <p className="mt-1 text-sm text-navy/60">{i.city}, United States</p>
-                    {(i.beds || i.baths || i.size) && <p className="mt-3 flex gap-5 text-sm text-navy/75">{i.beds && <span>🛏 {i.beds}</span>}{i.baths && <span>🛁 {i.baths}</span>}{i.size && <span>📐 {Number(i.size).toLocaleString()} SqFt</span>}</p>}
+                    {(i.beds || i.baths || i.size) && <p className="mt-3 flex gap-5 text-sm text-navy/75">{i.beds && <span>🛏 {i.beds}</span>}{i.baths && <span>🛁 {i.baths}</span>}{i.size && <span>📐 {Number(i.size).toLocaleString("en-US")} SqFt</span>}</p>}
                   </div>
                 </div>
               </div>

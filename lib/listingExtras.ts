@@ -9,7 +9,7 @@ const keep = ["Community", "Views", "Waterfront", "Floor", "Year built", "Floori
 /** Short highlight list built from the listing's own data. */
 export function highlights(l: Listing): string[] {
   const out: string[] = [];
-  const spec = [l.beds && `${l.beds} bedrooms`, l.baths && `${l.baths} bathrooms`, l.size && `${Number(l.size).toLocaleString()} sq ft`].filter(Boolean).join(" · ");
+  const spec = [l.beds && `${l.beds} bedrooms`, l.baths && `${l.baths} bathrooms`, l.size && `${Number(l.size).toLocaleString("en-US")} sq ft`].filter(Boolean).join(" · ");
   if (spec) out.push(spec);
   if (/oceanfront/i.test(l.headline || "")) out.push("Oceanfront location on Collins Avenue");
   for (const k of keep) {

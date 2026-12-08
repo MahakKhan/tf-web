@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           "@context": "https://schema.org",
           "@graph": [
             { "@type": "WebSite", "@id": abs("/#website"), url: SITE_URL, name: SITE_NAME, inLanguage: ["en", "es"], publisher: { "@id": abs("/#agent") } },
-            { "@type": ["RealEstateAgent", "LocalBusiness"], "@id": abs("/#agent"), name: SITE_NAME, url: SITE_URL, telephone: site.phone, image: abs(DEFAULT_OG), logo: abs("/img/tf-brand-horizontal.png"),
+            { "@type": ["RealEstateAgent", "LocalBusiness"], "@id": abs("/#agent"), name: SITE_NAME, url: SITE_URL, telephone: site.phone, email: site.email, image: abs(DEFAULT_OG), logo: abs("/img/tf-brand-horizontal.png"),
               description: "South Florida real estate advisor for luxury homes, condos and pre-construction developments across Miami-Dade, Broward and Palm Beach counties.",
               founder: { "@type": "Person", name: "Tony Fakiri", jobTitle: "Real Estate Advisor" },
               areaServed, knowsLanguage: ["English", "Spanish"], address: { "@type": "PostalAddress", addressRegion: "FL", addressCountry: "US" },

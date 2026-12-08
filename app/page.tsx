@@ -7,7 +7,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import MarketSnapshot from "@/components/MarketSnapshot";
 import Testimonials from "@/components/Testimonials";
 import { getLocalNews } from "@/lib/posts";
-import { getListings, isDevelopment, money } from "@/lib/listings";
+import { getListings, isActive, isDevelopment, money } from "@/lib/listings";
 import { neighborhoods } from "@/lib/neighborhoods";
 import { site } from "@/lib/site";
 import { T, Opt } from "@/lib/i18n";
@@ -36,7 +36,7 @@ const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boole
 const sel = "rounded border border-silver-dark bg-white px-3 py-3.5 text-sm text-navy";
 
 export default async function Home() {
-  const all = (await getListings());
+  const all = (await getListings()).filter(isActive);
   const featured = all.filter((l) => !isDevelopment(l) && l.featured);
   const homes = (featured.length ? featured : all.filter((l) => !isDevelopment(l))).slice(0, 3);
   const devs = all.filter(isDevelopment);

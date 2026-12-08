@@ -13,6 +13,8 @@ export type Listing = {
   lat?: number | null; lng?: number | null;
 };
 export const isDevelopment = (l: Listing) => l.kind === "development";
+/** For sale / rent / pre-construction. Off-market and sold homes are not advertised. */
+export const isActive = (l: { status: string }) => !/^(off market|sold)$/i.test(l.status);
 export const isFeatured = (l: Listing) => !!l.featured;
 export const hrefFor = (l: Listing) => (isDevelopment(l) ? `/developments/${l.slug}` : `/listings/${l.slug}`);
 export const money = (p: string | null) => (p ? "$" + Number(p).toLocaleString("en-US") : "Contact for pricing");

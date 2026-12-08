@@ -22,8 +22,8 @@ export default async function MarketSnapshot({ dark = false }: { dark?: boolean 
             <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-silver-dark pt-5 text-sm">
               <div><dt className="text-navy/55"><T>Days to contract</T></dt><dd className="font-semibold text-navy">{m.days}</dd></div>
               <div><dt className="text-navy/55"><T>Months of supply</T></dt><dd className="font-semibold text-navy">{m.supply}</dd></div>
-              <div><dt className="text-navy/55"><T>Closed sales</T></dt><dd className="font-semibold text-navy">{m.sales?.toLocaleString()}</dd></div>
-              <div><dt className="text-navy/55"><T>Active listings</T></dt><dd className="font-semibold text-navy">{m.active?.toLocaleString()}</dd></div>
+              <div><dt className="text-navy/55"><T>Closed sales</T></dt><dd className="font-semibold text-navy">{m.sales?.toLocaleString("en-US")}</dd></div>
+              <div><dt className="text-navy/55"><T>Active listings</T></dt><dd className="font-semibold text-navy">{m.active?.toLocaleString("en-US")}</dd></div>
             </dl>
             <p className="mt-5 text-sm text-navy/70"><T>{m.note}</T></p>
           </div>

@@ -2,6 +2,9 @@ export const site = {
   name: "Tony Fakiri",
   phone: "+1 (954) 591-4770",
   tel: "+19545914770",
+  email: "tony@tonyfakiri.com",
+  brokerage: "LoKation Real Estate",
+  domain: "Tonyfakiri.com",
   whatsapp: "https://wa.me/19545914770?text=Hi%20Tony%2C%20I%27d%20like%20to%20book%20a%20call.",
 };
 export const nav = [

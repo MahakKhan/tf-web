@@ -34,6 +34,10 @@ export default function Footer() {
           <h3 className="mb-4 text-lg text-gold">Contact Us</h3>
           <p className="text-sm">Miami • Broward • Palm Beach, Florida</p>
           <p className="mt-2 text-sm"><a href={`tel:${site.tel}`} className="hover:text-gold">{site.phone}</a></p>
+          <p className="mt-2 text-sm"><a href={`mailto:${site.email}`} className="hover:text-gold">{site.email}</a></p>
+          <p className="mt-2 text-sm"><Link href="/" className="hover:text-gold">{site.domain}</Link></p>
+          <p className="mt-4 text-sm font-semibold text-white">Tony Fakiri, Real Estate Advisor</p>
+          <p className="text-sm text-white/70">{site.brokerage}</p>
           <p className="mb-2 mt-5 text-xs font-semibold uppercase tracking-[0.25em] text-gold">Follow Tony</p>
           <SocialLinks light />
           <Image src="/site/realtor-equal-housing-logos.png" alt="Realtor and Equal Housing Opportunity" width={355} height={184} className="mt-6 h-14 w-auto" />
@@ -45,7 +49,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10 px-5 py-6 text-center text-xs text-white/50">
         <p className="mx-auto max-w-4xl">All information provided herein has been obtained from sources believed reliable, but may be subject to errors, omissions, change of price, prior sale, or withdrawal without notice. Tony Fakiri makes no representation, warranty or guaranty as to the accuracy of any information contained herein. You should consult your advisors for an independent verification of any properties.</p>
-        <p className="mt-3">© 2026 Tony Fakiri – All rights reserved · <Link href="/privacy" className="hover:text-gold">Privacy Policy</Link> · <Link href="/terms" className="hover:text-gold">Terms &amp; Conditions</Link></p>
+        <p className="mt-3">© 2026 Tony Fakiri · {site.brokerage} – All rights reserved · <Link href="/privacy" className="hover:text-gold">Privacy Policy</Link> · <Link href="/terms" className="hover:text-gold">Terms &amp; Conditions</Link></p>
       </div>
     </footer>
   );

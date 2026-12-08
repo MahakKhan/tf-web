@@ -8,7 +8,7 @@ import MortgageCalculator from "@/components/MortgageCalculator";
 import NearbyMap from "@/components/NearbyMap";
 import ListingCard from "@/components/ListingCard";
 import TourForm from "@/components/TourForm";
-import { getListing, getListings, hrefFor, isDevelopment, isFeatured, money } from "@/lib/listings";
+import { getListing, getListings, hrefFor, isActive, isDevelopment, isFeatured, money } from "@/lib/listings";
 import { highlights, mlsUrls, videos } from "@/lib/listingExtras";
 import { site } from "@/lib/site";
 import { social } from "@/lib/social";
@@ -25,8 +25,11 @@ export async function generateMetadata({ params }: PageProps<"/listings/[slug]">
   const l = (await getListing(slug));
   if (!l) return {};
   const where = [l.address, l.city].filter(Boolean).join(", ");
-  return pageMeta({ title: `${l.title}${l.city && !l.title.includes(l.city) ? `, ${l.city}` : ""}, FL${l.price ? ` · ${money(l.price)}` : ""}`, description: (l.description || `${l.title} in ${where}, Florida. Listed by Tony Fakiri.`).replace(/\s+/g, " ").slice(0, 158), path: hrefFor(l), image: l.image });
+  return pageMeta({ noindex: !isActive(l), title: `${l.title}${l.city && !l.title.includes(l.city) ? `, ${l.city}` : ""}, FL${l.price && isActive(l) ? ` · ${money(l.price)}` : ""}`, description: scrub(l.description || `${l.title} in ${where}, Florida. Listed by Tony Fakiri.`, isActive(l)).replace(/\s+/g, " ").slice(0, 158), path: hrefFor(l), image: l.image });
 }
+
+/** Off-market homes must not advertise a price: strip "· $699,900" style figures from copy. */
+const scrub = (s: string, active: boolean) => (active ? s : s.replace(/\s*·?\s*\$[\d,]+(?:\.\d+)?/g, ""));
 
 const Card = ({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) => (
   <section id={id} className="rounded-lg border border-silver-dark bg-white p-6 shadow-sm md:p-8">
@@ -44,20 +47,22 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
   if (!l) notFound();
   if (isDevelopment(l)) redirect(hrefFor(l));
   const listings = (await getListings());
-  const homes = listings.filter((x) => !isDevelopment(x));
+  const homes = listings.filter((x) => !isDevelopment(x) && (isActive(x) || x.id === l.id));
   const hi = homes.indexOf(l);
   const prev = homes[(hi + homes.length - 1) % homes.length];
   const next = homes[(hi + 1) % homes.length];
-  const similar = listings.filter((x) => x.id !== l.id && (x.city === l.city || isFeatured(x) === isFeatured(l))).slice(0, 3);
+  const similar = listings.filter((x) => isActive(x) && x.id !== l.id && (x.city === l.city || isFeatured(x) === isFeatured(l))).slice(0, 3);
   const images = (l.gallery.length ? l.gallery : [l.image]).filter((x): x is string => !!x);
   const mapQ = encodeURIComponent(`${l.title}${l.title.includes(l.city) ? "" : ", " + l.city}, FL`);
   const facts: [string, string | null][] = [
     ["Property type", l.type], ["Bedrooms", l.beds], ["Bathrooms", l.baths],
-    ["Size", l.size ? `${Number(l.size).toLocaleString()} sqft` : null], ["Land area", l.land ? `${Number(l.land).toLocaleString()} sqft` : null],
+    ["Size", l.size ? `${Number(l.size).toLocaleString("en-US")} sqft` : null], ["Land area", l.land ? `${Number(l.land).toLocaleString("en-US")} sqft` : null],
   ];
   const shownFacts = facts.filter((f): f is [string, string] => !!f[1]);
-  const num = (k: string) => Number((l.details?.find(([x]) => x === k)?.[1] || "").replace(/[^0-9.]/g, "").split(".")[0] || 0);
+  // First dollar figure in the detail ("$17,170 (2025)" -> 17170); never glue the year onto it.
+  const num = (k: string) => { const m = (l.details?.find(([x]) => x === k)?.[1] || "").match(/\d[\d,]*(?:\.\d+)?/); return m ? Math.round(Number(m[0].replace(/,/g, ""))) : 0; };
   const hoa = num("HOA"), tax = num("Taxes");
+  const active = isActive(l);
   const hl = highlights(l);
   const video = l.video || videos[l.slug], mlsUrl = l.mlsUrl || mlsUrls[l.slug];
   const mlsAsk = `https://wa.me/19545914770?text=${encodeURIComponent(`Hi Tony, please send me the MLS sheet for ${l.title}${l.mls ? " (MLS #" + l.mls + ")" : ""}.`)}`;
@@ -67,9 +72,9 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "RealEstateListing", name: l.title, url: abs(hrefFor(l)), description: l.description?.replace(/\s+/g, " ").slice(0, 300), image: [l.image, ...l.gallery.slice(0, 5)].filter(Boolean).map((i) => abs(i as string)),
+      { "@type": "RealEstateListing", name: l.title, url: abs(hrefFor(l)), description: scrub(l.description || "", isActive(l)).replace(/\s+/g, " ").slice(0, 300), image: [l.image, ...l.gallery.slice(0, 5)].filter(Boolean).map((i) => abs(i as string)),
         about: { "@type": "Residence", name: l.title, address: { "@type": "PostalAddress", streetAddress: l.address || undefined, addressLocality: l.city || undefined, addressRegion: "FL", addressCountry: "US" } },
-        ...(priceNum ? { offers: { "@type": "Offer", price: priceNum, priceCurrency: "USD", availability: "https://schema.org/InStock", seller: { "@id": abs("/#agent") } } } : {}) },
+        ...(priceNum && isActive(l) ? { offers: { "@type": "Offer", price: priceNum, priceCurrency: "USD", availability: "https://schema.org/InStock", seller: { "@id": abs("/#agent") } } } : {}) },
       breadcrumbs([["Home", "/"], ["Listings", "/listings"], [l.title, hrefFor(l)]]),
     ],
   };
@@ -86,9 +91,10 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
           <span className="ml-auto flex flex-wrap items-center gap-3">
             {mlsUrl ? <a href={mlsUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>View on MLS</T></a>
               : l.mls ? <a href={mlsAsk} className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>Request MLS sheet</T></a> : null}
-            <span className="text-2xl font-semibold text-navy">{money(l.price)}</span>
+            <span className="text-2xl font-semibold text-navy">{active ? money(l.price) : l.status}</span>
           </span>
         </div>
+        {!active && <p className="mt-4 rounded border border-gold bg-cream px-4 py-3 text-sm font-semibold text-navy"><T>This property is currently off the market and is not available for sale. Contact Tony to hear about similar homes.</T></p>}
         <div className="mt-6"><Gallery images={images} title={l.title} /></div>
 
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-3">
@@ -103,8 +109,8 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
             </Card>
 
             <Card title="Description">
-              {l.headline && /·|MLS/.test(l.headline) && <p className="mb-4 rounded bg-cream/70 px-4 py-3 text-sm font-semibold text-navy">{l.headline}</p>}
-              <div className="space-y-4 text-navy/80">{paragraphs.map((p, k) => <p key={k}>{p}</p>)}</div>
+              {l.headline && /·|MLS/.test(l.headline) && <p className="mb-4 rounded bg-cream/70 px-4 py-3 text-sm font-semibold text-navy">{scrub(l.headline, active)}</p>}
+              <div className="space-y-4 text-navy/80">{paragraphs.map((p, k) => <p key={k}>{scrub(p, active)}</p>)}</div>
             </Card>
 
             <Card title="Highlights">
@@ -127,7 +133,7 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
 
             <Card title="Details">
               <div className="mb-6 grid gap-x-10 rounded bg-cream/60 px-5 py-2 md:grid-cols-2">
-                <dl>{l.mls && <Row k="Property ID" v={l.mls} />}<Row k="Price" v={money(l.price)} />{l.land && <Row k="Land area" v={`${Number(l.land).toLocaleString()} sqft`} />}</dl>
+                <dl>{l.mls && <Row k="Property ID" v={l.mls} />}<Row k="Price" v={active ? money(l.price) : l.status} />{l.land && <Row k="Land area" v={`${Number(l.land).toLocaleString("en-US")} sqft`} />}</dl>
                 <dl><Row k="Property type" v={l.type || "—"} /><Row k="Property status" v={l.status} /></dl>
               </div>
               {!!l.details?.length && (<>
@@ -136,7 +142,7 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
               </>)}
             </Card>
 
-            <Card title="Mortgage calculator"><MortgageCalculator price={Number(l.price) || 1000000} hoa={hoa} tax={tax} /></Card>
+            {active && <Card title="Mortgage calculator"><MortgageCalculator price={Number(l.price) || 1000000} hoa={hoa} tax={tax} /></Card>}
 
             <Card title="Neighborhood, schools & map"><NearbyMap place={`${l.title.includes(l.city) ? l.title : l.title + ", " + l.city}, FL`} /></Card>
 
