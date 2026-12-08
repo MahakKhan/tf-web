@@ -12,6 +12,7 @@ export async function POST(req: Request) {
   const interest = s(b.interest || b.subject || b.property || b.title, 160);
   const isValuation = /valuation/i.test(interest);
   const name = s(b.name, 120), email = s(b.email, 160), phone = s(b.phone, 60);
+  if (isValuation && (!name || !email || !phone)) return Response.json({ ok: false }, { status: 400 });
   if (!isValuation && (!name || !email)) return Response.json({ ok: false }, { status: 400 });
   if (email && !/^\S+@\S+\.\S+$/.test(email)) return Response.json({ ok: false }, { status: 400 });
 

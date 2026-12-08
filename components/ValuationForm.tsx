@@ -21,7 +21,7 @@ export default function ValuationForm() {
       <input name="size" inputMode="numeric" placeholder="Approx. size (sqft)" className={f} />
       <select name="timeline" defaultValue="" className={f}><option value="" disabled>When are you thinking of selling?</option><option>As soon as possible</option><option>Within 3 months</option><option>3–6 months</option><option>Just curious</option></select>
       <input name="name" required placeholder="Full name" className={f} />
-      <input name="phone" placeholder="Phone / WhatsApp" className={f} />
+      <input name="phone" type="tel" required placeholder="Phone / WhatsApp" className={f} />
       <input name="email" type="email" required placeholder="Email" className={`${f} md:col-span-2`} />
       <textarea name="message" rows={3} placeholder="Anything else Tony should know? (upgrades, views, recent sales nearby)" className={`${f} md:col-span-2`} />
       <button disabled={state === "sending"} className="rounded bg-gold px-6 py-3.5 font-semibold text-navy hover:bg-gold-light md:col-span-2">{state === "sending" ? "Sending…" : "Get my free valuation"}</button>

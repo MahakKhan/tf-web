@@ -35,7 +35,6 @@ export default function Header() {
           <LangToggle />
           <SavedLink />
           <Link href="/account" aria-label="My account" title="My account" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 hover:border-gold hover:text-gold"><svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-none stroke-current" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" strokeLinecap="round" /></svg></Link>
-          <a href={`tel:${site.tel}`} className="whitespace-nowrap text-sm font-medium hover:text-gold">{site.phone}</a>
           <a href={site.whatsapp} className="whitespace-nowrap rounded bg-gold px-4 py-2.5 text-sm font-semibold text-navy hover:bg-gold-light">Book a Call</a>
         </div>
         <MobileMenu items={nav.map((n) => ({ href: n.href, label: n.label }))} whatsapp={site.whatsapp} />

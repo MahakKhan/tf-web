@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -84,7 +85,7 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
       <div className="mx-auto max-w-7xl px-5 pb-20 pt-6">
         <nav className="text-xs text-navy/60"><Link href="/" className="hover:text-gold-dark"><T>Home</T></Link> › <Link href="/listings" className="hover:text-gold-dark">{l.type || "Listings"}</Link> › <span className="text-navy">{l.title}</span></nav>
         <h1 className="mt-4 text-3xl text-navy md:text-4xl">{l.title}</h1>
-        <p className="mt-1 text-sm text-navy/65">{l.city}, United States</p>
+        <p className="mt-1 text-sm text-navy/65">{l.city ? `${l.city}, United States` : "South Florida, United States"}</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="rounded bg-navy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">{l.status}</span>
           {isFeatured(l) && <span className="rounded bg-gold px-3 py-1 text-xs font-semibold uppercase tracking-wider text-navy"><T>Featured Listing</T></span>}
@@ -148,7 +149,7 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
 
             <Card title="Contact Information" id="enquiry">
               <div className="mb-5 flex items-center gap-4">
-                <div className="relative h-16 w-16 overflow-hidden rounded-full"><Image src="/site/tony-portrait.jpg" alt="Tony Fakiri" fill sizes="64px" className="object-cover" /></div>
+                <div className="relative h-16 w-16 overflow-hidden rounded-full"><Image src="/site/tony-portrait.jpg" alt="Tony Fakiri" fill sizes="64px" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" /></div>
                 <div><p className="font-semibold text-navy"><T>Tony Fakiri</T></p><p className="text-sm text-navy/65"><a href={`tel:${site.tel}`} className="hover:text-gold-dark">{site.phone}</a> · <a href={site.whatsapp} className="hover:text-gold-dark"><T>WhatsApp</T></a></p></div>
               </div>
               <h3 className="mb-3 text-lg text-navy"><T>Enquire about this property</T></h3>
@@ -156,8 +157,8 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
             </Card>
 
             <div className="flex justify-between gap-4 text-sm">
-              <Link href={hrefFor(prev)} className="flex items-center gap-3 font-semibold text-gold-dark hover:underline">{prev.image && <Image src={prev.image} alt="" width={56} height={40} className="h-10 w-14 rounded object-cover" />}‹ Prev</Link>
-              <Link href={hrefFor(next)} className="flex items-center gap-3 font-semibold text-gold-dark hover:underline">Next ›{next.image && <Image src={next.image} alt="" width={56} height={40} className="h-10 w-14 rounded object-cover" />}</Link>
+              <Link href={hrefFor(prev)} className="flex items-center gap-3 font-semibold text-gold-dark hover:underline">{prev.image && <Image src={prev.image} alt="" width={56} height={40} className="h-10 w-14 rounded object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}‹ Prev</Link>
+              <Link href={hrefFor(next)} className="flex items-center gap-3 font-semibold text-gold-dark hover:underline">Next ›{next.image && <Image src={next.image} alt="" width={56} height={40} className="h-10 w-14 rounded object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}</Link>
             </div>
           </div>
 

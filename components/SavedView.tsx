@@ -47,7 +47,6 @@ export default function SavedView({ items }: { items: Item[] }) {
       ) : (
         <p className="mt-4 rounded-lg border border-silver-dark p-8 text-center text-navy/70">No saved searches yet. Use &ldquo;Save search&rdquo; on the listings page.</p>
       )}
-      <p className="mt-10 rounded bg-cream px-4 py-3 text-sm text-navy">Email alerts for new listings need accounts and email sending, which are not set up yet.</p>
     </div>
   );
 }

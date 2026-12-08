@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { neighborhoods } from "@/lib/neighborhoods";
@@ -24,7 +25,7 @@ export default function Neighborhoods() {
               <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map(([slug, n]) => (
                   <Link key={slug} href={`/neighborhoods/${slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-navy">
-                    <Image src={n.image} alt="" fill sizes="33vw" className="object-cover opacity-80 transition duration-500 group-hover:scale-105" />
+                    <Image src={n.image} alt="" fill sizes="33vw" className="object-cover opacity-80 transition duration-500 group-hover:scale-105" placeholder="blur" blurDataURL={BLUR} loading="eager" />
                     <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy-deep/90 to-transparent p-6 text-white">
                       <h3 className="text-2xl">{n.name}</h3>
                       <p className="mt-1 line-clamp-2 text-sm text-white/80">{n.blurb}</p>

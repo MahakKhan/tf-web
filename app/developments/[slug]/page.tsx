@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
@@ -41,7 +42,7 @@ async function Project({ params }: PageProps<"/developments/[slug]">) {
     <>
       <JsonLd data={ld} />
       <section className="relative bg-navy text-white">
-        {l.image && <Image src={l.image} alt="" fill priority sizes="100vw" className="object-cover opacity-40" />}
+        {l.image && <Image src={l.image} alt="" fill priority sizes="100vw" className="object-cover opacity-40" placeholder="blur" blurDataURL={BLUR} />}
         <div className="relative mx-auto max-w-7xl px-5 py-24">
           <nav className="text-xs text-white/70"><Link href="/developments" className="hover:text-gold"><T>New Developments</T></Link> › {l.title}</nav>
           <div className="mt-4 flex flex-wrap gap-2">{tags.map((t) => <span key={t} className="rounded bg-gold px-3 py-1 text-xs font-semibold uppercase tracking-wider text-navy">{t}</span>)}<span className="rounded bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider"><T>Pre-construction</T></span></div>
@@ -91,7 +92,7 @@ async function Project({ params }: PageProps<"/developments/[slug]">) {
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {others.map((o) => (
                 <Link key={o.id} href={`/developments/${o.slug}`} className="group overflow-hidden rounded-lg bg-white shadow-sm hover:shadow-xl">
-                  <div className="relative aspect-[4/3]">{o.image && <Image src={o.image} alt={o.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" />}</div>
+                  <div className="relative aspect-[4/3]">{o.image && <Image src={o.image} alt={o.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" placeholder="blur" blurDataURL={BLUR} loading="eager" />}</div>
                   <div className="p-4"><h3 className="text-lg text-navy">{o.title}</h3><p className="text-sm text-navy/60">{o.city || "South Florida"}</p></div>
                 </Link>
               ))}

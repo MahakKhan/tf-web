@@ -33,6 +33,11 @@ async function Neighborhood({ params }: PageProps<"/neighborhoods/[slug]">) {
       <section className="mx-auto max-w-7xl px-5 py-16">
         <h2 className="text-3xl text-navy">Why {n.name}</h2>
         <ul className="mt-5 grid gap-3 md:grid-cols-3">{n.why.map((w) => <li key={w} className="rounded-lg bg-silver p-5 text-navy"><span className="mr-2 text-gold-dark">✓</span>{w}</li>)}</ul>
+        {n.guide && (
+          <div className="mt-14 grid gap-x-10 gap-y-8 md:grid-cols-2">
+            {n.guide.map(([h, p]) => <div key={h}><h3 className="text-xl text-navy">{h}</h3><p className="mt-2 text-navy/75">{p}</p></div>)}
+          </div>
+        )}
         <h2 className="mt-16 text-3xl text-navy">Properties in {n.name}</h2>
         {here.length ? (
           <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">{here.map((l) => <ListingCard key={l.id} l={l} />)}</div>

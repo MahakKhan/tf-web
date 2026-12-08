@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import DevTabs from "@/components/DevTabs";
 import HeroSlider from "@/components/HeroSlider";
@@ -73,7 +74,7 @@ export default async function Home() {
         <div className="mt-12 flex flex-wrap justify-center gap-6 text-left">
           {homes.map((l) => (
             <Link key={l.id} href={`/listings/${l.slug}`} className="group relative block aspect-[3/4] w-full overflow-hidden rounded-lg bg-navy md:w-[calc((100%-3rem)/3)]">
-              {l.image && <Image src={l.image} alt={l.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" />}
+              {l.image && <Image src={l.image} alt={l.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" placeholder="blur" blurDataURL={BLUR} loading="eager" />}
               <span className="absolute left-4 top-4 rounded bg-gold px-3 py-1 text-xs font-semibold text-navy">{isActive(l) ? <T>Featured</T> : <T>Off Market</T>}</span>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/60 to-transparent p-6 pt-24 text-white">
                 <p className="text-sm text-gold">{l.city} • {isActive(l) ? money(l.price) : l.status}</p>
@@ -106,7 +107,7 @@ export default async function Home() {
 
       {/* Advisor */}
       <section className="bg-gradient-to-b from-[#fbf6ea] to-white"><div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 md:grid-cols-2">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-xl"><Image src="/site/tony-portrait.jpg" alt="Tony Fakiri" fill sizes="50vw" className="object-cover" /></div>
+        <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-xl"><Image src="/site/tony-portrait.jpg" alt="Tony Fakiri" fill sizes="50vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" /></div>
         <div>
           <Eyebrow><T>Meet your advisor</T></Eyebrow>
           <h2 className="mt-3 text-4xl text-navy md:text-5xl"><T>Tony Fakiri</T></h2>
@@ -143,7 +144,7 @@ export default async function Home() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {tiles.map(([slug, name, img]) => (
             <Link key={slug} href={`/neighborhoods/${slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-navy">
-              <Image src={img} alt={name} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" />
+              <Image src={img} alt={name} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" placeholder="blur" blurDataURL={BLUR} loading="eager" />
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy-deep/90 via-transparent to-transparent p-6 text-left text-white">
                 <h3 className="text-2xl">{name}</h3><span className="text-sm text-gold"><T>View properties →</T></span>
               </div>
@@ -162,7 +163,7 @@ export default async function Home() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {localNews.slice(0, 3).map((a) => (
               <Link key={a.slug} href={`/news/${a.slug}`} className="group overflow-hidden rounded-lg bg-white shadow-sm transition hover:shadow-xl">
-                <div className="relative aspect-[16/10] bg-navy"><Image src={a.image} alt="" fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" /></div>
+                <div className="relative aspect-[16/10] bg-navy"><Image src={a.image} alt="" fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" placeholder="blur" blurDataURL={BLUR} loading="eager" /></div>
                 <div className="p-6"><p className="text-xs uppercase tracking-widest text-gold-dark">{a.city}</p><h3 className="mt-2 text-xl leading-snug text-navy">{a.title}</h3><p className="mt-2 text-sm text-navy/70">{a.excerpt}</p></div>
               </Link>
             ))}
@@ -172,7 +173,7 @@ export default async function Home() {
 
       {/* Selling */}
       <section className="relative isolate overflow-hidden bg-navy text-center text-white">
-        <Image src="/listings/2000-ocean-2/main.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover" />
+        <Image src="/listings/2000-ocean-2/main.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/75 via-navy/55 to-navy-deep/80" />
         <div className="mx-auto max-w-3xl px-5 py-14 md:py-16">
           <Eyebrow light><T>Selling with Tony</T></Eyebrow>

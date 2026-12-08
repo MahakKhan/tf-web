@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import { useState } from "react";
 import type { Listing } from "@/lib/listingTypes";
@@ -20,7 +21,7 @@ export default function DevTabs({ devs }: { devs: Listing[] }) {
         {shown.map((l) => (
           <div key={l.id} className="overflow-hidden rounded-lg border border-silver-dark bg-white shadow-sm">
             <div className="relative aspect-[4/3] bg-silver">
-              {l.image && <Image src={l.image} alt={l.title} fill sizes="25vw" className="object-cover" />}
+              {l.image && <Image src={l.image} alt={l.title} fill sizes="25vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}
               <span className="absolute left-3 top-3 rounded bg-navy px-2 py-1 text-[10px] uppercase tracking-wider text-gold">{l.status}</span>
             </div>
             <div className="p-4">

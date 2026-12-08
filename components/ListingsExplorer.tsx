@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
@@ -17,6 +18,8 @@ export type Item = {
 const money = (p: string | null) => (p ? "$" + Number(p).toLocaleString("en-US") : "Contact for pricing");
 const f = "w-full rounded border border-silver-dark bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-gold";
 const prices = [0, 250000, 500000, 750000, 1000000, 1500000, 2000000, 3000000, 5000000, 10000000];
+/** "3465" -> "3,465"; ranges such as "1,848–5,156" are shown as typed (never NaN). */
+const sizeText = (s: string) => (/^[\d,]+(\.\d+)?$/.test(s) ? Number(s.replace(/,/g, "")).toLocaleString("en-US") : s);
 const blank = { q: "", city: "", status: "", type: "", beds: "", baths: "", minArea: "", maxArea: "", mls: "", minPrice: "", maxPrice: "" };
 
 export default function ListingsExplorer({ items }: { items: Item[] }) {
@@ -94,7 +97,7 @@ export default function ListingsExplorer({ items }: { items: Item[] }) {
             <article key={i.id} onMouseEnter={() => setActive(i.id)} onMouseLeave={() => setActive(null)} className={`overflow-hidden rounded-lg border bg-white shadow-sm transition ${active === i.id ? "border-gold shadow-lg" : "border-silver-dark"}`}>
               <div className="md:flex">
                 <Link href={i.href} className="relative block aspect-[4/3] bg-silver md:w-[42%] md:shrink-0 md:aspect-auto md:min-h-[210px]">
-                  {i.image && <Image src={i.image} alt={i.title} fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" />}
+                  {i.image && <Image src={i.image} alt={i.title} fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}
                   <span className="absolute left-3 top-3 flex gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                     <span className="rounded bg-navy/85 px-2 py-1">{i.status}</span>
                     <span className="rounded bg-navy/85 px-2 py-1 text-gold">{i.featured ? "Featured Listing" : "New Development"}</span>
@@ -105,13 +108,13 @@ export default function ListingsExplorer({ items }: { items: Item[] }) {
                     <p className="text-xs uppercase tracking-widest text-navy/50">{i.type}</p>
                     <p className="mt-1 text-xl font-semibold text-navy">{money(i.price)}</p>
                     <h3 className="mt-2 !font-sans text-base font-semibold text-navy"><Link href={i.href} className="hover:text-gold-dark">{i.title}</Link></h3>
-                    <p className="mt-1 text-sm text-navy/60">{i.city}, United States</p>
-                    {(i.beds || i.baths || i.size) && <p className="mt-3 flex gap-5 text-sm text-navy/75">{i.beds && <span>🛏 {i.beds}</span>}{i.baths && <span>🛁 {i.baths}</span>}{i.size && <span>📐 {Number(i.size).toLocaleString("en-US")} SqFt</span>}</p>}
+                    <p className="mt-1 text-sm text-navy/60">{i.city ? `${i.city}, United States` : "South Florida, United States"}</p>
+                    {(i.beds || i.baths || i.size) && <p className="mt-3 flex gap-5 text-sm text-navy/75">{i.beds && <span>🛏 {i.beds}</span>}{i.baths && <span>🛁 {i.baths}</span>}{i.size && <span>📐 {sizeText(i.size)} SqFt</span>}</p>}
                   </div>
                 </div>
               </div>
               <div className="flex items-center justify-between border-t border-silver-dark px-5 py-3">
-                <div className="flex items-center gap-3 text-sm text-navy/70"><span className="relative h-8 w-8 overflow-hidden rounded-full"><Image src="/site/tony-portrait.jpg" alt="" fill sizes="32px" className="object-cover" /></span>Tony Fakiri</div>
+                <div className="flex items-center gap-3 text-sm text-navy/70"><span className="relative h-8 w-8 overflow-hidden rounded-full"><Image src="/site/tony-portrait.jpg" alt="" fill sizes="32px" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" /></span>Tony Fakiri</div>
                 <div className="flex gap-2">
                   <Link href={`${i.href}#enquiry`} className="rounded border border-gold px-3 py-1.5 text-sm text-gold-dark hover:bg-gold hover:text-navy">✉ Email</Link>
                   <button onClick={() => toggleFav(i.id)} aria-label="Favorite" className={`h-9 w-9 rounded border border-gold ${favs.includes(i.id) ? "bg-gold text-navy" : "text-gold-dark hover:bg-gold/20"}`}>{favs.includes(i.id) ? "♥" : "♡"}</button>

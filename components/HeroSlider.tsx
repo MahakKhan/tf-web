@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import { useEffect, useState } from "react";
 
 export type Slide = { src: string; name: string };
@@ -17,7 +18,7 @@ export default function HeroSlider({ slides, interval = 6000 }: { slides: Slide[
   return (
     <div className="absolute inset-0" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {slides.map((s, k) => (
-        <Image key={s.src} src={s.src} alt="" fill sizes="100vw" priority={k === 0} className={`object-cover transition-opacity duration-1000 ${k === i ? "opacity-100" : "opacity-0"}`} />
+        <Image key={s.src} src={s.src} alt="" fill sizes="100vw" priority={k === 0} loading={k === 0 ? undefined : "eager"} className={`object-cover transition-opacity duration-1000 ${k === i ? "opacity-100" : "opacity-0"}`} placeholder="blur" blurDataURL={BLUR} />
       ))}
       <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/60 via-navy-deep/30 to-navy-deep/60" />
       <button aria-label="Previous photo" onClick={() => go(i - 1)} className="absolute left-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-navy-deep/40 text-xl text-white backdrop-blur hover:bg-gold hover:text-navy md:flex">‹</button>
