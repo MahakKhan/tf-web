@@ -23,17 +23,17 @@ export default function HomeValuation() {
           {[["No pressure", "A valuation is information, not a commitment to list."], ["Real numbers", "Based on recent nearby sales, current competition and condition, not an automated guess."], ["Fast", "Most owners hear back the same day."]].map(([t, d]) => (
             <div key={t} className="rounded-lg border border-silver-dark p-6"><h3 className="text-xl text-navy">{t}</h3><p className="mt-1 text-sm text-navy/70">{d}</p></div>
           ))}
-          <a href={site.whatsapp} className="block rounded bg-gold px-6 py-3.5 text-center font-semibold text-navy hover:bg-gold-light"><T>Prefer WhatsApp? Message Tony</T></a>
+          <a href={site.whatsapp} className="block rounded bg-navy px-6 py-3.5 text-center font-semibold text-white hover:bg-navy-soft"><T>Prefer WhatsApp? Message Tony</T></a>
         </aside>
       </section>
 
       <section className="bg-silver py-20">
         <div className="mx-auto max-w-7xl px-5 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-dark"><T>The process</T></p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-navy"><T>The process</T></p>
           <h2 className="mt-3 text-4xl text-navy"><T>How a valuation is performed</T></h2>
           <div className="mt-12 grid gap-6 text-left md:grid-cols-3">
             {[["01", "Review your property", "Location, size, layout, upgrades, views and condition all affect value."], ["02", "Compare the market", "Recent sales of similar homes nearby, plus what is currently for sale."], ["03", "Recommend a price", "A realistic range and a pricing strategy tailored to your timeline."]].map(([n, t, d]) => (
-              <div key={n} className="relative rounded-lg bg-white p-8 shadow-sm"><span className="absolute right-6 top-4 font-display text-6xl text-gold/25">{n}</span><h3 className="text-xl text-navy">{t}</h3><p className="mt-3 text-sm text-navy/70">{d}</p></div>
+              <div key={n} className="relative rounded-lg bg-white p-8 shadow-sm"><span className="absolute right-6 top-4 font-display text-6xl text-navy/10">{n}</span><h3 className="text-xl text-navy">{t}</h3><p className="mt-3 text-sm text-navy/70">{d}</p></div>
             ))}
           </div>
         </div>

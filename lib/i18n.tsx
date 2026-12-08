@@ -122,7 +122,7 @@ export function LangToggle({ className = "" }: { className?: string }) {
   return (
     <div translate="no" className={`flex items-center overflow-hidden rounded-full border border-white/25 text-xs font-semibold ${className}`} role="group" aria-label="Language">
       {(["en", "es"] as const).map((l) => (
-        <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={`px-2.5 py-1.5 uppercase ${lang === l ? "bg-gold text-navy" : "text-white/80 hover:text-gold"}`}>{l}</button>
+        <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={`px-2.5 py-1.5 uppercase ${lang === l ? "bg-white text-navy" : "text-white/80 hover:text-white"}`}>{l}</button>
       ))}
     </div>
   );

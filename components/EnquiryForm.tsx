@@ -9,8 +9,8 @@ export default function EnquiryForm({ title }: { title: string }) {
     const r = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
     setState(r.ok ? "done" : "error");
   }
-  if (state === "done") return <p className="rounded bg-cream p-5 text-navy">Thank you! Tony will be in touch shortly.</p>;
-  const f = "w-full rounded border border-silver-dark bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-gold";
+  if (state === "done") return <p className="rounded bg-silver p-5 text-navy">Thank you! Tony will be in touch shortly.</p>;
+  const f = "w-full rounded border border-silver-dark bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-navy";
   return (
     <form onSubmit={submit} className="grid gap-3 md:grid-cols-2">
       <input name="name" required placeholder="Name" className={f} />

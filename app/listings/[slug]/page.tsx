@@ -83,19 +83,19 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
     <div className="bg-silver/60">
       <JsonLd data={ld} />
       <div className="mx-auto max-w-7xl px-5 pb-20 pt-6">
-        <nav className="text-xs text-navy/60"><Link href="/" className="hover:text-gold-dark"><T>Home</T></Link> › <Link href="/listings" className="hover:text-gold-dark">{l.type || "Listings"}</Link> › <span className="text-navy">{l.title}</span></nav>
+        <nav className="text-xs text-navy/60"><Link href="/" className="hover:text-navy hover:underline"><T>Home</T></Link> › <Link href="/listings" className="hover:text-navy hover:underline">{l.type || "Listings"}</Link> › <span className="text-navy">{l.title}</span></nav>
         <h1 className="mt-4 text-3xl text-navy md:text-4xl">{l.title}</h1>
         <p className="mt-1 text-sm text-navy/65">{l.city ? `${l.city}, United States` : "South Florida, United States"}</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="rounded bg-navy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">{l.status}</span>
-          {isFeatured(l) && <span className="rounded bg-gold px-3 py-1 text-xs font-semibold uppercase tracking-wider text-navy"><T>Featured Listing</T></span>}
+          {isFeatured(l) && <span className="rounded bg-navy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white"><T>Featured Listing</T></span>}
           <span className="ml-auto flex flex-wrap items-center gap-3">
             {mlsUrl ? <a href={mlsUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>View on MLS</T></a>
               : l.mls ? <a href={mlsAsk} className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>Request MLS sheet</T></a> : null}
             <span className="text-2xl font-semibold text-navy">{active ? money(l.price) : l.status}</span>
           </span>
         </div>
-        {!active && <p className="mt-4 rounded border border-gold bg-cream px-4 py-3 text-sm font-semibold text-navy"><T>This property is currently off the market and is not available for sale. Contact Tony to hear about similar homes.</T></p>}
+        {!active && <p className="mt-4 rounded border border-navy bg-silver px-4 py-3 text-sm font-semibold text-navy"><T>This property is currently off the market and is not available for sale. Contact Tony to hear about similar homes.</T></p>}
         <div className="mt-6"><Gallery images={images} title={l.title} /></div>
 
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-3">
@@ -110,22 +110,22 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
             </Card>
 
             <Card title="Description">
-              {l.headline && /·|MLS/.test(l.headline) && <p className="mb-4 rounded bg-cream/70 px-4 py-3 text-sm font-semibold text-navy">{scrub(l.headline, active)}</p>}
+              {l.headline && /·|MLS/.test(l.headline) && <p className="mb-4 rounded bg-silver/70 px-4 py-3 text-sm font-semibold text-navy">{scrub(l.headline, active)}</p>}
               <div className="space-y-4 text-navy/80">{paragraphs.map((p, k) => <p key={k}>{scrub(p, active)}</p>)}</div>
             </Card>
 
             <Card title="Highlights">
-              <ul className="grid gap-3 sm:grid-cols-2">{hl.map((h) => <li key={h} className="flex gap-3 text-sm text-navy/85"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold/25 text-xs text-gold-dark">✓</span>{h}</li>)}</ul>
+              <ul className="grid gap-3 sm:grid-cols-2">{hl.map((h) => <li key={h} className="flex gap-3 text-sm text-navy/85"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy/25 text-xs text-navy">✓</span>{h}</li>)}</ul>
             </Card>
 
             <Card title="Video tour">
               {video ? (
                 <div className="relative aspect-video overflow-hidden rounded bg-navy"><iframe title={`${l.title} video`} loading="lazy" allowFullScreen className="absolute inset-0 h-full w-full border-0" src={`https://www.youtube-nocookie.com/embed/${video}`} /></div>
               ) : (
-                <div className="flex flex-col items-start gap-4 rounded bg-cream/60 p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col items-start gap-4 rounded bg-silver/60 p-6 sm:flex-row sm:items-center sm:justify-between">
                   <p className="max-w-md text-sm text-navy/80"><T>Want to see it before you visit? Ask Tony for a private video walkthrough, or watch his latest tours on YouTube.</T></p>
                   <div className="flex shrink-0 flex-wrap gap-3">
-                    <a href={`https://wa.me/19545914770?text=${encodeURIComponent(`Hi Tony, could you send me a video walkthrough of ${l.title}?`)}`} className="rounded bg-gold px-5 py-2.5 text-sm font-semibold text-navy hover:bg-gold-light"><T>Request a video tour</T></a>
+                    <a href={`https://wa.me/19545914770?text=${encodeURIComponent(`Hi Tony, could you send me a video walkthrough of ${l.title}?`)}`} className="rounded bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-soft"><T>Request a video tour</T></a>
                     <a href={social[3].href} target="_blank" rel="noopener noreferrer" className="rounded border border-navy px-5 py-2.5 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>Tony on YouTube</T></a>
                   </div>
                 </div>
@@ -133,7 +133,7 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
             </Card>
 
             <Card title="Details">
-              <div className="mb-6 grid gap-x-10 rounded bg-cream/60 px-5 py-2 md:grid-cols-2">
+              <div className="mb-6 grid gap-x-10 rounded bg-silver/60 px-5 py-2 md:grid-cols-2">
                 <dl>{l.mls && <Row k="Property ID" v={l.mls} />}<Row k="Price" v={active ? money(l.price) : l.status} />{l.land && <Row k="Land area" v={`${Number(l.land).toLocaleString("en-US")} sqft`} />}</dl>
                 <dl><Row k="Property type" v={l.type || "—"} /><Row k="Property status" v={l.status} /></dl>
               </div>
@@ -150,15 +150,15 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
             <Card title="Contact Information" id="enquiry">
               <div className="mb-5 flex items-center gap-4">
                 <div className="relative h-16 w-16 overflow-hidden rounded-full"><Image src="/site/tony-portrait.jpg" alt="Tony Fakiri" fill sizes="64px" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" /></div>
-                <div><p className="font-semibold text-navy"><T>Tony Fakiri</T></p><p className="text-sm text-navy/65"><a href={`tel:${site.tel}`} className="hover:text-gold-dark">{site.phone}</a> · <a href={site.whatsapp} className="hover:text-gold-dark"><T>WhatsApp</T></a></p></div>
+                <div><p className="font-semibold text-navy"><T>Tony Fakiri</T></p><p className="text-sm text-navy/65"><a href={`tel:${site.tel}`} className="hover:text-navy hover:underline">{site.phone}</a> · <a href={site.whatsapp} className="hover:text-navy hover:underline"><T>WhatsApp</T></a></p></div>
               </div>
               <h3 className="mb-3 text-lg text-navy"><T>Enquire about this property</T></h3>
               <EnquiryForm title={l.title} />
             </Card>
 
             <div className="flex justify-between gap-4 text-sm">
-              <Link href={hrefFor(prev)} className="flex items-center gap-3 font-semibold text-gold-dark hover:underline">{prev.image && <Image src={prev.image} alt="" width={56} height={40} className="h-10 w-14 rounded object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}‹ Prev</Link>
-              <Link href={hrefFor(next)} className="flex items-center gap-3 font-semibold text-gold-dark hover:underline">Next ›{next.image && <Image src={next.image} alt="" width={56} height={40} className="h-10 w-14 rounded object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}</Link>
+              <Link href={hrefFor(prev)} className="flex items-center gap-3 font-semibold text-navy hover:underline">{prev.image && <Image src={prev.image} alt="" width={56} height={40} className="h-10 w-14 rounded object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}‹ Prev</Link>
+              <Link href={hrefFor(next)} className="flex items-center gap-3 font-semibold text-navy hover:underline">Next ›{next.image && <Image src={next.image} alt="" width={56} height={40} className="h-10 w-14 rounded object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}</Link>
             </div>
           </div>
 
@@ -166,7 +166,7 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
             <div className="rounded-lg border border-silver-dark bg-white p-6 shadow-md">
               <h2 className="mb-4 text-xl text-navy"><T>Schedule a tour</T></h2>
               <TourForm title={l.title} />
-              <a href={site.whatsapp} className="mt-4 block text-center text-sm font-semibold text-gold-dark hover:underline"><T>Or message Tony on WhatsApp</T></a>
+              <a href={site.whatsapp} className="mt-4 block text-center text-sm font-semibold text-navy hover:underline"><T>Or message Tony on WhatsApp</T></a>
             </div>
           </aside>
         </div>

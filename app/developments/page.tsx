@@ -22,7 +22,7 @@ export default async function Developments() {
           ))}
         </div>
         <DevelopmentsBrowser devs={devs} />
-        <div className="mt-14 text-center"><a href={site.whatsapp} className="rounded bg-gold px-7 py-3.5 font-semibold text-navy hover:bg-gold-light"><T>Ask Tony about a project</T></a></div>
+        <div className="mt-14 text-center"><a href={site.whatsapp} className="rounded bg-navy px-7 py-3.5 font-semibold text-white hover:bg-navy-soft"><T>Ask Tony about a project</T></a></div>
       </section>
     </>
   );

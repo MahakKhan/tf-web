@@ -86,7 +86,7 @@ export default function ListingsAdmin({ kind }: { kind: "home" | "development" }
           <div key={l.id} className={ui.card + " flex flex-wrap items-center gap-4 !p-3"}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {l.image ? <img src={l.image} alt="" className="h-16 w-24 rounded object-cover" /> : <div className="h-16 w-24 rounded bg-silver" />}
-            <div className="min-w-0 flex-1"><p className="truncate font-semibold text-navy">{l.title}</p><p className="text-sm text-navy/60">{l.city || "—"} · {l.status} · {money(l.price)}{l.featured && <span className="ml-2 rounded bg-gold px-1.5 text-xs font-semibold text-navy">Featured</span>}</p></div>
+            <div className="min-w-0 flex-1"><p className="truncate font-semibold text-navy">{l.title}</p><p className="text-sm text-navy/60">{l.city || "—"} · {l.status} · {money(l.price)}{l.featured && <span className="ml-2 rounded bg-navy px-1.5 text-xs font-semibold text-white">Featured</span>}</p></div>
             <a href={hrefFor(l)} target="_blank" className={ui.btn2}>View</a>
             <button onClick={() => { setNote(""); setEdit(fromListing(l)); }} className={ui.btn2}>Edit</button>
             <button className={ui.danger} onClick={async () => { if (confirm(`Delete “${l.title}” from the site?`)) { await api(`/api/admin/listings/${l.id}`, "DELETE"); setNote("Deleted."); load(); } }}>Delete</button>

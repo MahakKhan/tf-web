@@ -19,7 +19,7 @@ export default function MortgageCalculator({ price = 1000000, hoa = 0, tax = 0 }
   const r = rate$ / 100 / 12, n = years * 12;
   const pi = loan <= 0 ? 0 : r === 0 ? loan / n : (loan * r) / (1 - Math.pow(1 + r, -n));
   const total = pi + hoa$ + tax$ / 12;
-  const f = "w-full rounded border border-silver-dark bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-gold";
+  const f = "w-full rounded border border-silver-dark bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-navy";
   const L = ({ l, children }: { l: string; children: React.ReactNode }) => <label className="block text-xs font-semibold uppercase tracking-wider text-navy/60">{l}<div className="mt-1 font-normal normal-case tracking-normal">{children}</div></label>;
   // Keep only digits and one decimal point while typing (commas are allowed and ignored).
   const clean = (v: string) => { const s = v.replace(/[^0-9.,]/g, ""); const i = s.indexOf("."); return i < 0 ? s : s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, ""); };
@@ -28,14 +28,14 @@ export default function MortgageCalculator({ price = 1000000, hoa = 0, tax = 0 }
     <div className="grid gap-8 md:grid-cols-2">
       <div className="grid grid-cols-2 gap-4">
         <L l="Home price ($)">{txt(p, setP)}</L>
-        <L l={`Down payment (${down}%)`}><input type="range" min={0} max={80} step={1} value={down} onChange={(e) => setDown(+e.target.value)} className="w-full accent-[#D4A24C]" /></L>
+        <L l={`Down payment (${down}%)`}><input type="range" min={0} max={80} step={1} value={down} onChange={(e) => setDown(+e.target.value)} className="w-full accent-[#031a3b]" /></L>
         <L l="Interest rate (%)">{txt(rate, setRate)}</L>
         <L l="Term"><select value={years} onChange={(e) => setYears(+e.target.value)} className={f}><option value={30}>30 years</option><option value={20}>20 years</option><option value={15}>15 years</option></select></L>
         <L l="Monthly HOA ($)">{txt(h, setH)}</L>
         <L l="Annual taxes ($)">{txt(t, setT)}</L>
       </div>
       <div className="flex flex-col justify-center rounded-lg bg-navy p-7 text-white">
-        <p className="text-xs uppercase tracking-widest text-gold">Estimated monthly payment</p>
+        <p className="text-xs uppercase tracking-widest text-white">Estimated monthly payment</p>
         <p className="mt-2 font-display text-5xl">{fmt(total)}</p>
         <dl className="mt-5 space-y-2 text-sm text-white/80">
           <div className="flex justify-between"><dt>Principal &amp; interest</dt><dd>{fmt(pi)}</dd></div>

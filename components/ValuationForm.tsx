@@ -9,8 +9,8 @@ export default function ValuationForm() {
     const r = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
     setState(r.ok ? "done" : "error");
   }
-  if (state === "done") return <p className="rounded bg-cream p-6 text-navy">Thank you! Tony will prepare your valuation and contact you shortly.</p>;
-  const f = "w-full rounded border border-silver-dark bg-white px-4 py-3 text-navy outline-none focus:border-gold";
+  if (state === "done") return <p className="rounded bg-silver p-6 text-navy">Thank you! Tony will prepare your valuation and contact you shortly.</p>;
+  const f = "w-full rounded border border-silver-dark bg-white px-4 py-3 text-navy outline-none focus:border-navy";
   return (
     <form onSubmit={submit} className="grid gap-4 md:grid-cols-2">
       <input name="address" required placeholder="Property address" className={`${f} md:col-span-2`} />
@@ -24,7 +24,7 @@ export default function ValuationForm() {
       <input name="phone" type="tel" required placeholder="Phone / WhatsApp" className={f} />
       <input name="email" type="email" required placeholder="Email" className={`${f} md:col-span-2`} />
       <textarea name="message" rows={3} placeholder="Anything else Tony should know? (upgrades, views, recent sales nearby)" className={`${f} md:col-span-2`} />
-      <button disabled={state === "sending"} className="rounded bg-gold px-6 py-3.5 font-semibold text-navy hover:bg-gold-light md:col-span-2">{state === "sending" ? "Sending…" : "Get my free valuation"}</button>
+      <button disabled={state === "sending"} className="rounded bg-navy px-6 py-3.5 font-semibold text-white hover:bg-navy-soft md:col-span-2">{state === "sending" ? "Sending…" : "Get my free valuation"}</button>
       {state === "error" && <p className="text-red-600 md:col-span-2">Something went wrong. Please try WhatsApp instead.</p>}
     </form>
   );

@@ -27,7 +27,7 @@ export default function MobileMenu({ items, whatsapp }: { items: Item[]; whatsap
     };
   }, []);
 
-  const row = "block px-3 py-2 hover:bg-gold hover:text-navy";
+  const row = "block px-3 py-2 hover:bg-white hover:text-navy";
   return (
     <details ref={ref} className="relative lg:hidden">
       <summary className="cursor-pointer list-none rounded border border-white/30 px-3 py-2 text-sm">Menu</summary>
@@ -37,7 +37,7 @@ export default function MobileMenu({ items, whatsapp }: { items: Item[]; whatsap
         <Link href="/contact" className={row}>Contact</Link>
         <Link href="/account" className={row}>My account</Link>
         <div className="mt-3 flex justify-center"><LangToggle /></div>
-        <a href={whatsapp} className="mt-3 block rounded bg-gold px-3 py-2 text-center font-semibold text-navy">Book a Call</a>
+        <a href={whatsapp} className="mt-3 block rounded bg-white px-3 py-2 text-center font-semibold text-navy">Book a Call</a>
       </div>
     </details>
   );

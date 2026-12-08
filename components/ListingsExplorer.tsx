@@ -16,7 +16,7 @@ export type Item = {
 };
 
 const money = (p: string | null) => (p ? "$" + Number(p).toLocaleString("en-US") : "Contact for pricing");
-const f = "w-full rounded border border-silver-dark bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-gold";
+const f = "w-full rounded border border-silver-dark bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-navy";
 const prices = [0, 250000, 500000, 750000, 1000000, 1500000, 2000000, 3000000, 5000000, 10000000];
 /** "3465" -> "3,465"; ranges such as "1,848–5,156" are shown as typed (never NaN). */
 const sizeText = (s: string) => (/^[\d,]+(\.\d+)?$/.test(s) ? Number(s.replace(/,/g, "")).toLocaleString("en-US") : s);
@@ -79,9 +79,9 @@ export default function ListingsExplorer({ items }: { items: Item[] }) {
             <select value={v.maxPrice} onChange={set("maxPrice")} className={f}><option value="">Max price</option>{prices.slice(1).map((p) => <option key={p} value={p}>{money(String(p))}</option>)}</select>
           </div>
           <div className="mt-4 flex gap-3">
-            <a href="#results" className="flex-1 rounded bg-gold py-3 text-center font-semibold text-navy hover:bg-gold-light">Search</a>
-            <button onClick={saveSearch} disabled={!dirty} className="rounded border border-gold px-4 py-3 text-sm text-gold-dark enabled:hover:bg-gold/20 disabled:opacity-40">{saved ? "Saved ✓" : "Save search"}</button>
-            <button onClick={() => setV(blank)} disabled={!dirty} className="rounded border border-silver-dark px-5 py-3 text-sm text-navy/70 enabled:hover:border-gold disabled:opacity-40">Clear</button>
+            <a href="#results" className="flex-1 rounded bg-navy py-3 text-center font-semibold text-white hover:bg-navy-soft">Search</a>
+            <button onClick={saveSearch} disabled={!dirty} className="rounded border border-navy px-4 py-3 text-sm text-navy enabled:hover:bg-navy/10 disabled:opacity-40">{saved ? "Saved ✓" : "Save search"}</button>
+            <button onClick={() => setV(blank)} disabled={!dirty} className="rounded border border-silver-dark px-5 py-3 text-sm text-navy/70 enabled:hover:border-navy disabled:opacity-40">Clear</button>
           </div>
         </div>
 
@@ -94,20 +94,20 @@ export default function ListingsExplorer({ items }: { items: Item[] }) {
 
         <div className="mt-4 space-y-5">
           {shown.map((i) => (
-            <article key={i.id} onMouseEnter={() => setActive(i.id)} onMouseLeave={() => setActive(null)} className={`overflow-hidden rounded-lg border bg-white shadow-sm transition ${active === i.id ? "border-gold shadow-lg" : "border-silver-dark"}`}>
+            <article key={i.id} onMouseEnter={() => setActive(i.id)} onMouseLeave={() => setActive(null)} className={`overflow-hidden rounded-lg border bg-white shadow-sm transition ${active === i.id ? "border-navy shadow-lg" : "border-silver-dark"}`}>
               <div className="md:flex">
                 <Link href={i.href} className="relative block aspect-[4/3] bg-silver md:w-[42%] md:shrink-0 md:aspect-auto md:min-h-[210px]">
                   {i.image && <Image src={i.image} alt={i.title} fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}
                   <span className="absolute left-3 top-3 flex gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                     <span className="rounded bg-navy/85 px-2 py-1">{i.status}</span>
-                    <span className="rounded bg-navy/85 px-2 py-1 text-gold">{i.featured ? "Featured Listing" : "New Development"}</span>
+                    <span className="rounded bg-navy/85 px-2 py-1 text-white">{i.featured ? "Featured Listing" : "New Development"}</span>
                   </span>
                 </Link>
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <p className="text-xs uppercase tracking-widest text-navy/50">{i.type}</p>
                     <p className="mt-1 text-xl font-semibold text-navy">{money(i.price)}</p>
-                    <h3 className="mt-2 !font-sans text-base font-semibold text-navy"><Link href={i.href} className="hover:text-gold-dark">{i.title}</Link></h3>
+                    <h3 className="mt-2 !font-sans text-base font-semibold text-navy"><Link href={i.href} className="hover:text-navy hover:underline">{i.title}</Link></h3>
                     <p className="mt-1 text-sm text-navy/60">{i.city ? `${i.city}, United States` : "South Florida, United States"}</p>
                     {(i.beds || i.baths || i.size) && <p className="mt-3 flex gap-5 text-sm text-navy/75">{i.beds && <span>🛏 {i.beds}</span>}{i.baths && <span>🛁 {i.baths}</span>}{i.size && <span>📐 {sizeText(i.size)} SqFt</span>}</p>}
                   </div>
@@ -116,13 +116,13 @@ export default function ListingsExplorer({ items }: { items: Item[] }) {
               <div className="flex items-center justify-between border-t border-silver-dark px-5 py-3">
                 <div className="flex items-center gap-3 text-sm text-navy/70"><span className="relative h-8 w-8 overflow-hidden rounded-full"><Image src="/site/tony-portrait.jpg" alt="" fill sizes="32px" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" /></span>Tony Fakiri</div>
                 <div className="flex gap-2">
-                  <Link href={`${i.href}#enquiry`} className="rounded border border-gold px-3 py-1.5 text-sm text-gold-dark hover:bg-gold hover:text-navy">✉ Email</Link>
-                  <button onClick={() => toggleFav(i.id)} aria-label="Favorite" className={`h-9 w-9 rounded border border-gold ${favs.includes(i.id) ? "bg-gold text-navy" : "text-gold-dark hover:bg-gold/20"}`}>{favs.includes(i.id) ? "♥" : "♡"}</button>
+                  <Link href={`${i.href}#enquiry`} className="rounded border border-navy px-3 py-1.5 text-sm text-navy hover:bg-navy hover:text-white">✉ Email</Link>
+                  <button onClick={() => toggleFav(i.id)} aria-label="Favorite" className={`h-9 w-9 rounded border border-navy ${favs.includes(i.id) ? "bg-navy text-white" : "text-navy hover:bg-navy/20"}`}>{favs.includes(i.id) ? "♥" : "♡"}</button>
                 </div>
               </div>
             </article>
           ))}
-          {!shown.length && <div className="rounded-lg border border-silver-dark bg-white p-10 text-center text-navy/70">No listings match those filters. <button onClick={() => setV(blank)} className="font-semibold text-gold-dark underline">Clear filters</button></div>}
+          {!shown.length && <div className="rounded-lg border border-silver-dark bg-white p-10 text-center text-navy/70">No listings match those filters. <button onClick={() => setV(blank)} className="font-semibold text-navy underline">Clear filters</button></div>}
         </div>
       </div>
       <button onClick={() => setView(view === "list" ? "map" : "list")} className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white shadow-xl lg:hidden">{view === "list" ? "Show map" : "Show list"}</button>

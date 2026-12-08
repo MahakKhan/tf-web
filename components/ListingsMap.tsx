@@ -29,7 +29,7 @@ export default function ListingsMap({ pins, activeId, onPick }: { pins: Pin[]; a
     if (!L || !map || !layer) return;
     layer.clearLayers(); markers.clear();
     pins.forEach((p) => {
-      const icon = L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 34], html: `<div data-pin="${p.id}" style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#D4A24C;border:3px solid #031A3B;box-shadow:0 2px 6px rgba(0,0,0,.35)"></div>` });
+      const icon = L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 34], html: `<div data-pin="${p.id}" style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#031A3B;border:3px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,.35)"></div>` });
       const m = L.marker([p.lat, p.lng], { icon }).addTo(layer);
       m.bindPopup(`<a href="${p.href}" style="font-weight:600;color:#031A3B">${p.title.replace(/</g, "&lt;")}</a><br/><span style="color:#B98334">${p.price}</span>`);
       m.on("click", () => onPick(p.id));
@@ -43,7 +43,7 @@ export default function ListingsMap({ pins, activeId, onPick }: { pins: Pin[]; a
   useEffect(() => {
     state.current.markers.forEach((m, id) => {
       const d = m.getElement()?.querySelector<HTMLElement>("[data-pin]");
-      if (d) { d.style.background = id === activeId ? "#031A3B" : "#D4A24C"; d.style.borderColor = id === activeId ? "#D4A24C" : "#031A3B"; }
+      if (d) { d.style.background = id === activeId ? "#ffffff" : "#031A3B"; d.style.borderColor = id === activeId ? "#031A3B" : "#ffffff"; }
       m.setZIndexOffset(id === activeId ? 1000 : 0);
     });
   }, [activeId, pins]);

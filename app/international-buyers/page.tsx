@@ -26,7 +26,7 @@ export default function International() {
           <h2 className="text-center text-4xl text-navy"><T>How it works</T></h2>
           <ol className="mt-12 space-y-5">
             {[["Define your goals", "Budget, location, use (home, vacation, rental) and timeline."], ["Plan the money", "Cash or financing. Foreign-national loan programs exist and usually need a larger down payment."], ["Find and tour", "Curated shortlists, video tours and in-person visits when you travel."], ["Offer and due diligence", "Negotiation, inspection, title review and association documents."], ["Close", "Funds, title and signing, often coordinated remotely."], ["After closing", "Insurance, property management and rental options, and tax planning with your advisers."]].map(([t, d], i) => (
-              <li key={t} className="flex gap-5 rounded-lg bg-white p-6 shadow-sm"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold font-display text-xl text-navy">{i + 1}</span><div><h3 className="text-xl text-navy">{t}</h3><p className="text-sm text-navy/70">{d}</p></div></li>
+              <li key={t} className="flex gap-5 rounded-lg bg-white p-6 shadow-sm"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy font-display text-xl text-white">{i + 1}</span><div><h3 className="text-xl text-navy">{t}</h3><p className="text-sm text-navy/70">{d}</p></div></li>
             ))}
           </ol>
         </div>
@@ -35,16 +35,16 @@ export default function International() {
       <section className="mx-auto max-w-4xl px-5 py-20">
         <h2 className="text-3xl text-navy"><T>Things to plan for</T></h2>
         <ul className="mt-6 space-y-3 text-navy/80">
-          {["Closing costs, title insurance, association fees and property taxes.", "How you will hold title (personally or through an entity), decided with a qualified attorney or tax adviser.", "Tax rules for foreign owners, including withholding when you later sell.", "Insurance, which has become a larger cost across Florida.", "Condo association documents, reserves and any planned assessments."].map((t) => <li key={t} className="flex gap-3"><span className="text-gold-dark">✓</span>{t}</li>)}
+          {["Closing costs, title insurance, association fees and property taxes.", "How you will hold title (personally or through an entity), decided with a qualified attorney or tax adviser.", "Tax rules for foreign owners, including withholding when you later sell.", "Insurance, which has become a larger cost across Florida.", "Condo association documents, reserves and any planned assessments."].map((t) => <li key={t} className="flex gap-3"><span className="text-navy">✓</span>{t}</li>)}
         </ul>
-        <p className="mt-6 rounded bg-cream px-4 py-3 text-sm text-navy"><T>General information, not legal or tax advice. Speak to a Florida attorney and your tax adviser before you buy.</T></p>
+        <p className="mt-6 rounded bg-silver px-4 py-3 text-sm text-navy"><T>General information, not legal or tax advice. Speak to a Florida attorney and your tax adviser before you buy.</T></p>
       </section>
 
       <section className="bg-navy py-20 text-white">
         <div className="mx-auto max-w-3xl px-5">
           <div className="text-center"><h2 className="text-4xl"><T>Start from anywhere</T></h2><p className="mb-8 mt-3 text-white/75"><T>Tell Tony where you are, what you are looking for and when you would like to buy.</T></p></div>
           <div className="rounded-lg bg-navy-soft p-6 md:p-8"><LeadForm dark /></div>
-          <p className="mt-6 text-center text-sm"><a href={site.whatsapp} className="text-gold hover:underline"><T>Message Tony on WhatsApp</T></a></p>
+          <p className="mt-6 text-center text-sm"><a href={site.whatsapp} className="text-navy hover:underline"><T>Message Tony on WhatsApp</T></a></p>
         </div>
       </section>
     </>

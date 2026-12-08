@@ -44,8 +44,8 @@ async function Project({ params }: PageProps<"/developments/[slug]">) {
       <section className="relative bg-navy text-white">
         {l.image && <Image src={l.image} alt="" fill priority sizes="100vw" className="object-cover opacity-40" placeholder="blur" blurDataURL={BLUR} />}
         <div className="relative mx-auto max-w-7xl px-5 py-24">
-          <nav className="text-xs text-white/70"><Link href="/developments" className="hover:text-gold"><T>New Developments</T></Link> › {l.title}</nav>
-          <div className="mt-4 flex flex-wrap gap-2">{tags.map((t) => <span key={t} className="rounded bg-gold px-3 py-1 text-xs font-semibold uppercase tracking-wider text-navy">{t}</span>)}<span className="rounded bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider"><T>Pre-construction</T></span></div>
+          <nav className="text-xs text-white/70"><Link href="/developments" className="hover:text-navy hover:underline"><T>New Developments</T></Link> › {l.title}</nav>
+          <div className="mt-4 flex flex-wrap gap-2">{tags.map((t) => <span key={t} className="rounded bg-navy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">{t}</span>)}<span className="rounded bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider"><T>Pre-construction</T></span></div>
           <h1 className="mt-4 max-w-3xl text-4xl md:text-6xl">{l.title}</h1>
           <p className="mt-3 text-lg text-white/80">{where}</p>
         </div>
@@ -69,7 +69,7 @@ async function Project({ params }: PageProps<"/developments/[slug]">) {
             <h2 className="text-3xl text-navy"><T>Buying pre-construction with Tony</T></h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-3">
               {[["1", "Reserve", "Get the current price list and floor plans, then choose a residence and reserve it."], ["2", "Contract & deposits", "Review the purchase contract and deposit schedule with Tony before you sign."], ["3", "Completion", "Stay updated through construction until closing and handover."]].map(([n, t, d]) => (
-                <div key={n} className="rounded-lg border border-silver-dark p-5"><div className="flex h-9 w-9 items-center justify-center rounded-full bg-gold font-display text-navy">{n}</div><h3 className="mt-3 text-lg text-navy">{t}</h3><p className="mt-1 text-sm text-navy/70">{d}</p></div>
+                <div key={n} className="rounded-lg border border-silver-dark p-5"><div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy font-display text-white">{n}</div><h3 className="mt-3 text-lg text-navy">{t}</h3><p className="mt-1 text-sm text-navy/70">{d}</p></div>
               ))}
             </div>
           </section>
@@ -80,7 +80,7 @@ async function Project({ params }: PageProps<"/developments/[slug]">) {
             <h2 className="text-2xl text-navy">Request pricing &amp; floor plans</h2>
             <p className="mb-5 mt-2 text-sm text-navy/70"><T>Tony replies personally, usually within the hour.</T></p>
             <LeadForm interest="Invest in pre-construction" button="Request information" />
-            <a href={site.whatsapp} className="mt-4 block text-center text-sm font-semibold text-gold-dark hover:underline"><T>Or message Tony on WhatsApp</T></a>
+            <a href={site.whatsapp} className="mt-4 block text-center text-sm font-semibold text-navy hover:underline"><T>Or message Tony on WhatsApp</T></a>
           </div>
         </aside>
       </div>

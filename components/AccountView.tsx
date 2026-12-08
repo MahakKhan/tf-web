@@ -5,7 +5,7 @@ import { useFavs, useSavedSearches } from "@/lib/saved";
 import { T } from "@/lib/i18n";
 
 type Me = { role: "admin" | "user"; email: string; name: string } | null;
-const input = "w-full rounded border border-silver-dark bg-white px-3 py-3 text-sm text-navy outline-none focus:border-gold";
+const input = "w-full rounded border border-silver-dark bg-white px-3 py-3 text-sm text-navy outline-none focus:border-navy";
 
 export default function AccountView() {
   const [me, setMe] = useState<Me | undefined>(undefined);
@@ -28,15 +28,15 @@ export default function AccountView() {
   if (me) {
     return (
       <div className="mx-auto max-w-2xl px-5 py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-dark"><T>My account</T></p>
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-navy"><T>My account</T></p>
         <h1 className="mt-2 text-4xl text-navy">{me.name}</h1><p className="text-navy/60">{me.email}</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          <Link href="/saved" className="rounded-lg border border-silver-dark p-6 hover:shadow-md"><p className="font-display text-4xl text-gold-dark">{ids.length}</p><p className="text-sm text-navy"><T>Saved homes</T></p></Link>
-          <Link href="/saved" className="rounded-lg border border-silver-dark p-6 hover:shadow-md"><p className="font-display text-4xl text-gold-dark">{items.length}</p><p className="text-sm text-navy"><T>Saved searches</T></p></Link>
+          <Link href="/saved" className="rounded-lg border border-silver-dark p-6 hover:shadow-md"><p className="font-display text-4xl text-navy">{ids.length}</p><p className="text-sm text-navy"><T>Saved homes</T></p></Link>
+          <Link href="/saved" className="rounded-lg border border-silver-dark p-6 hover:shadow-md"><p className="font-display text-4xl text-navy">{items.length}</p><p className="text-sm text-navy"><T>Saved searches</T></p></Link>
         </div>
         <p className="mt-6 text-sm text-navy/65"><T>Your saved homes and searches are kept with your account, so they follow you to any phone or computer.</T></p>
         <div className="mt-8 flex flex-wrap gap-3">
-          {me.role === "admin" && <Link href="/admin" className="rounded bg-gold px-6 py-3 font-semibold text-navy hover:bg-gold-light">Open admin</Link>}
+          {me.role === "admin" && <Link href="/admin" className="rounded bg-navy px-6 py-3 font-semibold text-white hover:bg-navy-soft">Open admin</Link>}
           <Link href="/listings" className="rounded border border-navy px-6 py-3 font-semibold text-navy hover:bg-navy hover:text-white"><T>Browse listings</T></Link>
           <button onClick={logout} className="rounded border border-navy/30 px-6 py-3 font-semibold text-navy hover:bg-silver"><T>Sign out</T></button>
         </div>
@@ -55,7 +55,7 @@ export default function AccountView() {
         <input name="email" type="email" required placeholder="Email" autoComplete="email" className={input} />
         <input name="password" type="password" required minLength={mode === "register" ? 8 : undefined} placeholder={mode === "register" ? "Password (8+ characters)" : "Password"} autoComplete={mode === "register" ? "new-password" : "current-password"} className={input} />
         {err && <p className="text-sm text-rose-700">{err}</p>}
-        <button disabled={busy} className="w-full rounded bg-gold py-3 font-semibold text-navy hover:bg-gold-light disabled:opacity-60"><T>{mode === "login" ? "Log in" : "Create account"}</T></button>
+        <button disabled={busy} className="w-full rounded bg-navy py-3 font-semibold text-white hover:bg-navy-soft disabled:opacity-60"><T>{mode === "login" ? "Log in" : "Create account"}</T></button>
       </form>
     </div>
   );

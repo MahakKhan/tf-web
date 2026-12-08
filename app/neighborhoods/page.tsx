@@ -21,7 +21,7 @@ export default function Neighborhoods() {
           return (
             <section key={c} className="mb-14">
               <h2 className="text-3xl text-navy">{c} County</h2>
-              <div className="mt-3 h-px w-16 bg-gold" />
+              <div className="mt-3 h-px w-16 bg-navy" />
               <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map(([slug, n]) => (
                   <Link key={slug} href={`/neighborhoods/${slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-navy">

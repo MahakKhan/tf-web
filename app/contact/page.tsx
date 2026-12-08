@@ -17,17 +17,17 @@ export default function Contact() {
         <div className="space-y-5 md:col-span-2">
           {[["WhatsApp", site.phone, "Start a chat", site.whatsapp], ["Call me", site.phone, "Call now", `tel:${site.tel}`], ["Email", site.email, "Send an email", `mailto:${site.email}`]].map(([t, v, c, h]) => (
             <div key={t} className="rounded-lg border border-silver-dark p-6">
-              <p className="text-sm uppercase tracking-widest text-gold-dark">{t}</p>
+              <p className="text-sm uppercase tracking-widest text-navy">{t}</p>
               <p className="mt-1 text-xl text-navy">{v}</p>
-              <a href={h} className="mt-3 inline-block rounded bg-gold px-5 py-2.5 text-sm font-semibold text-navy hover:bg-gold-light">{c}</a>
+              <a href={h} className="mt-3 inline-block rounded bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-soft">{c}</a>
             </div>
           ))}
           <div className="rounded-lg border border-silver-dark p-6">
-            <p className="text-sm uppercase tracking-widest text-gold-dark"><T>Follow Tony</T></p>
+            <p className="text-sm uppercase tracking-widest text-navy"><T>Follow Tony</T></p>
             <div className="mt-3"><SocialLinks /></div>
           </div>
           <div className="rounded-lg border border-silver-dark p-6">
-            <p className="text-sm uppercase tracking-widest text-gold-dark"><T>Service area</T></p>
+            <p className="text-sm uppercase tracking-widest text-navy"><T>Service area</T></p>
             <p className="mt-1 text-xl text-navy"><T>Miami • Broward • Palm Beach</T></p>
             <p className="mt-1 text-sm text-navy/70"><T>South Florida, serving local, national and international clients.</T></p>
             <p className="mt-3 text-sm text-navy/70">Tony Fakiri, Real Estate Advisor · {site.brokerage}</p>

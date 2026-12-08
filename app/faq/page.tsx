@@ -36,7 +36,7 @@ export default function FAQ() {
             <h2 className="mb-4 text-3xl text-navy">{g.title}</h2>
             {g.items.map(([q, a]) => (
               <details key={q} className="group border-b border-silver-dark py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium text-navy">{q}<span className="ml-4 text-gold-dark transition group-open:rotate-45">+</span></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium text-navy">{q}<span className="ml-4 text-navy transition group-open:rotate-45">+</span></summary>
                 <p className="mt-3 text-navy/75">{a}</p>
               </details>
             ))}

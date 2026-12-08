@@ -45,7 +45,7 @@ function Dashboard({ go }: { go: (t: Tab) => void }) {
       {!o.mailConfigured && <div className="rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"><b>Email alerts are off.</b> New leads are saved here, but Tony won&rsquo;t get an email until <code>RESEND_API_KEY</code> is set on the server.</div>}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{stats.map(([t, n, tab]) => <button key={t} onClick={() => go(tab)} className={ui.card + " text-left hover:shadow-md"}><p className="text-xs uppercase tracking-wider text-navy/55">{t}</p><p className="mt-1 font-display text-4xl text-navy">{n}</p></button>)}</div>
       <div className={ui.card}>
-        <div className="mb-3 flex items-center justify-between"><h2 className="text-lg text-navy">Latest leads</h2><button onClick={() => go("leads")} className="text-sm font-semibold text-gold-dark hover:underline">Open inbox →</button></div>
+        <div className="mb-3 flex items-center justify-between"><h2 className="text-lg text-navy">Latest leads</h2><button onClick={() => go("leads")} className="text-sm font-semibold text-navy hover:underline">Open inbox →</button></div>
         {o.recent.length === 0 ? <p className="text-sm text-navy/60">No leads yet. They appear here as soon as someone fills in a form on the site.</p> : (
           <ul className="divide-y divide-silver">{o.recent.map((l) => <li key={l.id} className="flex flex-wrap justify-between gap-2 py-2.5 text-sm"><span><b className="text-navy">{l.name || "(no name)"}</b> <span className="text-navy/60">· {l.interest}</span></span><span className="text-navy/50">{when(l.createdAt)}</span></li>)}</ul>
         )}
@@ -60,7 +60,7 @@ function Leads() {
   useEffect(load, [load]);
   if (!leads) return <p className="text-navy/60">Loading…</p>;
   const shown = leads.filter((l) => f === "all" || l.status === f);
-  const colour = { new: "bg-gold text-navy", contacted: "bg-sky-100 text-sky-800", closed: "bg-silver text-navy/60" };
+  const colour = { new: "bg-navy text-white", contacted: "bg-sky-100 text-sky-800", closed: "bg-silver text-navy/60" };
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
@@ -76,8 +76,8 @@ function Leads() {
           </button>
           {open === l.id && (
             <div className="mt-4 space-y-3 border-t border-silver pt-4 text-sm">
-              <p>{l.email && <a className="text-gold-dark underline" href={`mailto:${l.email}`}>{l.email}</a>} {l.phone && <> · <a className="text-gold-dark underline" href={`tel:${l.phone}`}>{l.phone}</a> · <a className="text-gold-dark underline" href={`https://wa.me/${l.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a></>}</p>
-              {l.message && <p className="whitespace-pre-wrap rounded bg-cream/60 p-3 text-navy">{l.message}</p>}
+              <p>{l.email && <a className="text-navy underline" href={`mailto:${l.email}`}>{l.email}</a>} {l.phone && <> · <a className="text-navy underline" href={`tel:${l.phone}`}>{l.phone}</a> · <a className="text-navy underline" href={`https://wa.me/${l.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a></>}</p>
+              {l.message && <p className="whitespace-pre-wrap rounded bg-silver/60 p-3 text-navy">{l.message}</p>}
               <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-2">{Object.entries(l.fields).filter(([k, v]) => !["name", "email", "phone", "message"].includes(k) && v !== "").map(([k, v]) => <div key={k} className="flex gap-2"><dt className="font-semibold capitalize text-navy/70">{k}:</dt><dd className="break-all text-navy">{String(v)}</dd></div>)}</dl>
               <div className="flex flex-wrap items-center gap-3">
                 <select value={l.status} onChange={async (e) => { await api("/api/admin/leads", "PATCH", { id: l.id, status: e.target.value }); load(); }} className={ui.input + " !w-auto"}><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select>
@@ -129,9 +129,9 @@ export default function AdminApp() {
   return (
     <div translate="no" className="fixed inset-0 z-[300] overflow-auto bg-silver md:flex">
       <aside className="bg-navy p-5 text-white md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:overflow-auto">
-        <p className="font-display text-xl">Tony Fakiri</p><p className="mb-6 text-xs uppercase tracking-widest text-gold">Admin</p>
-        <nav className="flex flex-wrap gap-1 md:block md:space-y-1">{TABS.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`block rounded px-3 py-2 text-left text-sm md:w-full ${tab === k ? "bg-gold text-navy" : "hover:bg-white/10"}`}>{l}</button>)}</nav>
-        <div className="mt-6 space-y-2 border-t border-white/15 pt-4 text-sm"><a href="/" target="_blank" className="block hover:text-gold">View site ↗</a><button className="hover:text-gold" onClick={async () => { await api("/api/auth/logout", "POST"); setAuth("out"); }}>Sign out</button></div>
+        <p className="font-display text-xl">Tony Fakiri</p><p className="mb-6 text-xs uppercase tracking-widest text-white">Admin</p>
+        <nav className="flex flex-wrap gap-1 md:block md:space-y-1">{TABS.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`block rounded px-3 py-2 text-left text-sm md:w-full ${tab === k ? "bg-white text-navy" : "hover:bg-white/10"}`}>{l}</button>)}</nav>
+        <div className="mt-6 space-y-2 border-t border-white/15 pt-4 text-sm"><a href="/" target="_blank" className="block hover:text-white hover:underline">View site ↗</a><button className="hover:text-white hover:underline" onClick={async () => { await api("/api/auth/logout", "POST"); setAuth("out"); }}>Sign out</button></div>
       </aside>
       <section className="min-w-0 flex-1 p-5 md:p-10">
         <h1 className="mb-6 text-3xl text-navy">{TABS.find(([k]) => k === tab)![1]}</h1>

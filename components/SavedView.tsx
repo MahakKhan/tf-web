@@ -22,8 +22,8 @@ export default function SavedView({ items }: { items: Item[] }) {
             <div key={i.id} className="overflow-hidden rounded-lg border border-silver-dark bg-white shadow-sm">
               <Link href={i.href} className="relative block aspect-[4/3] bg-silver">{i.image && <Image src={i.image} alt={i.title} fill sizes="33vw" className="object-cover" />}</Link>
               <div className="p-5">
-                <p className="text-sm text-gold-dark">{i.city || "South Florida"}</p>
-                <h3 className="mt-1 text-lg text-navy"><Link href={i.href} className="hover:text-gold-dark">{i.title}</Link></h3>
+                <p className="text-sm text-navy">{i.city || "South Florida"}</p>
+                <h3 className="mt-1 text-lg text-navy"><Link href={i.href} className="hover:text-navy hover:underline">{i.title}</Link></h3>
                 <p className="mt-1 font-semibold">{money(i.price)}</p>
                 <button onClick={() => toggle(i.id)} className="mt-3 text-sm text-navy/60 underline hover:text-navy">Remove</button>
               </div>
@@ -31,7 +31,7 @@ export default function SavedView({ items }: { items: Item[] }) {
           ))}
         </div>
       ) : (
-        <p className="mt-4 rounded-lg border border-silver-dark p-8 text-center text-navy/70">No saved homes yet. Tap the heart on any listing. <Link href="/listings" className="font-semibold text-gold-dark underline">Browse listings</Link></p>
+        <p className="mt-4 rounded-lg border border-silver-dark p-8 text-center text-navy/70">No saved homes yet. Tap the heart on any listing. <Link href="/listings" className="font-semibold text-navy underline">Browse listings</Link></p>
       )}
 
       <h2 className="mt-14 text-2xl text-navy">Saved searches ({searches.items.length})</h2>
@@ -39,7 +39,7 @@ export default function SavedView({ items }: { items: Item[] }) {
         <ul className="mt-6 space-y-3">
           {searches.items.map((s) => (
             <li key={s.id} className="flex items-center justify-between rounded-lg border border-silver-dark bg-white px-5 py-4">
-              <Link href={`/listings?${s.query}`} className="font-medium text-navy hover:text-gold-dark">{s.label || "All listings"}</Link>
+              <Link href={`/listings?${s.query}`} className="font-medium text-navy hover:text-navy hover:underline">{s.label || "All listings"}</Link>
               <button onClick={() => searches.remove(s.id)} className="text-sm text-navy/60 underline hover:text-navy">Delete</button>
             </li>
           ))}

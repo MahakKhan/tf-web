@@ -30,8 +30,8 @@ export default function Services() {
             <div key={s.title} className="flex flex-col rounded-xl border border-silver-dark bg-white p-8 shadow-sm transition hover:shadow-xl">
               <div className="flex items-center gap-4"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy text-2xl">{s.icon}</span><h2 className="text-3xl text-navy">{s.title}</h2></div>
               <p className="mt-5 text-navy/75">{s.text}</p>
-              <ul className="mt-5 space-y-2 text-sm text-navy/80">{s.pts.map((p) => <li key={p} className="flex items-center gap-2"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-xs text-gold-dark">✓</span>{p}</li>)}</ul>
-              {s.cta && <Link href={s.cta.href} className="mt-6 w-fit font-semibold text-gold-dark hover:underline">{s.cta.label} →</Link>}
+              <ul className="mt-5 space-y-2 text-sm text-navy/80">{s.pts.map((p) => <li key={p} className="flex items-center gap-2"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-navy/20 text-xs text-navy">✓</span>{p}</li>)}</ul>
+              {s.cta && <Link href={s.cta.href} className="mt-6 w-fit font-semibold text-navy hover:underline">{s.cta.label} →</Link>}
             </div>
           ))}
         </div>
@@ -40,7 +40,7 @@ export default function Services() {
         <div className="mx-auto max-w-3xl px-5">
           <div className="text-center"><h2 className="text-4xl"><T>Not sure where to start?</T></h2><p className="mb-8 mt-3 text-white/75"><T>Tell Tony what you are trying to do. You will get a straight answer, not a sales pitch.</T></p></div>
           <div className="rounded-lg bg-navy-soft p-6 md:p-8"><LeadForm dark /></div>
-          <p className="mt-6 text-center text-sm"><a href={site.whatsapp} className="text-gold hover:underline"><T>Message Tony on WhatsApp</T></a></p>
+          <p className="mt-6 text-center text-sm"><a href={site.whatsapp} className="text-navy hover:underline"><T>Message Tony on WhatsApp</T></a></p>
         </div>
       </section>
     </>

@@ -14,7 +14,7 @@ export default function SocialLinks({ light = false }: { light?: boolean }) {
       {social.map((x) => (
         <li key={x.name}>
           <a href={x.href} target="_blank" rel="noopener noreferrer" aria-label={x.name} title={x.name}
-            className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${light ? "border-white/30 text-white/80 hover:border-gold hover:bg-gold hover:text-navy" : "border-navy/30 text-navy hover:border-gold hover:bg-gold"}`}>
+            className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${light ? "border-white/30 text-white/80 hover:border-white hover:bg-white hover:text-navy" : "border-navy/30 text-navy hover:border-navy hover:bg-navy hover:text-white"}`}>
             <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden="true"><path d={paths[x.name]} /></svg>
           </a>
         </li>

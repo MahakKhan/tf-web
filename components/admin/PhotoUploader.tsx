@@ -42,7 +42,7 @@ export default function PhotoUploader({ value, onChange, single = false }: { val
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={u} alt="" className="aspect-[4/3] w-full object-cover" />
             <div className="flex items-center justify-between gap-1 p-1.5 text-xs">
-              {i === 0 && !single ? <b className="rounded bg-gold px-1.5 py-0.5 text-navy">Main</b> : <span />}
+              {i === 0 && !single ? <b className="rounded bg-navy px-1.5 py-0.5 text-white">Main</b> : <span />}
               <span className="flex gap-1">
                 {!single && <><button type="button" onClick={() => move(i, -1)} className="rounded border px-1.5" aria-label="Move earlier">←</button><button type="button" onClick={() => move(i, 1)} className="rounded border px-1.5" aria-label="Move later">→</button></>}
                 <button type="button" onClick={() => onChange(value.filter((_, k) => k !== i))} className="rounded border border-rose-300 px-1.5 text-rose-700" aria-label="Remove">✕</button>

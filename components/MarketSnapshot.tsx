@@ -15,7 +15,7 @@ export default async function MarketSnapshot({ dark = false }: { dark?: boolean 
       <div className="grid gap-6 md:grid-cols-3">
         {market.map((m) => (
           <div key={m.area} className="rounded-lg border border-silver-dark bg-white p-7 text-left shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-dark">{m.area}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-navy">{m.area}</p>
             <p className="mt-1 text-sm text-navy/60"><T>Single-family median price</T></p>
             <p className="mt-2 font-display text-4xl text-navy">{usd(m.median)}</p>
             <div className="mt-3"><Arrow v={m.yoy} /></div>
@@ -31,11 +31,11 @@ export default async function MarketSnapshot({ dark = false }: { dark?: boolean 
       </div>
       <div className={`mt-6 flex flex-col gap-4 rounded-lg p-6 text-left md:flex-row md:items-center md:justify-between ${dark ? "bg-navy-soft text-white" : "bg-navy text-white"}`}>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">{condo.area} · <T>Condos</T></p>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white">{condo.area} · <T>Condos</T></p>
           <p className="mt-1 font-display text-3xl">{usd(condo.median)} <span className="ml-2 align-middle text-base text-rose-300">▼ {Math.abs(condo.yoy)}%</span></p>
         </div>
         <p className="max-w-xl text-sm text-white/80"><T>{condo.note}</T></p>
-        <div className="shrink-0 text-center"><p className="font-display text-3xl text-gold">{condo.supply}</p><p className="text-xs uppercase tracking-wider text-white/60"><T>months of supply</T></p></div>
+        <div className="shrink-0 text-center"><p className="font-display text-3xl text-white">{condo.supply}</p><p className="text-xs uppercase tracking-wider text-white/60"><T>months of supply</T></p></div>
       </div>
       <p className="mt-4 text-center text-xs text-navy/55"><T>Source:</T> {marketSource}, {marketMonth}. <T>Medians and counts are for the whole county, not a single street. Ask Tony what they mean for your search.</T></p>
     </div>
