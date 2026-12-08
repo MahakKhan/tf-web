@@ -36,7 +36,7 @@ const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boole
 const sel = "rounded border border-silver-dark bg-white px-3 py-3.5 text-sm text-navy";
 
 export default async function Home() {
-  const all = (await getListings()).filter(isActive);
+  const all = await getListings();
   const featured = all.filter((l) => !isDevelopment(l) && l.featured);
   const homes = (featured.length ? featured : all.filter((l) => !isDevelopment(l))).slice(0, 3);
   const devs = all.filter(isDevelopment);
@@ -74,9 +74,9 @@ export default async function Home() {
           {homes.map((l) => (
             <Link key={l.id} href={`/listings/${l.slug}`} className="group relative block aspect-[3/4] w-full overflow-hidden rounded-lg bg-navy md:w-[calc((100%-3rem)/3)]">
               {l.image && <Image src={l.image} alt={l.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" />}
-              <span className="absolute left-4 top-4 rounded bg-gold px-3 py-1 text-xs font-semibold text-navy"><T>Featured</T></span>
+              <span className="absolute left-4 top-4 rounded bg-gold px-3 py-1 text-xs font-semibold text-navy">{isActive(l) ? <T>Featured</T> : <T>Off Market</T>}</span>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/60 to-transparent p-6 pt-24 text-white">
-                <p className="text-sm text-gold">{l.city} • {money(l.price)}</p>
+                <p className="text-sm text-gold">{l.city} • {isActive(l) ? money(l.price) : l.status}</p>
                 <h3 className="mt-1 text-2xl">{l.title.split(",")[0]}</h3>
                 <span className="mt-3 inline-block text-sm font-semibold text-gold"><T>View Listing →</T></span>
               </div>
