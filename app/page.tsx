@@ -220,8 +220,10 @@ export default async function Home() {
       </section>
 
       {/* Lead */}
-      <section id="lead-form" className="bg-gradient-to-b from-navy-deep to-navy py-24 text-white">
-        <div className="mx-auto grid max-w-7xl gap-14 px-5 md:grid-cols-2">
+      <section id="lead-form" className="relative overflow-hidden bg-navy-deep py-24 text-white">
+        <Image src="/site/hero-aerial-1.jpg" alt="" fill sizes="100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/85 via-navy/70 to-navy-deep/85" />
+        <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:grid-cols-2">
           <div>
             <Eyebrow light><T>Let’s talk</T></Eyebrow>
             <h2 className="mt-3 text-4xl md:text-5xl"><T>Buying, selling or renting?</T></h2>

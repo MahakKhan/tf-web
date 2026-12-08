@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import LeadForm from "@/components/LeadForm";
 import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
@@ -40,8 +42,8 @@ export default function International() {
         <p className="mt-6 rounded bg-silver px-4 py-3 text-sm text-navy"><T>General information, not legal or tax advice. Speak to a Florida attorney and your tax adviser before you buy.</T></p>
       </section>
 
-      <section className="bg-navy py-20 text-white">
-        <div className="mx-auto max-w-3xl px-5">
+      <section className="relative overflow-hidden bg-navy-deep py-20 text-white"><Image src="/site/hero-aerial-1.jpg" alt="" fill sizes="100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" /><div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy/65 to-navy-deep/85" />
+        <div className="relative mx-auto max-w-3xl px-5">
           <div className="text-center"><h2 className="text-4xl"><T>Start from anywhere</T></h2><p className="mb-8 mt-3 text-white/75"><T>Tell Tony where you are, what you are looking for and when you would like to buy.</T></p></div>
           <div className="rounded-lg bg-navy-soft p-6 md:p-8"><LeadForm dark /></div>
           <p className="mt-6 text-center text-sm"><a href={site.whatsapp} className="text-navy hover:underline"><T>Message Tony on WhatsApp</T></a></p>

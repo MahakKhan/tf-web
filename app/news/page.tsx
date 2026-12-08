@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import NewsletterForm from "@/components/NewsletterForm";
 import PageHero from "@/components/PageHero";
@@ -38,7 +39,7 @@ export default async function News() {
         </div>
         <div className="mt-14 rounded-lg bg-silver p-8"><h2 className="text-2xl text-navy">Press &amp; media</h2><p className="mt-2 text-navy/70"><T>For interviews, quotes or press enquiries, contact Tony directly on WhatsApp or by phone.</T></p></div>
       </section>
-      <section className="bg-navy py-16 text-white"><div className="mx-auto max-w-2xl px-5 text-center"><h2 className="text-3xl"><T>Be the first to know</T></h2><p className="mb-6 mt-2 text-white/75"><T>New listings, launches and market updates from Tony.</T></p><NewsletterForm dark /></div></section>
+      <section className="relative overflow-hidden bg-navy-deep py-16 text-white"><Image src="/site/hero-aerial-2.jpg" alt="" fill sizes="100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" /><div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy/65 to-navy-deep/85" /><div className="relative mx-auto max-w-2xl px-5 text-center"><h2 className="text-3xl"><T>Be the first to know</T></h2><p className="mb-6 mt-2 text-white/75"><T>New listings, launches and market updates from Tony.</T></p><NewsletterForm dark /></div></section>
     </>
   );
 }

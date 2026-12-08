@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
 import ListingCard from "@/components/ListingCard";
@@ -42,7 +43,7 @@ export default async function Collection() {
           <p className="mt-10 text-center"><Link href="/developments" className="font-semibold text-navy hover:underline"><T>See all developments →</T></Link></p>
         </div>
       </section>
-      <section className="bg-navy py-20 text-white"><div className="mx-auto max-w-3xl px-5"><div className="text-center"><h2 className="text-4xl"><T>Looking for something specific?</T></h2><p className="mb-8 mt-3 text-white/75">Tell Tony your budget, area and timeline. He&rsquo;ll send a private shortlist, including off-market options.</p></div><div className="rounded-lg bg-navy-soft p-6 md:p-8"><LeadForm dark /></div></div></section>
+      <section className="relative overflow-hidden bg-navy-deep py-20 text-white"><Image src="/site/hero-bay-view.jpg" alt="" fill sizes="100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" /><div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy/65 to-navy-deep/85" /><div className="relative mx-auto max-w-3xl px-5"><div className="text-center"><h2 className="text-4xl"><T>Looking for something specific?</T></h2><p className="mb-8 mt-3 text-white/75">Tell Tony your budget, area and timeline. He&rsquo;ll send a private shortlist, including off-market options.</p></div><div className="rounded-lg bg-navy-soft p-6 md:p-8"><LeadForm dark /></div></div></section>
     </>
   );
 }
