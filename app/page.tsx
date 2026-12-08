@@ -2,6 +2,7 @@ import Image from "next/image";
 import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import DevTabs from "@/components/DevTabs";
+import HeroSearch from "@/components/HeroSearch";
 import HeroSlider from "@/components/HeroSlider";
 import LeadForm from "@/components/LeadForm";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -11,7 +12,7 @@ import { getLocalNews } from "@/lib/posts";
 import { getListings, isActive, isDevelopment, money } from "@/lib/listings";
 import { neighborhoods } from "@/lib/neighborhoods";
 import { site } from "@/lib/site";
-import { T, Opt } from "@/lib/i18n";
+import { T } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ title: "Miami Real Estate Agent: Luxury Homes & New Condos in South Florida", description: "Tony Fakiri helps buyers, sellers and investors across Miami, Miami Beach, Aventura, Broward and Palm Beach find luxury homes, waterfront condos and pre-construction developments. English & Spanish.", path: "/" });
@@ -22,24 +23,22 @@ const heroSlides = [
   { src: "/site/hero-aerial-2.jpg", name: "Sunny Isles Beach" },
   { src: "/site/hero-aerial-1.jpg", name: "Hollywood Beach" },
 ];
-const cities = ["Miami", "Miami Beach", "Aventura", "Sunny Isles Beach", "Weston", "Bay Harbor Islands", "Pompano Beach"];
 const tiles: [string, string, string][] = [
-  ["miami", "Miami", "/site/cipriani-residences-miami-1-1.jpg"],
-  ["miami-beach", "Miami Beach", "/site/hero-boardwalk.jpg"],
-  ["aventura", "Aventura", "/site/williams-29.jpg"],
+  ["miami", "Miami", "/listings/missoni-baia-2/main.jpg"],
+  ["miami-beach", "Miami Beach", "/listings/6767-collins-ave-1104-miami-beach/main.jpg"],
+  ["aventura", "Aventura", "/listings/4000-island-blvd-2006-aventura/main.jpg"],
   ["sunny-isles-beach", "Sunny Isles Beach", "/site/st-regis-sunny-isles-1.jpg"],
   ["weston", "Weston", "/site/hero-weston-exterior.jpg"],
-  ["bay-harbor-islands", "Bay Harbor Islands", "/site/cipriani-residences-miami-2-1.jpg"],
+  ["bay-harbor-islands", "Bay Harbor Islands", "/listings/bay-harbor-towers-2/main.jpg"],
 ];
 const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boolean }) => (
   <p className={`text-xs font-semibold uppercase tracking-[0.3em] ${light ? "text-white/80" : "text-navy"}`}>{children}</p>
 );
-const sel = "rounded border border-silver-dark bg-white px-3 py-3.5 text-sm text-navy";
 
 export default async function Home() {
   const all = await getListings();
   const featured = all.filter((l) => !isDevelopment(l) && l.featured);
-  const homes = (featured.length ? featured : all.filter((l) => !isDevelopment(l))).slice(0, 3);
+  const homes = featured.filter(isActive).slice(0, 3);
   const devs = all.filter(isDevelopment);
   const localNews = (await getLocalNews());
   return (
@@ -56,14 +55,7 @@ export default async function Home() {
             <a href={site.whatsapp} className="rounded border border-white/60 px-7 py-3.5 font-semibold hover:bg-white hover:text-navy"><T>WhatsApp Tony</T></a>
           </div>
         </div>
-        <form action="/listings" className="relative z-10 mx-auto mt-10 grid w-full max-w-6xl gap-3 rounded-lg bg-white p-4 text-left shadow-2xl md:absolute md:inset-x-5 md:bottom-0 md:mt-0 md:translate-y-1/2 md:grid-cols-6">
-          <select name="status" className={sel}><Opt value="">Status</Opt><Opt>For Sale</Opt><Opt>For Rent</Opt></select>
-          <select name="type" className={sel}><Opt value="">Type</Opt><Opt>Condo</Opt><Opt>Single Family Home</Opt><Opt>Apartment</Opt></select>
-          <select name="city" className={sel}><Opt value="">All cities</Opt>{cities.map((c) => <option key={c}>{c}</option>)}</select>
-          <select name="beds" className={sel}><Opt value="">Bedrooms</Opt>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}+</option>)}</select>
-          <select name="baths" className={sel}><Opt value="">Bathrooms</Opt>{[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n}+</option>)}</select>
-          <button className="rounded bg-navy px-5 py-3.5 font-semibold text-white hover:bg-navy-soft"><T>Search</T></button>
-        </form>
+        <HeroSearch />
       </section>
 
       {/* Featured */}
@@ -198,7 +190,7 @@ export default async function Home() {
           <div className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
             <div className="pointer-events-none absolute left-[16.6%] right-[16.6%] top-10 hidden border-t-2 border-dashed border-navy/50 md:block" />
             {[
-              ["01", "💬", "Let’s Talk", "Tell me what you are looking for — budget, area, timeline — on WhatsApp or a quick call.", ["Free, no-pressure call", "English or Spanish", "Reply within the hour"]],
+              ["01", "💬", "Let’s Talk", "Tell me what you are looking for — budget, area, timeline — on WhatsApp or a quick call.", ["Free, no-pressure call", "English or Spanish", "Reply as soon as possible"]],
               ["02", "🏙️", "Curated Shortlist", "I send you a focused selection of residences and developments that truly fit you.", ["Resale and pre-construction", "Real numbers, no fluff", "Private tours arranged"]],
               ["03", "🔑", "Close With Confidence", "From tours to paperwork, I stay beside you until you have the keys in hand.", ["Negotiation on your side", "Every detail handled", "Keys in your hand"]],
             ].map(([n, icon, t, d, pts]) => (
@@ -227,7 +219,7 @@ export default async function Home() {
           <div>
             <Eyebrow light><T>Let’s talk</T></Eyebrow>
             <h2 className="mt-3 text-4xl md:text-5xl"><T>Buying, selling or renting?</T></h2>
-            <p className="mt-4 text-white/80">Choose what fits &mdash; Tony replies personally, usually within the hour, and continues the chat on WhatsApp. Selling? Ask for a free home valuation.</p>
+            <p className="mt-4 text-white/80">Choose what fits &mdash; Tony replies personally as soon as possible and continues the chat on WhatsApp. Selling? Ask for a free home valuation.</p>
             <div className="mt-8 space-y-3">
               {[["Buy", "Resale, waterfront or pre-construction"], ["Sell", "Pricing strategy and a free home valuation"], ["Rent", "Rentals across Miami, Broward and Palm Beach"]].map(([t, d]) => (
                 <div key={t} className="rounded-lg border border-[#123566] bg-navy-soft px-5 py-4"><span className="font-semibold text-white">{t}</span><span className="block text-sm text-white/70">{d}</span></div>
@@ -242,7 +234,7 @@ export default async function Home() {
       {/* Testimonials */}
       <section className="bg-gradient-to-b from-white to-[#eef2f8]"><div className="mx-auto max-w-7xl px-5 py-24 text-center">
         <Eyebrow><T>Testimonials</T></Eyebrow>
-        <h2 className="mt-3 text-4xl text-navy md:text-5xl"><T>What our customers saying</T></h2>
+        <h2 className="mt-3 text-4xl text-navy md:text-5xl"><T>What our clients are saying</T></h2>
         <p className="mx-auto mb-12 mt-3 max-w-2xl text-navy/70">Buy or sell your home with Our agents. Our agents are knowledgeable, professional and dedicated to everyone&rsquo;s satisfaction!</p>
         <div className="text-left"><Testimonials /></div>
       </div></section>
@@ -266,7 +258,6 @@ export default async function Home() {
           <p className="mt-4 text-white/85">Let&rsquo;s talk about your goals. No pressure &mdash; just honest advice from someone who knows the market.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link href="/contact" className="rounded bg-white px-7 py-3.5 font-semibold text-navy hover:bg-silver"><T>Contact Me</T></Link>
-            <a href={site.whatsapp} className="rounded border border-white/70 px-7 py-3.5 font-semibold text-white hover:bg-white hover:text-navy"><T>Message on WhatsApp</T></a>
           </div>
         </div>
       </section>

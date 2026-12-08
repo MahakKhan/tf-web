@@ -98,15 +98,10 @@ export default function ListingsExplorer({ items }: { items: Item[] }) {
               <div className="md:flex">
                 <Link href={i.href} className="relative block aspect-[4/3] bg-silver md:w-[42%] md:shrink-0 md:aspect-auto md:min-h-[210px]">
                   {i.image && <Image src={i.image} alt={i.title} fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />}
-                  <span className="absolute left-3 top-3 flex gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-                    <span className="rounded bg-navy/85 px-2 py-1">{i.status}</span>
-                    <span className="rounded bg-navy/85 px-2 py-1 text-white">{i.featured ? "Featured Listing" : "New Development"}</span>
-                  </span>
                 </Link>
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-navy/50">{i.type}</p>
-                    <p className="mt-1 text-xl font-semibold text-navy">{money(i.price)}</p>
+                    <p className="text-xl font-semibold text-navy">{money(i.price)}</p>
                     <h3 className="mt-2 !font-sans text-base font-semibold text-navy"><Link href={i.href} className="hover:text-navy hover:underline">{i.title}</Link></h3>
                     <p className="mt-1 text-sm text-navy/60">{i.city ? `${i.city}, United States` : "South Florida, United States"}</p>
                     {(i.beds || i.baths || i.size) && <p className="mt-3 flex gap-5 text-sm text-navy/75">{i.beds && <span>🛏 {i.beds}</span>}{i.baths && <span>🛁 {i.baths}</span>}{i.size && <span>📐 {sizeText(i.size)} SqFt</span>}</p>}

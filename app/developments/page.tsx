@@ -12,7 +12,7 @@ export default async function Developments() {
   const devs: Dev[] = (await getListings()).filter(isDevelopment).map((l) => ({ id: l.id, slug: l.slug, title: l.title, city: l.city, image: l.image, status: l.status, tags: tagsFor(l) }));
   return (
     <>
-      <PageHero eyebrow="Pre-construction" title="New Developments" image="/site/hero-bay-view.jpg">
+      <PageHero eyebrow="Pre-construction" title="New Developments" image="/site/st-regis-sunny-isles-1.jpg" dim={55}>
         <T>Branded towers and new residences across Miami, Broward and Palm Beach. Early access, floor plans and pricing, directly from Tony.</T>
       </PageHero>
       <section className="mx-auto max-w-7xl px-5 py-16">

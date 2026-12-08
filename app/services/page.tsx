@@ -23,7 +23,7 @@ const services = [
 export default function Services() {
   return (
     <>
-      <PageHero eyebrow="How I can help" title="Services" image="/site/hero-bay-view.jpg">
+      <PageHero eyebrow="How I can help" title="Services" image="/site/hero-boardwalk.jpg" dim={80}>
         <T>One advisor for every move you make in South Florida real estate, in English and Spanish.</T>
       </PageHero>
       <section className="mx-auto max-w-7xl px-5 py-20">

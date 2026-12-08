@@ -16,7 +16,7 @@ export default function HomeValuation() {
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-5">
         <div className="lg:col-span-3">
           <h2 className="text-3xl text-navy"><T>Tell Tony about your property</T></h2>
-          <p className="mb-8 mt-2 text-navy/70"><T>The more you share, the sharper the number. Tony usually replies within the hour.</T></p>
+          <p className="mb-8 mt-2 text-navy/70"><T>The more you share, the sharper the number. Tony replies as soon as possible.</T></p>
           <ValuationForm />
         </div>
         <aside className="space-y-5 lg:col-span-2">

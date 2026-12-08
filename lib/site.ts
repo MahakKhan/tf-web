@@ -18,9 +18,6 @@ export const nav = [
   {
     label: "Neighborhoods",
     href: "/neighborhoods",
-    children: ["Miami", "Miami Beach", "Aventura", "Sunny Isles Beach", "Weston", "Bay Harbor Islands", "Pompano Beach"].map(
-      (n) => ({ label: n, href: `/neighborhoods/${n.toLowerCase().replace(/ /g, "-")}` })
-    ),
   },
   {
     label: "Services",

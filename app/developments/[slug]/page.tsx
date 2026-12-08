@@ -78,7 +78,7 @@ async function Project({ params }: PageProps<"/developments/[slug]">) {
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <div className="rounded-lg border border-silver-dark bg-white p-6 shadow-md" id="enquiry">
             <h2 className="text-2xl text-navy">Request pricing &amp; floor plans</h2>
-            <p className="mb-5 mt-2 text-sm text-navy/70"><T>Tony replies personally, usually within the hour.</T></p>
+            <p className="mb-5 mt-2 text-sm text-navy/70"><T>Tony replies personally as soon as possible.</T></p>
             <LeadForm interest="Invest in pre-construction" button="Request information" />
             <a href={site.whatsapp} className="mt-4 block text-center text-sm font-semibold text-navy hover:underline"><T>Or message Tony on WhatsApp</T></a>
           </div>

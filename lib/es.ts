@@ -358,3 +358,14 @@ Object.assign(es, {
  "Buyers who want space, privacy and a community feel, often moving up from a condo or relocating for work with children in mind. If you want the beach on your doorstep, Aventura or Sunny Isles may suit better, and Tony can compare them for you.": "Compradores que buscan espacio, privacidad y ambiente de comunidad, a menudo al pasar de un condominio a una casa o al mudarse por trabajo pensando en los hijos. Si prefiere tener la playa a la puerta, Aventura o Sunny Isles pueden convenirle más, y Tony puede compararlas para usted."
 });
 Object.assign(es, {"Local news · November 2026": "Noticias locales · noviembre de 2026"});
+
+Object.assign(es, {
+  "Reply as soon as possible": "Respuesta lo antes posible",
+  "Choose what fits — Tony replies personally as soon as possible and continues the chat on WhatsApp. Selling? Ask for a free home valuation.": "Elija lo que le conviene: Tony responde personalmente lo antes posible y continúa la conversación por WhatsApp. ¿Vende? Pida una valoración gratuita.",
+  "Thank you! Tony will reply personally as soon as possible.": "¡Gracias! Tony responderá personalmente lo antes posible.",
+  "Tony replies personally as soon as possible.": "Tony responde personalmente lo antes posible.",
+  "The more you share, the sharper the number. Tony replies as soon as possible.": "Cuanta más información comparta, más precisa será la cifra. Tony responde lo antes posible.",
+  "What our clients are saying": "Lo que dicen nuestros clientes",
+});
+Object.assign(es, { "Search by Address, City, or Neighborhood": "Buscar por dirección, ciudad o barrio", "BUY": "COMPRAR", "RENT": "ALQUILAR" });
+Object.assign(es, { "Fluent in English and Spanish, I work with local, national, and international clients who want a trusted advisor in South Florida.": "Hablo inglés y español con fluidez y trabajo con clientes locales, nacionales e internacionales que buscan un asesor de confianza en el sur de Florida." });

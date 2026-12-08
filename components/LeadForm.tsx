@@ -12,7 +12,7 @@ export default function LeadForm({ interest = options[0], button = "Request a ca
     const r = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     setState(r.ok ? "done" : "error");
   }
-  if (state === "done") return <p className="rounded bg-silver p-6 text-navy">Thank you! Tony will reply personally, usually within the hour.</p>;
+  if (state === "done") return <p className="rounded bg-silver p-6 text-navy">Thank you! Tony will reply personally as soon as possible.</p>;
   const f = `w-full rounded border px-4 py-3 outline-none focus:border-navy ${dark ? "border-[#123566] bg-white text-navy" : "border-silver-dark bg-white text-navy"}`;
   return (
     <form onSubmit={onSubmit} className="grid gap-4 md:grid-cols-2">

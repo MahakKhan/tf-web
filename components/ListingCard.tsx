@@ -8,7 +8,6 @@ export default function ListingCard({ l }: { l: Listing }) {
     <Link href={hrefFor(l)} className="group block overflow-hidden rounded-lg border border-silver-dark bg-white shadow-sm transition hover:shadow-xl">
       <div className="relative aspect-[4/3] overflow-hidden bg-silver">
         {l.image && <Image src={l.image} alt={l.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" placeholder="blur" blurDataURL={BLUR} loading="eager" />}
-        <span className="absolute left-3 top-3 rounded bg-navy px-2.5 py-1 text-xs font-medium text-white">{l.status}</span>
       </div>
       <div className="p-5">
         <p className="text-sm text-navy">{l.city}{l.type ? ` · ${l.type}` : ""}</p>

@@ -30,7 +30,6 @@ export default function DevelopmentsBrowser({ devs }: { devs: Dev[] }) {
           <Link key={d.id} href={`/developments/${d.slug}`} className="group overflow-hidden rounded-lg border border-silver-dark bg-white shadow-sm transition hover:shadow-xl">
             <div className="relative aspect-[4/3] bg-silver">
               {d.image && <Image src={d.image} alt={d.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" />}
-              <span className="absolute left-3 top-3 flex gap-1.5">{d.tags.map((t) => <span key={t} className="rounded bg-navy/85 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">{t}</span>)}</span>
             </div>
             <div className="p-5">
               <p className="text-xs uppercase tracking-widest text-navy">{d.city || "South Florida"}</p>

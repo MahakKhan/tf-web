@@ -87,8 +87,6 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
         <h1 className="mt-4 text-3xl text-navy md:text-4xl">{l.title}</h1>
         <p className="mt-1 text-sm text-navy/65">{l.city ? `${l.city}, United States` : "South Florida, United States"}</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="rounded bg-navy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">{l.status}</span>
-          {isFeatured(l) && <span className="rounded bg-navy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white"><T>Featured Listing</T></span>}
           <span className="ml-auto flex flex-wrap items-center gap-3">
             {mlsUrl ? <a href={mlsUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>View on MLS</T></a>
               : l.mls ? <a href={mlsAsk} className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>Request MLS sheet</T></a> : null}

@@ -91,7 +91,7 @@ function startDomTranslator() {
 export function LangProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
   useEffect(() => {
-    const saved = localStorage.getItem("tf-lang");
+    const saved = sessionStorage.getItem("tf-lang");
     if (saved === "es" || saved === "en") setLangState(saved);
   }, []);
   useEffect(() => {
@@ -99,7 +99,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     if (lang !== "es") return;
     return startDomTranslator();
   }, [lang]);
-  const setLang = (l: Lang) => { setLangState(l); localStorage.setItem("tf-lang", l); };
+  const setLang = (l: Lang) => { setLangState(l); sessionStorage.setItem("tf-lang", l); };
   return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>;
 }
 
