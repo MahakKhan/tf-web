@@ -256,13 +256,15 @@ export default async function Home() {
       </section>
 
       {/* CTA band */}
-      <section className="bg-gradient-to-b from-navy to-navy-deep py-20 text-center text-white">
-        <div className="mx-auto max-w-3xl px-5">
+      <section className="relative overflow-hidden bg-navy-deep py-24 text-center text-white">
+        <Image src="/site/hero-aerial-3.jpg" alt="" fill sizes="100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} loading="eager" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy/65 to-navy-deep/85" />
+        <div className="relative mx-auto max-w-3xl px-5">
           <h2 className="text-4xl md:text-5xl"><T>Ready to Find Your Place in South Florida?</T></h2>
-          <p className="mt-4 text-white/80">Let&rsquo;s talk about your goals. No pressure &mdash; just honest advice from someone who knows the market.</p>
+          <p className="mt-4 text-white/85">Let&rsquo;s talk about your goals. No pressure &mdash; just honest advice from someone who knows the market.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link href="/contact" className="rounded bg-white px-7 py-3.5 font-semibold text-navy hover:bg-silver"><T>Contact Me</T></Link>
-            <a href={site.whatsapp} className="rounded border border-white/60 px-7 py-3.5 font-semibold hover:bg-white hover:text-navy"><T>Message on WhatsApp</T></a>
+            <a href={site.whatsapp} className="rounded border border-white/70 px-7 py-3.5 font-semibold text-white hover:bg-white hover:text-navy"><T>Message on WhatsApp</T></a>
           </div>
         </div>
       </section>
