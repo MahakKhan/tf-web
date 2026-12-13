@@ -1,7 +1,7 @@
 import type { Listing } from "./listingTypes";
 
 // Optional per-listing extras. Add a YouTube video id or an MLS link here when Tony has them.
-export const videos: Record<string, string> = {};   // slug -> YouTube video id
+export const videos: Record<string, string> = { "3961-nighthawk-dr-weston": "azp9Uva637A" }; // slug -> YouTube video id
 export const mlsUrls: Record<string, string> = {}; // slug -> public MLS / IDX page
 
 const keep = ["Community", "Views", "Waterfront", "Floor", "Year built", "Flooring", "Parking", "Roof", "Stories", "Pool", "Lot size"];
