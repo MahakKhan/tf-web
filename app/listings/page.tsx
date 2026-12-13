@@ -23,7 +23,7 @@ export default async function ListingsPage() {
           <div className="mt-8 overflow-hidden rounded-lg bg-white shadow-sm">
             <iframe src="https://sef.mlsmatrix.com/Matrix/public/IDX.aspx?idx=8fda2146" title="Search active MLS listings" width="100%" className="h-[1400px] w-full border-0" loading="lazy" />
           </div>
-          <p className="mt-4 text-center text-sm text-navy/60"><T>Search not loading? Message Tony and he will send you matching listings.</T></p>
+          <p className="mt-4 text-center text-sm text-navy/60"><a href="https://sef.mlsmatrix.com/Matrix/public/IDX.aspx?idx=8fda2146" target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline"><T>Open the full search in a new window</T></a> · <T>Search not loading? Message Tony and he will send you matching listings.</T></p>
         </div>
       </section>
     </>

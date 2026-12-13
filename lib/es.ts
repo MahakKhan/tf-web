@@ -376,3 +376,4 @@ Object.assign(es, {
 });
 Object.assign(es, { "Search all active listings": "Buscar todas las propiedades activas", "Live MLS listings across South Florida. Tony’s own listings are above.": "Propiedades activas del MLS en todo el sur de Florida. Las propiedades de Tony están arriba." });
 Object.assign(es, { "Search not loading? Message Tony and he will send you matching listings.": "¿No carga la búsqueda? Escriba a Tony y le enviará propiedades que coincidan." });
+Object.assign(es, { "Open the full search in a new window": "Abrir la búsqueda completa en una ventana nueva" });
