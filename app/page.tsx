@@ -5,7 +5,6 @@ import DevTabs from "@/components/DevTabs";
 import HeroSearch from "@/components/HeroSearch";
 import HeroSlider from "@/components/HeroSlider";
 import LeadForm from "@/components/LeadForm";
-import NewsletterForm from "@/components/NewsletterForm";
 import MarketSnapshot from "@/components/MarketSnapshot";
 import Testimonials from "@/components/Testimonials";
 import { getLocalNews } from "@/lib/posts";
@@ -233,16 +232,6 @@ export default async function Home() {
         <p className="mx-auto mb-12 mt-3 max-w-2xl text-navy/70">Buy or sell your home with Tony. Knowledgeable, professional and dedicated to every client&rsquo;s satisfaction.</p>
         <div className="text-left"><Testimonials /></div>
       </div></section>
-
-      {/* Newsletter */}
-      <section className="bg-gradient-to-b from-[#eef2f8] to-white py-20">
-        <div className="mx-auto max-w-2xl px-5 text-center">
-          <Eyebrow><T>Stay informed</T></Eyebrow>
-          <h2 className="mt-3 text-3xl text-navy md:text-4xl"><T>Be the first to know</T></h2>
-          <p className="mb-6 mt-3 text-navy/70"><T>New listings, pre-construction launches and market updates, straight to your inbox.</T></p>
-          <NewsletterForm />
-        </div>
-      </section>
 
       {/* CTA band */}
       <section className="relative overflow-hidden bg-navy-deep py-24 text-center text-white">
