@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   await update<Lead[]>("leads", [], (cur) => { cur.unshift(lead); return cur; });
 
   // Email is a bonus: the lead is already saved and visible in the admin inbox.
-  const sent = await sendToTony(`New website lead: ${label}`, fields, email || undefined);
+  const sent = await sendToTony(`New lead: ${name || "Website visitor"} – ${label}`, fields, email || undefined, name ? `${name} (website)` : undefined);
   if (sent) await update<Lead[]>("leads", [], (cur) => cur.map((l) => (l.id === lead.id ? { ...l, emailed: true } : l)));
   return Response.json({ ok: true, emailed: sent });
 }

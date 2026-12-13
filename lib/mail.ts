@@ -9,7 +9,7 @@ const FROM = process.env.MAIL_FROM || "Tony Fakiri Website <onboarding@resend.de
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-export async function sendToTony(subject: string, fields: Record<string, unknown>, replyTo?: string): Promise<boolean> {
+export async function sendToTony(subject: string, fields: Record<string, unknown>, replyTo?: string, fromName?: string): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const smtpUser = process.env.SMTP_USER, smtpPass = process.env.SMTP_PASS;
   if (!key && !(smtpUser && smtpPass)) {
@@ -24,7 +24,7 @@ export async function sendToTony(subject: string, fields: Record<string, unknown
     try {
       const port = Number(process.env.SMTP_PORT || 465);
       const tx = nodemailer.createTransport({ host: process.env.SMTP_HOST || "smtp.zoho.com", port, secure: port === 465, auth: { user: smtpUser, pass: smtpPass } });
-      await tx.sendMail({ from: `"Tony Fakiri Website" <${smtpUser}>`, to: TO, subject, html, text, ...(replyTo ? { replyTo } : {}) });
+      await tx.sendMail({ from: `"${(fromName || "Tony Fakiri Website").replace(/["<>\r\n]/g, "")}" <${smtpUser}>`, to: TO, subject, html, text, ...(replyTo ? { replyTo } : {}) });
       return true;
     } catch (e) {
       console.error("SMTP send failed", e);
