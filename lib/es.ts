@@ -375,3 +375,4 @@ Object.assign(es, {
   "Buy or sell your home with Tony. Knowledgeable, professional and dedicated to every client’s satisfaction.": "Compre o venda su propiedad con Tony. Conocimiento, profesionalismo y dedicación a la satisfacción de cada cliente.",
 });
 Object.assign(es, { "Search all active listings": "Buscar todas las propiedades activas", "Live MLS listings across South Florida. Tony’s own listings are above.": "Propiedades activas del MLS en todo el sur de Florida. Las propiedades de Tony están arriba." });
+Object.assign(es, { "Search not loading? Message Tony and he will send you matching listings.": "¿No carga la búsqueda? Escriba a Tony y le enviará propiedades que coincidan." });

@@ -16,15 +16,16 @@ export default async function ListingsPage() {
   return (
     <>
       <Suspense fallback={null}><ListingsExplorer items={await toItems()} /></Suspense>
-      {process.env.IDX_ENABLED === "1" && <section id="search-mls" className="bg-silver py-14">
+      <section id="search-mls" className="bg-silver py-14">
         <div className="mx-auto max-w-7xl px-5">
           <h2 className="text-center text-3xl text-navy md:text-4xl"><T>Search all active listings</T></h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-navy/70"><T>Live MLS listings across South Florida. Tony&rsquo;s own listings are above.</T></p>
           <div className="mt-8 overflow-hidden rounded-lg bg-white shadow-sm">
             <iframe src="https://sef.mlsmatrix.com/Matrix/public/IDX.aspx?idx=8fda2146" title="Search active MLS listings" width="100%" className="h-[1400px] w-full border-0" loading="lazy" />
           </div>
+          <p className="mt-4 text-center text-sm text-navy/60"><T>Search not loading? Message Tony and he will send you matching listings.</T></p>
         </div>
-      </section>}
+      </section>
     </>
   );
 }
