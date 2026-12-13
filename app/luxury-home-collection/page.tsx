@@ -30,7 +30,7 @@ export default async function Collection() {
         <Heading eyebrow="Featured" title="Homes ready to tour" sub="Move-in-ready homes and waterfront residences." />
         {lead && (
           <Link href={hrefFor(lead)} className="group mt-12 grid overflow-hidden rounded-xl bg-navy text-white shadow-xl md:grid-cols-5">
-            <div className="relative min-h-72 md:col-span-3">{lead.image && <Image src={lead.image} alt={lead.title} fill sizes="60vw" className="object-cover transition duration-500 group-hover:scale-105" />}<span className="absolute left-5 top-5 rounded bg-white px-3 py-1 text-xs font-semibold text-navy"><T>Featured</T></span></div>
+            <div className="relative min-h-72 md:col-span-3">{lead.image && <Image src={lead.image} alt={lead.title} fill sizes="60vw" className="object-cover transition duration-500 group-hover:scale-105" />}</div>
             <div className="flex flex-col justify-center p-8 md:col-span-2 md:p-10"><p className="text-sm uppercase tracking-widest text-white">{lead.city} · {lead.type}</p><h3 className="mt-2 text-3xl">{lead.title}</h3><p className="mt-3 text-xl text-white">{money(lead.price)}</p><p className="mt-4 line-clamp-4 text-sm text-white/75">{lead.description}</p><span className="mt-6 font-semibold text-white"><T>View listing →</T></span></div>
           </Link>
         )}

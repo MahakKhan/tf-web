@@ -369,3 +369,9 @@ Object.assign(es, {
 });
 Object.assign(es, { "Search by Address, City, or Neighborhood": "Buscar por dirección, ciudad o barrio", "BUY": "COMPRAR", "RENT": "ALQUILAR" });
 Object.assign(es, { "Fluent in English and Spanish, I work with local, national, and international clients who want a trusted advisor in South Florida.": "Hablo inglés y español con fluidez y trabajo con clientes locales, nacionales e internacionales que buscan un asesor de confianza en el sur de Florida." });
+Object.assign(es, {
+  "South Florida’s Luxury Real Estate Advisor": "Su asesor inmobiliario de lujo en el sur de Florida",
+  "I work with local, national, and international clients across South Florida. FIU Finance degree. 20+ years. English • Farsi • Spanish.": "Trabajo con clientes locales, nacionales e internacionales en todo el sur de Florida. Licenciatura en Finanzas de FIU. Más de 20 años. Inglés • Farsi • Español.",
+  "Buy or sell your home with Tony. Knowledgeable, professional and dedicated to every client’s satisfaction.": "Compre o venda su propiedad con Tony. Conocimiento, profesionalismo y dedicación a la satisfacción de cada cliente.",
+});
+Object.assign(es, { "Search all active listings": "Buscar todas las propiedades activas", "Live MLS listings across South Florida. Tony’s own listings are above.": "Propiedades activas del MLS en todo el sur de Florida. Las propiedades de Tony están arriba." });

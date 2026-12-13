@@ -48,12 +48,8 @@ export default async function Home() {
         <HeroSlider slides={heroSlides} />
         <div className="relative max-w-4xl">
           <Eyebrow light><T>Miami • Broward • Palm Beach</T></Eyebrow>
-          <h1 className="mt-5 text-5xl leading-tight md:text-7xl">Miami&rsquo;s Luxury Real Estate Advisor</h1>
+          <h1 className="mt-5 text-5xl leading-tight md:text-7xl">South Florida&rsquo;s Luxury Real Estate Advisor</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">Pre-construction towers, waterfront homes and move-in-ready residences &mdash; guided personally by Tony Fakiri, in English and Spanish.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/developments" className="rounded bg-white px-7 py-3.5 font-semibold text-navy hover:bg-silver"><T>View New Developments</T></Link>
-            <a href={site.whatsapp} className="rounded border border-white/60 px-7 py-3.5 font-semibold hover:bg-white hover:text-navy"><T>WhatsApp Tony</T></a>
-          </div>
         </div>
         <HeroSearch />
       </section>
@@ -67,7 +63,6 @@ export default async function Home() {
           {homes.map((l) => (
             <Link key={l.id} href={`/listings/${l.slug}`} className="group relative block aspect-[3/4] w-full overflow-hidden rounded-lg bg-navy md:w-[calc((100%-3rem)/3)]">
               {l.image && <Image src={l.image} alt={l.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" placeholder="blur" blurDataURL={BLUR} loading="eager" />}
-              <span className="absolute left-4 top-4 rounded bg-navy px-3 py-1 text-xs font-semibold text-white">{isActive(l) ? <T>Featured</T> : <T>Off Market</T>}</span>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/60 to-transparent p-6 pt-24 text-white">
                 <p className="text-sm text-white">{l.city} • {isActive(l) ? money(l.price) : l.status}</p>
                 <h3 className="mt-1 text-2xl">{l.title.split(",")[0]}</h3>
@@ -235,7 +230,7 @@ export default async function Home() {
       <section className="bg-gradient-to-b from-white to-[#eef2f8]"><div className="mx-auto max-w-7xl px-5 py-24 text-center">
         <Eyebrow><T>Testimonials</T></Eyebrow>
         <h2 className="mt-3 text-4xl text-navy md:text-5xl"><T>What our clients are saying</T></h2>
-        <p className="mx-auto mb-12 mt-3 max-w-2xl text-navy/70">Buy or sell your home with Our agents. Our agents are knowledgeable, professional and dedicated to everyone&rsquo;s satisfaction!</p>
+        <p className="mx-auto mb-12 mt-3 max-w-2xl text-navy/70">Buy or sell your home with Tony. Knowledgeable, professional and dedicated to every client&rsquo;s satisfaction.</p>
         <div className="text-left"><Testimonials /></div>
       </div></section>
 

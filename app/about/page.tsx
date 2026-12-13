@@ -41,7 +41,7 @@ export default function About() {
           <div className="max-w-3xl">
             <p className="text-sm uppercase tracking-widest text-navy"><T>Background</T></p>
             <h2 className="mt-2 text-4xl text-navy"><T>Experience you can trust</T></h2>
-            <p className="mt-4 text-navy/80"><T>Fluent in English and Spanish, I work with local, national, and international clients who want a trusted advisor in South Florida.</T></p>
+            <p className="mt-4 text-navy/80"><T>I work with local, national, and international clients across South Florida. FIU Finance degree. 20+ years. English • Farsi • Spanish.</T></p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-4">
             {[["FIU", "Finance degree"], ["20+ years", "Real estate, finance and hospitality"], ["Negotiation", "Contract and deal-making experience"], ["3 counties", "Miami-Dade, Broward, Palm Beach"]].map(([t, d]) => (

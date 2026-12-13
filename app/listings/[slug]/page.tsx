@@ -10,7 +10,7 @@ import NearbyMap from "@/components/NearbyMap";
 import ListingCard from "@/components/ListingCard";
 import TourForm from "@/components/TourForm";
 import { getListing, getListings, hrefFor, isActive, isDevelopment, isFeatured, money } from "@/lib/listings";
-import { highlights, mlsUrls, videos } from "@/lib/listingExtras";
+import { mlsUrls, videos } from "@/lib/listingExtras";
 import { site } from "@/lib/site";
 import { social } from "@/lib/social";
 import { T } from "@/lib/i18n";
@@ -64,7 +64,6 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
   const num = (k: string) => { const m = (l.details?.find(([x]) => x === k)?.[1] || "").match(/\d[\d,]*(?:\.\d+)?/); return m ? Math.round(Number(m[0].replace(/,/g, ""))) : 0; };
   const hoa = num("HOA"), tax = num("Taxes");
   const active = isActive(l);
-  const hl = highlights(l);
   const video = l.video || videos[l.slug], mlsUrl = l.mlsUrl || mlsUrls[l.slug];
   const mlsAsk = `https://wa.me/19545914770?text=${encodeURIComponent(`Hi Tony, please send me the MLS sheet for ${l.title}${l.mls ? " (MLS #" + l.mls + ")" : ""}.`)}`;
   const paragraphs = (l.paragraphs?.length ? l.paragraphs : [l.description]).filter((p) => !/whatsapp/i.test(p));
@@ -108,15 +107,10 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
             </Card>
 
             <Card title="Description">
-              {l.headline && /·|MLS/.test(l.headline) && <p className="mb-4 rounded bg-silver/70 px-4 py-3 text-sm font-semibold text-navy">{scrub(l.headline, active)}</p>}
               <div className="space-y-4 text-navy/80">{paragraphs.map((p, k) => <p key={k}>{scrub(p, active)}</p>)}</div>
             </Card>
 
-            <Card title="Highlights">
-              <ul className="grid gap-3 sm:grid-cols-2">{hl.map((h) => <li key={h} className="flex gap-3 text-sm text-navy/85"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy/25 text-xs text-navy">✓</span>{h}</li>)}</ul>
-            </Card>
-
-            <Card title="Video tour">
+            {video && <Card title="Video tour">
               {video ? (
                 <div className="relative aspect-video overflow-hidden rounded bg-navy"><iframe title={`${l.title} video`} loading="lazy" allowFullScreen className="absolute inset-0 h-full w-full border-0" src={`https://www.youtube-nocookie.com/embed/${video}`} /></div>
               ) : (
@@ -128,18 +122,13 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
                   </div>
                 </div>
               )}
-            </Card>
+            </Card>}
 
-            <Card title="Details">
-              <div className="mb-6 grid gap-x-10 rounded bg-silver/60 px-5 py-2 md:grid-cols-2">
-                <dl>{l.mls && <Row k="Property ID" v={l.mls} />}<Row k="Price" v={active ? money(l.price) : l.status} />{l.land && <Row k="Land area" v={`${Number(l.land).toLocaleString("en-US")} sqft`} />}</dl>
-                <dl><Row k="Property type" v={l.type || "—"} /><Row k="Property status" v={l.status} /></dl>
-              </div>
-              {!!l.details?.length && (<>
-                <h3 className="mb-2 text-lg text-navy"><T>Additional details</T></h3>
+            {!!l.details?.length && <Card title="Details">
+              {(<>
                 <dl className="grid gap-x-10 md:grid-cols-2">{l.details.map(([k, v]) => <Row key={k} k={k} v={v} />)}</dl>
               </>)}
-            </Card>
+            </Card>}
 
             {active && <Card title="Mortgage calculator"><MortgageCalculator price={Number(l.price) || 1000000} hoa={hoa} tax={tax} /></Card>}
 
