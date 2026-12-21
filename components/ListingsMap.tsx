@@ -4,7 +4,12 @@ import "leaflet/dist/leaflet.css";
 
 export type Pin = { id: number; lat: number; lng: number; title: string; price: string; href: string };
 
-export default function ListingsMap({ pins, activeId, onPick }: { pins: Pin[]; activeId: number | null; onPick: (id: number) => void }) {
+export type LL = [number, number];
+export default function ListingsMap({ pins, activeId, onPick, drawing = false, finishTick = 0, polygon = null, onPolygon, onPoints }: { pins: Pin[]; activeId: number | null; onPick: (id: number) => void; drawing?: boolean; finishTick?: number; polygon?: LL[] | null; onPolygon?: (p: LL[]) => void; onPoints?: (n: number) => void }) {
+  const pts = useRef<LL[]>([]);
+  const drawLayer = useRef<import("leaflet").LayerGroup | null>(null);
+  const cb = useRef({ onPolygon, onPoints, drawing });
+  cb.current = { onPolygon, onPoints, drawing };
   const el = useRef<HTMLDivElement>(null);
   const state = useRef<{ L?: typeof import("leaflet"); map?: import("leaflet").Map; layer?: import("leaflet").LayerGroup; markers: Map<number, import("leaflet").Marker> }>({ markers: new Map() });
 
@@ -15,7 +20,12 @@ export default function ListingsMap({ pins, activeId, onPick }: { pins: Pin[]; a
       if (dead || !el.current || state.current.map) return;
       const map = L.map(el.current, { scrollWheelZoom: false }).setView([25.95, -80.2], 10);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors", maxZoom: 18 }).addTo(map);
-      state.current.L = L; state.current.map = map; state.current.layer = L.layerGroup().addTo(map);
+      state.current.L = L; state.current.map = map; state.current.layer = L.layerGroup().addTo(map); drawLayer.current = L.layerGroup().addTo(map);
+      map.on("click", (e) => {
+        if (!cb.current.drawing) return;
+        pts.current = [...pts.current, [e.latlng.lat, e.latlng.lng]];
+        cb.current.onPoints?.(pts.current.length); preview();
+      });
       map.once("focus", () => map.scrollWheelZoom.enable());
       map.on("blur", () => map.scrollWheelZoom.disable());
       draw();
@@ -23,6 +33,26 @@ export default function ListingsMap({ pins, activeId, onPick }: { pins: Pin[]; a
     return () => { dead = true; state.current.map?.remove(); state.current.map = undefined; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  function preview() {
+    const { L } = state.current; const g = drawLayer.current; if (!L || !g) return;
+    g.clearLayers();
+    pts.current.forEach((p) => L.circleMarker(p, { radius: 5, color: "#031A3B", fillColor: "#fff", fillOpacity: 1, weight: 2 }).addTo(g));
+    if (pts.current.length > 1) L.polyline(pts.current, { color: "#031A3B", weight: 3, dashArray: "6 6" }).addTo(g);
+  }
+  useEffect(() => {
+    const { map } = state.current; if (!map) return;
+    if (drawing) { pts.current = []; preview(); map.getContainer().style.cursor = "crosshair"; map.doubleClickZoom.disable(); }
+    else { map.getContainer().style.cursor = ""; map.doubleClickZoom.enable(); }
+  }, [drawing]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (finishTick && pts.current.length >= 3) { const p = pts.current; pts.current = []; drawLayer.current?.clearLayers(); cb.current.onPolygon?.(p); }
+  }, [finishTick]);
+  useEffect(() => {
+    const { L } = state.current; const g = drawLayer.current; if (!L || !g || cb.current.drawing) return;
+    g.clearLayers();
+    if (polygon && polygon.length >= 3) L.polygon(polygon, { color: "#031A3B", weight: 3, fillColor: "#031A3B", fillOpacity: 0.08 }).addTo(g);
+  }, [polygon, pins]);
 
   function draw() {
     const { L, map, layer, markers } = state.current;
@@ -35,7 +65,8 @@ export default function ListingsMap({ pins, activeId, onPick }: { pins: Pin[]; a
       m.on("click", () => onPick(p.id));
       markers.set(p.id, m);
     });
-    if (pins.length) map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng] as [number, number])), { padding: [40, 40], maxZoom: 13 });
+    if (polygon && polygon.length >= 3) map.fitBounds(L.latLngBounds(polygon), { padding: [30, 30] });
+    else if (pins.length) map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng] as [number, number])), { padding: [40, 40], maxZoom: 13 });
   }
 
   useEffect(draw, [pins]); // eslint-disable-line react-hooks/exhaustive-deps

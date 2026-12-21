@@ -46,7 +46,7 @@ export function toDetail(r: Record<string, unknown>): IdxDetail {
 
 export const esc = (s: string) => s.replace(/'/g, "''");
 
-export type Filters = { minPrice?: number; maxPrice?: number; beds?: number; baths?: number; types?: string[]; minSqft?: number; minYear?: number; waterfront?: boolean; pool?: boolean };
+export type Filters = { minPrice?: number; maxPrice?: number; beds?: number; baths?: number; types?: string[]; minSqft?: number; minYear?: number; waterfront?: boolean; pool?: boolean; near?: [number, number]; poly?: [number, number][] };
 const TYPES: Record<string, string> = {
   condo: "PropertySubType eq 'Condominium'", house: "PropertySubType eq 'Single Family Residence'", townhouse: "PropertySubType eq 'Townhouse'",
   multi: "PropertyType eq 'Residential Income'", land: "PropertyType eq 'Land'",
@@ -68,7 +68,21 @@ export function buildFilter(q: string, mode: string, x: Filters = {}) {
   if (x.minYear) f.push(`YearBuilt ge ${x.minYear}`);
   if (x.waterfront) f.push("WaterfrontYN eq true");
   if (x.pool) f.push("PoolPrivateYN eq true");
+  if (x.near) { const [la, ln] = x.near; f.push(`Latitude ge ${la - 0.07} and Latitude le ${la + 0.07} and Longitude ge ${ln - 0.08} and Longitude le ${ln + 0.08}`); }
+  if (x.poly && x.poly.length >= 3) {
+    const la = x.poly.map((p) => p[0]), ln = x.poly.map((p) => p[1]);
+    f.push(`Latitude ge ${Math.min(...la)} and Latitude le ${Math.max(...la)} and Longitude ge ${Math.min(...ln)} and Longitude le ${Math.max(...ln)}`);
+  }
   const tt = (x.types || []).map((k) => TYPES[k]).filter(Boolean);
   if (tt.length) f.push(`(${tt.join(" or ")})`);
   return f.join(" and ");
+}
+
+export function inPoly(lat: number, lng: number, poly: [number, number][]) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [yi, xi] = poly[i], [yj, xj] = poly[j];
+    if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
 }

@@ -4,7 +4,8 @@ import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { places } from "@/lib/places";
-import type { Pin } from "./ListingsMap";
+import type { Pin, LL } from "./ListingsMap";
+import { useSavedSearches } from "@/lib/saved";
 
 const ListingsMap = dynamic(() => import("./ListingsMap"), { ssr: false, loading: () => <div className="h-full w-full bg-silver" /> });
 
@@ -31,7 +32,16 @@ export default function IdxSearch() {
   const [active, setActive] = useState<number | null>(null);
   const [view, setView] = useState<"list" | "map">("list");
   const seq = useRef(0);
-  const [fl, setFl] = useState<Filt>({ minPrice: "", maxPrice: "", beds: "", baths: "", types: [], minSqft: "", minYear: "", waterfront: false, pool: false });
+  const [fl, setFl] = useState<Filt>({ minPrice: sp.get("minPrice") || "", maxPrice: sp.get("maxPrice") || "", beds: sp.get("beds") || "", baths: sp.get("baths") || "", types: (sp.get("types") || "").split(",").filter(Boolean), minSqft: sp.get("minSqft") || "", minYear: sp.get("minYear") || "", waterfront: sp.get("waterfront") === "1", pool: sp.get("pool") === "1" });
+  const pairOf = (v: string | null): LL | null => { const a = (v || "").split(",").map(Number); return a.length === 2 && a.every(Number.isFinite) ? [a[0], a[1]] : null; };
+  const [near, setNear] = useState<LL | null>(() => pairOf(sp.get("near")));
+  const [poly, setPoly] = useState<LL[] | null>(() => { const t = (sp.get("poly") || "").split(";").map((x) => pairOf(x)).filter(Boolean) as LL[]; return t.length >= 3 ? t : null; });
+  const [drawing, setDrawing] = useState(false);
+  const [finishTick, setFinishTick] = useState(0);
+  const [drawN, setDrawN] = useState(0);
+  const [locErr, setLocErr] = useState("");
+  const [saved, setSaved] = useState(false);
+  const saver = useSavedSearches();
   const [panel, setPanel] = useState<string | null>(null);
 
   const hints = useMemo(() => {
@@ -39,7 +49,7 @@ export default function IdxSearch() {
     return (t ? places.filter((p) => p.toLowerCase().includes(t) && p.toLowerCase() !== t) : places).slice(0, 8);
   }, [q]);
 
-  async function run(next: { q: string; mode: "buy" | "rent"; sort: string; page: number; fl?: Filt }, append = false) {
+  async function run(next: { q: string; mode: "buy" | "rent"; sort: string; page: number; fl?: Filt; near?: LL | null; poly?: LL[] | null }, append = false) {
     const id = ++seq.current;
     setState("loading");
     try {
@@ -50,6 +60,9 @@ export default function IdxSearch() {
       if (F.types.length) p.set("types", F.types.join(","));
       if (F.waterfront) p.set("waterfront", "1");
       if (F.pool) p.set("pool", "1");
+      const N = next.near === undefined ? near : next.near, P = next.poly === undefined ? poly : next.poly;
+      if (N) p.set("near", N.join(","));
+      if (P) p.set("poly", P.map((t) => t.map((v) => +v.toFixed(5)).join(",")).join(";"));
       const r: Res = await fetch(`/api/idx/search?${p}`).then((x) => x.json());
       if (id !== seq.current) return;
       if (!r.ok) throw new Error(r.error);
@@ -59,21 +72,48 @@ export default function IdxSearch() {
       if (id === seq.current) setState("error");
     }
   }
-  const search = (over: Partial<{ q: string; mode: "buy" | "rent"; sort: string; fl: Filt }> = {}) => {
-    const n = { q, mode, sort, fl, ...over, page: 0 };
+  const search = (over: Partial<{ q: string; mode: "buy" | "rent"; sort: string; fl: Filt; near: LL | null; poly: LL[] | null }> = {}) => {
+    const n = { q, mode, sort, fl, near, poly, ...over, page: 0 };
     setOpen(false);
     run(n);
   };
-  useEffect(() => { if (sp.get("q") || sp.get("status")) run({ q, mode, sort, page: 0 }); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+  useEffect(() => { if (sp.toString()) run({ q, mode, sort, page: 0 }); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
 
   const rent = mode === "rent";
+  function nearMe() {
+    setLocErr(""); setOpen(false);
+    if (!navigator.geolocation) { setLocErr("Your browser can't share its location."); return; }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { const n: LL = [pos.coords.latitude, pos.coords.longitude]; setNear(n); setPoly(null); setQ(""); search({ q: "", near: n, poly: null }); },
+      () => setLocErr("Location is blocked. Allow it in your browser, or search by city instead."),
+      { timeout: 10000 },
+    );
+  }
+  function donePoly(pl: LL[]) { setDrawing(false); setPoly(pl); setNear(null); setQ(""); search({ q: "", poly: pl, near: null }); }
+  function clearArea() { setPoly(null); setNear(null); setDrawing(false); search({ poly: null, near: null }); }
+  function saveSearch() {
+    const p = new URLSearchParams({ status: rent ? "For Rent" : "For Sale" });
+    if (q.trim()) p.set("q", q.trim());
+    (["minPrice", "maxPrice", "beds", "baths", "minSqft", "minYear"] as const).forEach((k) => fl[k] && p.set(k, fl[k]));
+    if (fl.types.length) p.set("types", fl.types.join(","));
+    if (fl.waterfront) p.set("waterfront", "1");
+    if (fl.pool) p.set("pool", "1");
+    if (near) p.set("near", near.map((v) => +v.toFixed(5)).join(","));
+    if (poly) p.set("poly", poly.map((t) => t.map((v) => +v.toFixed(5)).join(",")).join(";"));
+    const bits = [q.trim() || (near ? "Near me" : poly ? "Drawn area" : "All South Florida"), rent ? "for rent" : "for sale"];
+    if (fl.beds) bits.push(`${fl.beds}+ beds`);
+    if (fl.minPrice || fl.maxPrice) bits.push(`${fl.minPrice ? short(+fl.minPrice) : "Any"}–${fl.maxPrice ? short(+fl.maxPrice) : "Any"}`);
+    saver.add({ id: String(Date.now()), label: bits.join(" · "), query: p.toString() });
+    setSaved(true); setTimeout(() => setSaved(false), 4000);
+  }
+
   const pins: Pin[] = items.map((i, n) => ({ id: n, lat: i.lat ?? 0, lng: i.lng ?? 0, title: i.address, price: money(i.price, rent), href: `/listings/mls/${i.id}` })).filter((p) => p.lat && p.lng);
   const f = "rounded border px-4 py-3.5 text-sm font-semibold tracking-wider";
 
   return (
     <div>
       <div className="bg-navy px-5 py-10">
-        <form onSubmit={(e) => { e.preventDefault(); search(); }} className="mx-auto flex max-w-5xl flex-col gap-3 md:flex-row md:items-stretch">
+        <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) { setNear(null); setPoly(null); search({ near: null, poly: null }); } else search(); }} className="mx-auto flex max-w-5xl flex-col gap-3 md:flex-row md:items-stretch">
           <div className="flex shrink-0 overflow-hidden rounded border border-white/30 bg-white">
             {(["buy", "rent"] as const).map((m) => (
               <button key={m} type="button" onClick={() => { setMode(m); const nf = { ...fl, minPrice: "", maxPrice: "" }; setFl(nf); if (state !== "blank") search({ mode: m, fl: nf }); }} aria-pressed={mode === m} className={`px-6 py-3.5 text-sm font-semibold uppercase tracking-wider ${mode === m ? "bg-navy-soft text-white" : "text-navy hover:bg-silver"}`}>{m}</button>
@@ -81,7 +121,14 @@ export default function IdxSearch() {
           </div>
           <div className="relative min-w-0 flex-1">
             <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} placeholder="Search by Address, City, or Neighborhood" aria-label="Search by Address, City, or Neighborhood" autoComplete="off" className="w-full rounded border border-white/30 bg-white px-4 py-3.5 text-sm text-navy outline-none focus:border-white" />
-            {open && hints.length > 0 && (
+            {open && (
+              <ul className="absolute z-30 mt-1 w-full overflow-hidden rounded border border-silver-dark bg-white text-sm shadow-xl">
+                <li><button type="button" onMouseDown={(e) => { e.preventDefault(); nearMe(); }} className="block w-full px-4 py-2.5 text-left font-semibold text-navy underline hover:bg-silver">Search Near Me</button></li>
+                {!q.trim() && <li className="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-navy/50">Locations</li>}
+                {hints.map((h) => <li key={h}><button type="button" onMouseDown={(e) => { e.preventDefault(); setQ(h); setNear(null); setPoly(null); search({ q: h, near: null, poly: null }); }} className="block w-full px-4 py-2.5 text-left text-navy hover:bg-silver">{h}, FL</button></li>)}
+              </ul>
+            )}
+            {false && (
               <ul className="absolute z-30 mt-1 w-full overflow-hidden rounded border border-silver-dark bg-white text-sm shadow-xl">
                 {hints.map((h) => <li key={h}><button type="button" onMouseDown={(e) => { e.preventDefault(); setQ(h); search({ q: h }); }} className="block w-full px-4 py-2.5 text-left text-navy hover:bg-silver">{h}</button></li>)}
               </ul>
@@ -134,7 +181,9 @@ export default function IdxSearch() {
         </div>
       </div>
 
-      {state === "blank" && <div className="mx-auto max-w-3xl px-5 py-24 text-center text-navy/60"><p className="text-lg">Search by city, neighborhood, ZIP code or street address to see active listings.</p></div>}
+      {locErr && <p className="bg-silver px-5 py-3 text-center text-sm text-navy">{locErr}</p>}
+      {saved && <p className="bg-navy px-5 py-3 text-center text-sm text-white">Search saved. <Link href="/saved" className="font-semibold underline">View saved searches</Link></p>}
+      {state === "blank" && <div className="mx-auto max-w-3xl px-5 py-24 text-center text-navy/60"><p className="text-lg">Search by city, neighborhood, ZIP code or street address to see active listings.</p><div className="mt-6 flex flex-wrap justify-center gap-3"><button onClick={nearMe} className="rounded border border-navy px-5 py-2.5 text-sm font-semibold text-navy hover:bg-navy hover:text-white">Search Near Me</button><button onClick={() => { setDrawing(true); setDrawN(0); search({ q: "" }); }} className="rounded border border-navy px-5 py-2.5 text-sm font-semibold text-navy hover:bg-navy hover:text-white">Draw an area on the map</button></div></div>}
       {state === "error" && <div className="mx-auto max-w-3xl px-5 py-20 text-center"><p className="text-navy">The search could not load right now. Please try again, or <Link href="/contact" className="font-semibold underline">contact Tony</Link>.</p></div>}
 
       {state !== "blank" && state !== "error" && (
@@ -143,6 +192,7 @@ export default function IdxSearch() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-navy/70"><span className="font-semibold text-navy">{total.toLocaleString("en-US")}</span> {total === 1 ? "listing" : "listings"} found</p>
               <div className="flex items-center gap-3">
+                <button onClick={saveSearch} className="rounded border border-navy px-3 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white">Save search</button>
                 <button onClick={() => setView(view === "list" ? "map" : "list")} className="rounded border border-silver-dark px-3 py-2 text-sm text-navy lg:hidden">{view === "list" ? "Show map" : "Show list"}</button>
                 <select value={sort} onChange={(e) => { setSort(e.target.value); search({ sort: e.target.value }); }} className="rounded border border-silver-dark bg-white px-3 py-2 text-sm text-navy">
                   <option value="">Newest</option><option value="low">Price (low to high)</option><option value="high">Price (high to low)</option>
@@ -172,7 +222,15 @@ export default function IdxSearch() {
             )}
           </div>
           <div className={`${view === "map" ? "block" : "hidden"} h-[70vh] lg:sticky lg:top-24 lg:block lg:h-[calc(100vh-6rem)]`}>
-            <ListingsMap pins={pins} activeId={active} onPick={setActive} />
+            <div className="relative h-full w-full">
+              <ListingsMap pins={pins} activeId={active} onPick={setActive} drawing={drawing} finishTick={finishTick} polygon={poly} onPolygon={donePoly} onPoints={setDrawN} />
+              <div className="absolute left-14 top-3 z-[500] flex gap-2">
+                {!drawing && <button onClick={() => { setDrawing(true); setDrawN(0); setView("map"); }} className="rounded bg-white px-4 py-2 text-sm font-semibold text-navy shadow-md hover:bg-silver">{poly ? "Redraw" : "Draw area"}</button>}
+                {drawing && <><button onClick={() => setFinishTick((t) => t + 1)} disabled={drawN < 3} className="rounded bg-navy px-4 py-2 text-sm font-semibold text-white shadow-md disabled:opacity-50">Finish ({drawN} points)</button><button onClick={() => setDrawing(false)} className="rounded bg-white px-4 py-2 text-sm text-navy shadow-md">Cancel</button></>}
+                {!drawing && (poly || near) && <button onClick={clearArea} className="rounded bg-white px-4 py-2 text-sm text-navy shadow-md hover:bg-silver">✕ Remove</button>}
+              </div>
+              {drawing && <p className="absolute bottom-6 left-1/2 z-[500] -translate-x-1/2 rounded bg-navy px-4 py-2 text-xs text-white shadow-md">Click the map to outline an area, then press Finish.</p>}
+            </div>
           </div>
         </div>
       )}
