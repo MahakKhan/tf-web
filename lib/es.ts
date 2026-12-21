@@ -377,3 +377,15 @@ Object.assign(es, {
 Object.assign(es, { "Search all active listings": "Buscar todas las propiedades activas", "Live MLS listings across South Florida. Tony’s own listings are above.": "Propiedades activas del MLS en todo el sur de Florida. Las propiedades de Tony están arriba." });
 Object.assign(es, { "Search not loading? Message Tony and he will send you matching listings.": "¿No carga la búsqueda? Escriba a Tony y le enviará propiedades que coincidan." });
 Object.assign(es, { "Open the full search in a new window": "Abrir la búsqueda completa en una ventana nueva" });
+Object.assign(es, {
+  "South Florida Real Estate Advisor": "Asesor inmobiliario del sur de Florida",
+  "New Construction": "Obra nueva",
+  "New Construction · Contact for pricing": "Obra nueva · Consulte precios",
+  "FHA": "FHA",
+  "Government-insured loans with lower down payments (as low as 3.5% for qualified buyers) and more flexible credit guidelines. Condos must be in an FHA-approved building.": "Préstamos asegurados por el gobierno con pagos iniciales más bajos (desde 3.5% para compradores calificados) y requisitos de crédito más flexibles. Los condominios deben estar en un edificio aprobado por FHA.",
+  "VA": "VA",
+  "For eligible veterans, active-duty service members and surviving spouses, often with no down payment and no monthly mortgage insurance. A VA Certificate of Eligibility is required.": "Para veteranos elegibles, militares en servicio activo y cónyuges sobrevivientes, a menudo sin pago inicial y sin seguro hipotecario mensual. Se requiere un Certificado de Elegibilidad de VA.",
+  "DSCR Loans": "Préstamos DSCR",
+  "Investor loans qualified on the property’s rental income (debt service coverage ratio) rather than your personal income. Popular for rentals and short-term rentals.": "Préstamos para inversionistas calificados según el ingreso por alquiler de la propiedad (índice de cobertura del servicio de la deuda) y no según su ingreso personal. Populares para alquileres y alquileres de corta estancia.",
+  "New Construction Deposit Structure": "Estructura de depósitos en obra nueva",
+});

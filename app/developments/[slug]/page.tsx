@@ -57,7 +57,7 @@ async function Project({ params }: PageProps<"/developments/[slug]">) {
             <h2 className="text-3xl text-navy"><T>Overview</T></h2>
             <p className="mt-4 leading-relaxed text-navy/80">{intro}</p>
             <dl className="mt-6 grid gap-x-10 sm:grid-cols-2">
-              {[["Location", where], ["Property type", "Condo residences"], ["Stage", "Pre-construction / new development"], ["Pricing", "Contact for pricing"]].map(([k, v]) => (
+              {[["Location", where], ["Property type", "Condo residences"], ["Stage", "New construction"], ["Pricing", "Contact for pricing"]].map(([k, v]) => (
                 <div key={k} className="flex justify-between border-b border-silver-dark py-3 text-sm"><dt className="font-semibold text-navy">{k}</dt><dd className="text-navy/75">{v}</dd></div>
               ))}
             </dl>

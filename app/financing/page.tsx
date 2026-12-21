@@ -11,11 +11,13 @@ export const metadata = pageMeta({ title: "Mortgage & Financing for Florida Home
 
 const options = [
   ["Conventional", "The standard route for many primary homes and second homes, with down payments that vary by loan and property."],
+  ["FHA", "Government-insured loans with lower down payments (as low as 3.5% for qualified buyers) and more flexible credit guidelines. Condos must be in an FHA-approved building."],
+  ["VA", "For eligible veterans, active-duty service members and surviving spouses, often with no down payment and no monthly mortgage insurance. A VA Certificate of Eligibility is required."],
   ["Jumbo", "For loan amounts above conforming limits, common in luxury purchases. Lenders usually look for stronger credit and reserves."],
   ["Foreign-national", "Programs for buyers who live outside the U.S. and may not have a U.S. credit history. Down payments are typically larger."],
-  ["Investor / rental-income", "Loans for properties bought to rent, with some programs qualifying the property's rental income."],
+  ["DSCR Loans", "Investor loans qualified on the property's rental income (debt service coverage ratio) rather than your personal income. Popular for rentals and short-term rentals."],
   ["Cash", "Many buyers in South Florida pay cash, which can simplify negotiations and speed up closing."],
-  ["Pre-construction deposits", "Deposits are paid in stages while the building is built. Plan how you will fund the balance at completion."],
+  ["New Construction Deposit Structure", "Deposits are paid in stages while the building is built. Plan how you will fund the balance at completion."],
 ];
 
 export default function Financing() {
@@ -28,7 +30,7 @@ export default function Financing() {
       <section className="mx-auto max-w-7xl px-5 py-20">
         <p className="text-center text-xs font-semibold uppercase tracking-[0.3em] text-navy"><T>Loan types</T></p>
         <h2 className="mt-3 text-center text-4xl text-navy"><T>Common ways to buy</T></h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {options.map(([t, d]) => <div key={t} className="rounded-lg border border-silver-dark p-7 shadow-sm"><h3 className="text-2xl text-navy">{t}</h3><p className="mt-3 text-sm text-navy/75">{d}</p></div>)}
         </div>
       </section>

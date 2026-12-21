@@ -47,7 +47,7 @@ export default async function Home() {
         <HeroSlider slides={heroSlides} />
         <div className="relative max-w-4xl">
           <Eyebrow light><T>Miami • Broward • Palm Beach</T></Eyebrow>
-          <h1 className="mt-5 text-5xl leading-tight md:text-7xl">South Florida&rsquo;s Luxury Real Estate Advisor</h1>
+          <h1 className="mt-5 text-5xl leading-tight md:text-7xl">South Florida Real Estate Advisor</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">Pre-construction towers, waterfront homes and move-in-ready residences &mdash; guided personally by Tony Fakiri, in English and Spanish.</p>
         </div>
         <HeroSearch />
