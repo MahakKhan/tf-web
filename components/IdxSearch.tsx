@@ -22,7 +22,7 @@ const money = (n: number | null, rent: boolean) => (n ? "$" + n.toLocaleString("
 export default function IdxSearch() {
   const sp = useSearchParams();
   const [mode, setMode] = useState<"buy" | "rent">(sp.get("status") === "For Rent" ? "rent" : "buy");
-  const [q, setQ] = useState(sp.get("q") || "");
+  const [q, setQ] = useState(sp.get("q") || sp.get("city") || "");
   const [sort, setSort] = useState("");
   const [items, setItems] = useState<Item[]>([]);
   const [total, setTotal] = useState(0);
