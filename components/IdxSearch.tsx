@@ -11,6 +11,11 @@ const ListingsMap = dynamic(() => import("./ListingsMap"), { ssr: false, loading
 type Item = { id: string; mls: string; price: number | null; beds: number | null; baths: number | null; sqft: number | null; address: string; city: string; zip: string; type: string; status: string; lat: number | null; lng: number | null; photo: string | null; office: string };
 type Res = { ok: boolean; total: number; items: Item[]; page: number; pageSize: number; error?: string };
 
+type Filt = { minPrice: string; maxPrice: string; beds: string; baths: string; types: string[]; minSqft: string; minYear: string; waterfront: boolean; pool: boolean };
+const TYPE_LABELS: [string, string][] = [["house", "Single family"], ["condo", "Condo"], ["townhouse", "Townhouse"], ["multi", "Multi-family"], ["land", "Land"]];
+const BUY_PRICES = [100000, 200000, 300000, 400000, 500000, 750000, 1000000, 1500000, 2000000, 3000000, 5000000, 10000000];
+const RENT_PRICES = [1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000, 15000, 20000];
+const short = (n: number) => (n >= 1e6 ? `$${n / 1e6}M` : `$${n / 1e3}K`);
 const money = (n: number | null, rent: boolean) => (n ? "$" + n.toLocaleString("en-US") + (rent ? "/mo" : "") : "Contact for price");
 
 export default function IdxSearch() {
@@ -26,18 +31,25 @@ export default function IdxSearch() {
   const [active, setActive] = useState<number | null>(null);
   const [view, setView] = useState<"list" | "map">("list");
   const seq = useRef(0);
+  const [fl, setFl] = useState<Filt>({ minPrice: "", maxPrice: "", beds: "", baths: "", types: [], minSqft: "", minYear: "", waterfront: false, pool: false });
+  const [panel, setPanel] = useState<string | null>(null);
 
   const hints = useMemo(() => {
     const t = q.trim().toLowerCase();
     return (t ? places.filter((p) => p.toLowerCase().includes(t) && p.toLowerCase() !== t) : places).slice(0, 8);
   }, [q]);
 
-  async function run(next: { q: string; mode: "buy" | "rent"; sort: string; page: number }, append = false) {
+  async function run(next: { q: string; mode: "buy" | "rent"; sort: string; page: number; fl?: Filt }, append = false) {
     const id = ++seq.current;
     setState("loading");
     try {
       const p = new URLSearchParams({ q: next.q, mode: next.mode, page: String(next.page) });
       if (next.sort) p.set("sort", next.sort);
+      const F = next.fl || fl;
+      (["minPrice", "maxPrice", "beds", "baths", "minSqft", "minYear"] as const).forEach((k) => F[k] && p.set(k, F[k]));
+      if (F.types.length) p.set("types", F.types.join(","));
+      if (F.waterfront) p.set("waterfront", "1");
+      if (F.pool) p.set("pool", "1");
       const r: Res = await fetch(`/api/idx/search?${p}`).then((x) => x.json());
       if (id !== seq.current) return;
       if (!r.ok) throw new Error(r.error);
@@ -47,8 +59,8 @@ export default function IdxSearch() {
       if (id === seq.current) setState("error");
     }
   }
-  const search = (over: Partial<{ q: string; mode: "buy" | "rent"; sort: string }> = {}) => {
-    const n = { q, mode, sort, ...over, page: 0 };
+  const search = (over: Partial<{ q: string; mode: "buy" | "rent"; sort: string; fl: Filt }> = {}) => {
+    const n = { q, mode, sort, fl, ...over, page: 0 };
     setOpen(false);
     run(n);
   };
@@ -64,7 +76,7 @@ export default function IdxSearch() {
         <form onSubmit={(e) => { e.preventDefault(); search(); }} className="mx-auto flex max-w-5xl flex-col gap-3 md:flex-row md:items-stretch">
           <div className="flex shrink-0 overflow-hidden rounded border border-white/30 bg-white">
             {(["buy", "rent"] as const).map((m) => (
-              <button key={m} type="button" onClick={() => { setMode(m); if (state !== "blank") search({ mode: m }); }} aria-pressed={mode === m} className={`px-6 py-3.5 text-sm font-semibold uppercase tracking-wider ${mode === m ? "bg-navy-soft text-white" : "text-navy hover:bg-silver"}`}>{m}</button>
+              <button key={m} type="button" onClick={() => { setMode(m); const nf = { ...fl, minPrice: "", maxPrice: "" }; setFl(nf); if (state !== "blank") search({ mode: m, fl: nf }); }} aria-pressed={mode === m} className={`px-6 py-3.5 text-sm font-semibold uppercase tracking-wider ${mode === m ? "bg-navy-soft text-white" : "text-navy hover:bg-silver"}`}>{m}</button>
             ))}
           </div>
           <div className="relative min-w-0 flex-1">
@@ -78,6 +90,48 @@ export default function IdxSearch() {
           <button className={`${f} border-white bg-white text-navy hover:bg-silver`}>SEARCH</button>
           <Link href="/contact" className={`${f} border-white/60 text-center text-white hover:bg-white hover:text-navy`}>BOOK A CALL</Link>
         </form>
+      </div>
+
+      <div className="relative z-20 border-b border-silver-dark bg-white px-4 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2">
+          <Chip id="price" label={fl.minPrice || fl.maxPrice ? `${fl.minPrice ? short(+fl.minPrice) : "Any"} – ${fl.maxPrice ? short(+fl.maxPrice) : "Any"}` : "Any price"} on={!!(fl.minPrice || fl.maxPrice)} panel={panel} setPanel={setPanel}>
+            <div className="grid w-64 grid-cols-2 gap-3">
+              {(["minPrice", "maxPrice"] as const).map((k) => (
+                <label key={k} className="text-xs font-semibold text-navy">{k === "minPrice" ? "Min" : "Max"}
+                  <select value={fl[k]} onChange={(e) => setFl({ ...fl, [k]: e.target.value })} className="mt-1 w-full rounded border border-silver-dark bg-white px-2 py-2 text-sm font-normal"><option value="">Any</option>{(rent ? RENT_PRICES : BUY_PRICES).map((v) => <option key={v} value={v}>{short(v)}</option>)}</select>
+                </label>
+              ))}
+            </div>
+            <Apply onApply={() => { setPanel(null); search({ fl }); }} />
+          </Chip>
+          <Chip id="beds" label={fl.beds ? `${fl.beds}+ beds` : "All beds"} on={!!fl.beds} panel={panel} setPanel={setPanel}>
+            <Pills value={fl.beds} onPick={(v) => { const nf = { ...fl, beds: v }; setFl(nf); setPanel(null); search({ fl: nf }); }} />
+          </Chip>
+          <Chip id="baths" label={fl.baths ? `${fl.baths}+ baths` : "All baths"} on={!!fl.baths} panel={panel} setPanel={setPanel}>
+            <Pills value={fl.baths} onPick={(v) => { const nf = { ...fl, baths: v }; setFl(nf); setPanel(null); search({ fl: nf }); }} />
+          </Chip>
+          <Chip id="types" label={fl.types.length ? `${fl.types.length} type${fl.types.length > 1 ? "s" : ""}` : "All property types"} on={fl.types.length > 0} panel={panel} setPanel={setPanel}>
+            <TypeBoxes fl={fl} setFl={setFl} />
+            <Apply onApply={() => { setPanel(null); search({ fl }); }} />
+          </Chip>
+          <Chip id="more" label="All filters" on={!!(fl.minSqft || fl.minYear || fl.waterfront || fl.pool)} panel={panel} setPanel={setPanel} right>
+            <div className="w-72 space-y-4">
+              <TypeBoxes fl={fl} setFl={setFl} />
+              <label className="block text-xs font-semibold text-navy">Min. square feet
+                <select value={fl.minSqft} onChange={(e) => setFl({ ...fl, minSqft: e.target.value })} className="mt-1 w-full rounded border border-silver-dark bg-white px-2 py-2 text-sm font-normal"><option value="">Any</option>{[500, 750, 1000, 1500, 2000, 3000, 4000, 5000].map((v) => <option key={v} value={v}>{v.toLocaleString("en-US")}+ sqft</option>)}</select>
+              </label>
+              <label className="block text-xs font-semibold text-navy">Year built
+                <select value={fl.minYear} onChange={(e) => setFl({ ...fl, minYear: e.target.value })} className="mt-1 w-full rounded border border-silver-dark bg-white px-2 py-2 text-sm font-normal"><option value="">Any</option>{[1970, 1990, 2000, 2010, 2020, 2024].map((v) => <option key={v} value={v}>{v} or newer</option>)}</select>
+              </label>
+              <label className="flex items-center gap-2 text-sm text-navy"><input type="checkbox" checked={fl.waterfront} onChange={(e) => setFl({ ...fl, waterfront: e.target.checked })} /> Waterfront</label>
+              <label className="flex items-center gap-2 text-sm text-navy"><input type="checkbox" checked={fl.pool} onChange={(e) => setFl({ ...fl, pool: e.target.checked })} /> Private pool</label>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => { const c = { minPrice: "", maxPrice: "", beds: "", baths: "", types: [], minSqft: "", minYear: "", waterfront: false, pool: false }; setFl(c); setPanel(null); search({ fl: c }); }} className="flex-1 rounded border border-silver-dark py-2 text-sm text-navy">Clear all</button>
+                <button type="button" onClick={() => { setPanel(null); search({ fl }); }} className="flex-1 rounded bg-navy py-2 text-sm font-semibold text-white">Apply</button>
+              </div>
+            </div>
+          </Chip>
+        </div>
       </div>
 
       {state === "blank" && <div className="mx-auto max-w-3xl px-5 py-24 text-center text-navy/60"><p className="text-lg">Search by city, neighborhood, ZIP code or street address to see active listings.</p></div>}
@@ -125,6 +179,30 @@ export default function IdxSearch() {
       <p className="mx-auto max-w-4xl px-5 pb-12 pt-6 text-center text-[11px] leading-relaxed text-navy/50">
         Listing information is provided by the MIAMI Association of REALTORS® MLS and is deemed reliable but not guaranteed. Data is for consumers&rsquo; personal, non-commercial use only and may not be used for any purpose other than identifying prospective properties. Tony Fakiri · LoKation Real Estate.
       </p>
+    </div>
+  );
+}
+
+function Chip({ id, label, on, panel, setPanel, children, right }: { id: string; label: string; on: boolean; panel: string | null; setPanel: (v: string | null) => void; children: React.ReactNode; right?: boolean }) {
+  const open = panel === id;
+  return (
+    <div className="relative">
+      <button type="button" onClick={() => setPanel(open ? null : id)} aria-expanded={open} className={`rounded border px-4 py-2.5 text-sm ${on ? "border-navy bg-navy text-white" : "border-silver-dark text-navy hover:border-navy"}`}>{label} <span className="text-xs opacity-60">▾</span></button>
+      {open && (<>
+        <div className="fixed inset-0 z-30" onClick={() => setPanel(null)} />
+        <div className={`absolute top-full z-40 mt-2 max-h-[70vh] overflow-auto rounded-lg border border-silver-dark bg-white p-4 shadow-xl ${right ? "right-0 md:left-auto" : "left-0"}`}>{children}</div>
+      </>)}
+    </div>
+  );
+}
+const Apply = ({ onApply }: { onApply: () => void }) => <button type="button" onClick={onApply} className="mt-4 w-full rounded bg-navy py-2 text-sm font-semibold text-white">Apply</button>;
+function Pills({ value, onPick }: { value: string; onPick: (v: string) => void }) {
+  return <div className="flex gap-1.5">{["", "1", "2", "3", "4", "5"].map((v) => <button key={v} type="button" onClick={() => onPick(v)} className={`rounded border px-3.5 py-2 text-sm ${value === v ? "border-navy bg-navy text-white" : "border-silver-dark text-navy hover:border-navy"}`}>{v ? `${v}+` : "Any"}</button>)}</div>;
+}
+function TypeBoxes({ fl, setFl }: { fl: Filt; setFl: (f: Filt) => void }) {
+  return (
+    <div className="space-y-2"><p className="text-xs font-semibold text-navy">Property type</p>
+      {TYPE_LABELS.map(([k, l]) => <label key={k} className="flex items-center gap-2 text-sm text-navy"><input type="checkbox" checked={fl.types.includes(k)} onChange={(e) => setFl({ ...fl, types: e.target.checked ? [...fl.types, k] : fl.types.filter((t) => t !== k) })} /> {l}</label>)}
     </div>
   );
 }

@@ -46,7 +46,13 @@ export function toDetail(r: Record<string, unknown>): IdxDetail {
 
 export const esc = (s: string) => s.replace(/'/g, "''");
 
-export function buildFilter(q: string, mode: string) {
+export type Filters = { minPrice?: number; maxPrice?: number; beds?: number; baths?: number; types?: string[]; minSqft?: number; minYear?: number; waterfront?: boolean; pool?: boolean };
+const TYPES: Record<string, string> = {
+  condo: "PropertySubType eq 'Condominium'", house: "PropertySubType eq 'Single Family Residence'", townhouse: "PropertySubType eq 'Townhouse'",
+  multi: "PropertyType eq 'Residential Income'", land: "PropertyType eq 'Land'",
+};
+
+export function buildFilter(q: string, mode: string, x: Filters = {}) {
   const f = ["StandardStatus eq 'Active'"];
   f.push(mode === "rent" ? "contains(PropertyType,'Lease')" : "not contains(PropertyType,'Lease')");
   const t = q.trim().toLowerCase().replace(/,\s*(fl|florida|usa?)\b.*$/i, "").replace(/\s+/g, " ");
@@ -54,5 +60,15 @@ export function buildFilter(q: string, mode: string) {
     if (/^\d{5}$/.test(t)) f.push(`PostalCode eq '${esc(t)}'`);
     else f.push(`(contains(tolower(City),'${esc(t)}') or contains(tolower(UnparsedAddress),'${esc(t)}') or contains(tolower(SubdivisionName),'${esc(t)}'))`);
   }
+  if (x.minPrice) f.push(`ListPrice ge ${x.minPrice}`);
+  if (x.maxPrice) f.push(`ListPrice le ${x.maxPrice}`);
+  if (x.beds) f.push(`BedroomsTotal ge ${x.beds}`);
+  if (x.baths) f.push(`BathroomsTotalInteger ge ${x.baths}`);
+  if (x.minSqft) f.push(`LivingArea ge ${x.minSqft}`);
+  if (x.minYear) f.push(`YearBuilt ge ${x.minYear}`);
+  if (x.waterfront) f.push("WaterfrontYN eq true");
+  if (x.pool) f.push("PoolPrivateYN eq true");
+  const tt = (x.types || []).map((k) => TYPES[k]).filter(Boolean);
+  if (tt.length) f.push(`(${tt.join(" or ")})`);
   return f.join(" and ");
 }
