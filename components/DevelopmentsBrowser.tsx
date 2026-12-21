@@ -34,7 +34,7 @@ export default function DevelopmentsBrowser({ devs }: { devs: Dev[] }) {
             <div className="p-5">
               <p className="text-xs uppercase tracking-widest text-navy">{d.city || "South Florida"}</p>
               <h3 className="mt-1 text-xl text-navy">{d.title}</h3>
-              <p className="mt-2 text-sm text-navy/60">Pre-construction · Contact for pricing</p>
+              <p className="mt-2 text-sm text-navy/60">New Construction · Contact for pricing</p>
               <span className="mt-3 inline-block text-sm font-semibold text-navy">View project →</span>
             </div>
           </Link>
