@@ -42,8 +42,8 @@ export default function ListingsMap({ pins, activeId, onPick, drawing = false, f
   }
   useEffect(() => {
     const { map } = state.current; if (!map) return;
-    if (drawing) { pts.current = []; preview(); map.getContainer().style.cursor = "crosshair"; map.doubleClickZoom.disable(); }
-    else { map.getContainer().style.cursor = ""; map.doubleClickZoom.enable(); }
+    if (drawing) { pts.current = []; preview(); map.getContainer().style.cursor = "crosshair"; map.getContainer().classList.add("tf-drawing"); map.doubleClickZoom.disable(); }
+    else { map.getContainer().style.cursor = ""; map.getContainer().classList.remove("tf-drawing"); map.doubleClickZoom.enable(); }
   }, [drawing]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (finishTick && pts.current.length >= 3) { const p = pts.current; pts.current = []; drawLayer.current?.clearLayers(); cb.current.onPolygon?.(p); }

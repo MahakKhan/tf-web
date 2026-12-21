@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   if (pts.length >= 3) x.poly = pts;
   try {
     const params: Record<string, string> = {
-      $filter: buildFilter(q, mode, x), $top: String(x.poly ? 300 : top), $skip: String(x.poly ? 0 : page * top), $count: "true",
+      $filter: buildFilter(q, mode, x), $top: String(x.poly ? 200 : top), $skip: String(x.poly ? 0 : page * top), $count: "true",
       $orderby: sort === "low" ? "ListPrice asc" : sort === "high" ? "ListPrice desc" : "ModificationTimestamp desc",
     };
     if (u.searchParams.get("raw") !== "1") params.$select = SELECT;

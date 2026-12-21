@@ -13,3 +13,5 @@
 body { background: #fff; color: #0b1d38; font-family: var(--font-sans); }
 h1, h2, h3 { font-family: var(--font-display); }
 html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+
+.tf-drawing .leaflet-marker-icon { pointer-events: none; }
