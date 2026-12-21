@@ -48,7 +48,7 @@ export default async function Home() {
         <div className="relative max-w-4xl">
           <Eyebrow light><T>Miami • Broward • Palm Beach</T></Eyebrow>
           <h1 className="mt-5 text-5xl leading-tight md:text-7xl">South Florida Real Estate Advisor</h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">Pre-construction towers, waterfront homes and move-in-ready residences &mdash; guided personally by Tony Fakiri, in English and Spanish.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">New construction towers, waterfront homes and move-in-ready residences &mdash; guided personally by Tony Fakiri, in English and Spanish.</p>
         </div>
         <HeroSearch />
       </section>
@@ -77,7 +77,7 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-5 text-center">
           <Eyebrow><T>Explore</T></Eyebrow>
           <h2 className="mt-3 text-4xl text-navy md:text-5xl"><T>New Developments</T></h2>
-          <p className="mx-auto mt-3 max-w-2xl text-navy/70"><T>Branded pre-construction towers and new residences across South Florida. Contact me for pricing and availability.</T></p>
+          <p className="mx-auto mt-3 max-w-2xl text-navy/70"><T>Branded new construction towers and new residences across South Florida. Contact me for pricing and availability.</T></p>
           <DevTabs devs={devs} />
         </div>
       </section>
@@ -98,8 +98,8 @@ export default async function Home() {
           <Eyebrow><T>Meet your advisor</T></Eyebrow>
           <h2 className="mt-3 text-4xl text-navy md:text-5xl"><T>Tony Fakiri</T></h2>
           <p className="mt-5 text-navy/80">I help buyers, sellers and investors navigate South Florida real estate with clarity and confidence &mdash; from first conversation to closing day.</p>
-          <p className="mt-4 text-navy/80"><T>Whether you are eyeing a branded pre-construction residence, a waterfront condo or a family home in Weston, you get one direct line to me, honest guidance and access to the projects that matter.</T></p>
-          <ul className="mt-6 grid gap-2 text-navy sm:grid-cols-2">{["Branded pre-construction access", "English & Spanish service", "Buy, sell and rent guidance", "One direct line, no handoffs"].map((t) => <li key={t} className="flex gap-2"><span className="text-navy">✓</span>{t}</li>)}</ul>
+          <p className="mt-4 text-navy/80"><T>Whether you are eyeing a branded new construction residence, a waterfront condo or a family home in Weston, you get one direct line to me, honest guidance and access to the projects that matter.</T></p>
+          <ul className="mt-6 grid gap-2 text-navy sm:grid-cols-2">{["Branded new construction access", "English & Spanish service", "Buy, sell and rent guidance", "One direct line, no handoffs"].map((t) => <li key={t} className="flex gap-2"><span className="text-navy">✓</span>{t}</li>)}</ul>
           <div className="mt-8 grid grid-cols-3 gap-4 text-center">{[["24+", "New developments"], ["3", "Counties served"], ["EN / ES", "Bilingual service"]].map(([a, b]) => <div key={b}><div className="font-display text-3xl text-navy">{a}</div><div className="text-xs uppercase tracking-wider text-navy/60">{b}</div></div>)}</div>
           <div className="mt-8 flex gap-3">
             <Link href="/about" className="rounded bg-navy px-6 py-3 font-semibold text-white hover:bg-navy-soft"><T>About Tony</T></Link>
@@ -114,7 +114,7 @@ export default async function Home() {
           <Eyebrow><T>Why Work With Me</T></Eyebrow>
           <h2 className="mt-3 text-4xl text-navy md:text-5xl"><T>A Personal, Premium Experience</T></h2>
           <div className="mt-12 grid gap-6 md:grid-cols-4">
-            {[["🏢", "Pre-Construction Access", "Early access to Miami’s most sought-after branded towers and new developments."], ["🌐", "Bilingual Service", "Seamless guidance in English and Spanish for local and international clients."], ["🔑", "Buy • Sell • Rent", "One advisor for every move you make in South Florida real estate."], ["💬", "Direct Line", "Message me on WhatsApp and get a real answer from me, not a call centre."]].map(([i, t, d]) => (
+            {[["🏢", "New Construction Access", "Early access to Miami’s most sought-after branded towers and new developments."], ["🌐", "Bilingual Service", "Seamless guidance in English and Spanish for local and international clients."], ["🔑", "Buy • Sell • Rent", "One advisor for every move you make in South Florida real estate."], ["💬", "Direct Line", "Message me on WhatsApp and get a real answer from me, not a call centre."]].map(([i, t, d]) => (
               <div key={t} className="rounded-lg bg-white p-7 text-left shadow-sm">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-navy text-xl">{i}</div>
                 <h3 className="mt-5 text-xl text-navy">{t}</h3><p className="mt-2 text-sm text-navy/70">{d}</p>
@@ -185,7 +185,7 @@ export default async function Home() {
             <div className="pointer-events-none absolute left-[16.6%] right-[16.6%] top-10 hidden border-t-2 border-dashed border-navy/50 md:block" />
             {[
               ["01", "💬", "Let’s Talk", "Tell me what you are looking for — budget, area, timeline — on WhatsApp or a quick call.", ["Free, no-pressure call", "English or Spanish", "Reply as soon as possible"]],
-              ["02", "🏙️", "Curated Shortlist", "I send you a focused selection of residences and developments that truly fit you.", ["Resale and pre-construction", "Real numbers, no fluff", "Private tours arranged"]],
+              ["02", "🏙️", "Curated Shortlist", "I send you a focused selection of residences and developments that truly fit you.", ["Resale and new construction", "Real numbers, no fluff", "Private tours arranged"]],
               ["03", "🔑", "Close With Confidence", "From tours to paperwork, I stay beside you until you have the keys in hand.", ["Negotiation on your side", "Every detail handled", "Keys in your hand"]],
             ].map(([n, icon, t, d, pts]) => (
               <div key={n as string} className="group relative flex flex-col">
@@ -215,7 +215,7 @@ export default async function Home() {
             <h2 className="mt-3 text-4xl md:text-5xl"><T>Buying, selling or renting?</T></h2>
             <p className="mt-4 text-white/80">Choose what fits &mdash; Tony replies personally as soon as possible and continues the chat on WhatsApp. Selling? Ask for a free home valuation.</p>
             <div className="mt-8 space-y-3">
-              {[["Buy", "Resale, waterfront or pre-construction"], ["Sell", "Pricing strategy and a free home valuation"], ["Rent", "Rentals across Miami, Broward and Palm Beach"]].map(([t, d]) => (
+              {[["Buy", "Resale, waterfront or new construction"], ["Sell", "Pricing strategy and a free home valuation"], ["Rent", "Rentals across Miami, Broward and Palm Beach"]].map(([t, d]) => (
                 <div key={t} className="rounded-lg border border-[#123566] bg-navy-soft px-5 py-4"><span className="font-semibold text-white">{t}</span><span className="block text-sm text-white/70">{d}</span></div>
               ))}
             </div>
