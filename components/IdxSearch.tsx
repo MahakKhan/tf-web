@@ -29,7 +29,7 @@ export default function IdxSearch() {
 
   const hints = useMemo(() => {
     const t = q.trim().toLowerCase();
-    return t.length < 1 ? [] : places.filter((p) => p.toLowerCase().includes(t) && p.toLowerCase() !== t).slice(0, 7);
+    return (t ? places.filter((p) => p.toLowerCase().includes(t) && p.toLowerCase() !== t) : places).slice(0, 8);
   }, [q]);
 
   async function run(next: { q: string; mode: "buy" | "rent"; sort: string; page: number }, append = false) {
