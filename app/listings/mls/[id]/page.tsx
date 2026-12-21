@@ -31,7 +31,7 @@ async function Detail({ params }: PageProps<"/listings/mls/[id]">) {
   if (!l) notFound();
   const rent = /lease|rent/i.test(l.type) || (l.price != null && l.price < 30000 && /apartment|lease/i.test(l.type));
   const price = l.price ? "$" + l.price.toLocaleString("en-US") + (rent ? "/mo" : "") : "Contact for price";
-  const n = (v: number | null, s = "") => (v != null ? v.toLocaleString("en-US") + s : null);
+  const n = (v: number | null, s = "") => (v ?  v.toLocaleString("en-US") + s : null);
   return (
     <div className="bg-silver/60">
       <div className="mx-auto max-w-7xl px-5 pb-20 pt-6">
@@ -44,7 +44,7 @@ async function Detail({ params }: PageProps<"/listings/mls/[id]">) {
             <section className="rounded-lg bg-white p-7 shadow-sm">
               <h2 className="text-2xl text-navy">Overview</h2>
               <dl className="mt-4 grid gap-x-10 md:grid-cols-2">
-                <Row k="Type" v={l.subtype || l.type} /><Row k="Bedrooms" v={n(l.beds)} /><Row k="Bathrooms" v={n(l.baths)} /><Row k="Living area" v={n(l.sqft, " sqft")} />
+                <Row k="Type" v={l.subtype || l.type} /><Row k="Bedrooms" v={(l.beds != null ? String(l.beds) : null)} /><Row k="Bathrooms" v={(l.baths != null ? String(l.baths) : null)} /><Row k="Living area" v={n(l.sqft, " sqft")} />
                 <Row k="Year built" v={l.year ? String(l.year) : null} /><Row k="Lot size" v={n(l.lot, " sqft")} /><Row k="Garage" v={n(l.garage, " spaces")} />
                 <Row k="Waterfront" v={l.waterfront == null ? null : l.waterfront ? "Yes" : "No"} /><Row k="Community" v={l.subdivision || null} />
                 <Row k="HOA / maintenance" v={l.hoa ? "$" + l.hoa.toLocaleString("en-US") : null} /><Row k="Annual taxes" v={l.taxes ? "$" + l.taxes.toLocaleString("en-US") : null} /><Row k="MLS #" v={l.mls} />
