@@ -37,7 +37,7 @@ export default function Header() {
           <Link href="/account" aria-label="My account" title="My account" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 hover:border-white hover:text-white hover:underline"><svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-none stroke-current" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" strokeLinecap="round" /></svg></Link>
           <Link href="/contact" className="whitespace-nowrap rounded bg-white px-4 py-2.5 text-sm font-semibold text-navy hover:bg-silver">Book a Call</Link>
         </div>
-        <MobileMenu items={nav.map((n) => ({ href: n.href, label: n.label }))} whatsapp={site.whatsapp} />
+        <MobileMenu items={nav.map((n) => ({ href: n.href, label: n.label, children: n.children }))} whatsapp={site.whatsapp} />
       </div>
     </header>
   );
