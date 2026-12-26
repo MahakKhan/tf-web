@@ -86,3 +86,5 @@ export function inPoly(lat: number, lng: number, poly: [number, number][]) {
   }
   return c;
 }
+
+export const ITEM_FIELDS = "ListingKey,ListingId,ListPrice,BedroomsTotal,BathroomsTotalInteger,BathroomsFull,LivingArea,BuildingAreaTotal,UnparsedAddress,City,PostalCode,PropertyType,PropertySubType,StandardStatus,Latitude,Longitude,ListOfficeName,Media";

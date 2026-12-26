@@ -402,3 +402,8 @@ Object.assign(es, {
   "Rentals available": "Alquileres disponibles", "Median asking rent": "Alquiler medio solicitado",
   "Live MIAMI MLS data for homes and condos currently listed. Asking prices, not sale prices. Deemed reliable but not guaranteed.": "Datos en vivo de MIAMI MLS sobre casas y condominios publicados actualmente. Precios solicitados, no precios de venta. Se consideran fiables, pero no están garantizados.",
 });
+Object.assign(es, {
+  "Waterfront mansions": "Mansiones frente al agua", "Multi-million dollar single-family homes on the water.": "Casas unifamiliares de varios millones de dólares frente al agua.",
+  "Waterfront condos": "Condominios frente al agua", "High-end residences on the ocean, bay and Intracoastal.": "Residencias de alta gama frente al océano, la bahía y el Intracoastal.",
+  "Waterfront mansions and high-end condos on the water across South Florida.": "Mansiones y condominios de lujo frente al agua en el sur de Florida.",
+});

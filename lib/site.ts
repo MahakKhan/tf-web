@@ -12,7 +12,7 @@ export const nav = [
   {
     label: "Listings",
     href: "/listings",
-    children: [{ label: "All listings", href: "/listings" }, { label: "Tony’s Listings", href: "/listings/tony" }, { label: "Luxury Home Collection", href: "/luxury-home-collection" }, { label: "Saved homes", href: "/saved" }],
+    children: [{ label: "All listings", href: "/listings" }, { label: "Featured Listings", href: "/listings/tony" }, { label: "Luxury Home Collection", href: "/luxury-home-collection" }, { label: "Saved homes", href: "/saved" }],
   },
   { label: "New Developments", href: "/developments" },
   {

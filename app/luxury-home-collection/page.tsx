@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import MlsCards from "@/components/MlsCards";
+import { bridge, buildFilter, toItem, ITEM_FIELDS } from "@/lib/bridge";
 import Image from "next/image";
 import { BLUR } from "@/lib/blur";
 import Link from "next/link";
@@ -5,12 +8,28 @@ import LeadForm from "@/components/LeadForm";
 import ListingCard from "@/components/ListingCard";
 import PageHero from "@/components/PageHero";
 import { tagsFor } from "@/lib/developments";
-import { getListings, hrefFor, isActive, isDevelopment, isFeatured, money } from "@/lib/listings";
+import { getListings, isDevelopment } from "@/lib/listings";
 import { T } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: "Luxury Homes for Sale in Miami & South Florida", description: "Hand-picked luxury homes, waterfront condos and branded residences across Miami, Weston, Aventura and Miami Beach, chosen personally by Tony Fakiri.", path: "/luxury-home-collection" });
+export const metadata = pageMeta({ title: "Luxury Homes for Sale in Miami & South Florida", description: "Multi-million dollar waterfront mansions, high-end waterfront condos and branded residences across South Florida.", path: "/luxury-home-collection" });
 
+
+const loading = <p className="mt-10 text-center text-navy/60">Loading homes…</p>;
+
+async function LuxuryHomes({ type, min }: { type: "house" | "condo"; min: number }) {
+  let items: ReturnType<typeof toItem>[] = [];
+  try {
+    const j = await bridge("Property", { $filter: buildFilter("", "buy", { types: [type], minPrice: min, waterfront: true }), $top: "9", $orderby: "ModificationTimestamp desc", $select: ITEM_FIELDS });
+    items = (j.value || []).map(toItem);
+  } catch {}
+  return (
+    <>
+      {items.length ? <MlsCards items={items} /> : <p className="mt-10 text-center text-navy/70">These homes could not load right now. <Link href="/contact" className="font-semibold underline">Ask Tony for a private list</Link>.</p>}
+      <p className="mt-10 text-center"><Link href={`/listings?status=For+Sale&types=${type}&minPrice=${min}&waterfront=1`} className="font-semibold text-navy hover:underline">See all →</Link></p>
+    </>
+  );
+}
 
 const Heading = ({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) => (
   <div className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.3em] text-navy">{eyebrow}</p><h2 className="mt-3 text-4xl text-navy md:text-5xl">{title}</h2><div className="mx-auto mt-4 h-px w-24 bg-navy" />{sub && <p className="mx-auto mt-4 max-w-2xl text-navy/70">{sub}</p>}</div>
@@ -18,27 +37,23 @@ const Heading = ({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?
 
 export default async function Collection() {
   const all = (await getListings());
-  const homes = all.filter((l) => isFeatured(l) && isActive(l));
   const branded = all.filter((l) => isDevelopment(l) && tagsFor(l).includes("Branded")).slice(0, 6);
-  const [lead, ...rest] = homes;
   return (
     <>
       <PageHero eyebrow="Hand-picked" title="Luxury Home Collection" image="/site/hero-bay-view.jpg">
-        <T>A curated selection of homes and residences across Miami, Weston, Aventura and Miami Beach, chosen personally by Tony.</T>
+        <T>Waterfront mansions and high-end condos on the water across South Florida.</T>
       </PageHero>
       <section className="mx-auto max-w-7xl px-5 py-20">
-        <Heading eyebrow="Featured" title="Homes ready to tour" sub="Move-in-ready homes and waterfront residences." />
-        {lead && (
-          <Link href={hrefFor(lead)} className="group mt-12 grid overflow-hidden rounded-xl bg-navy text-white shadow-xl md:grid-cols-5">
-            <div className="relative min-h-72 md:col-span-3">{lead.image && <Image src={lead.image} alt={lead.title} fill sizes="60vw" className="object-cover transition duration-500 group-hover:scale-105" />}</div>
-            <div className="flex flex-col justify-center p-8 md:col-span-2 md:p-10"><p className="text-sm uppercase tracking-widest text-white">{lead.city} · {lead.type}</p><h3 className="mt-2 text-3xl">{lead.title}</h3><p className="mt-3 text-xl text-white">{money(lead.price)}</p><p className="mt-4 line-clamp-4 text-sm text-white/75">{lead.description}</p><span className="mt-6 font-semibold text-white"><T>View listing →</T></span></div>
-          </Link>
-        )}
-        <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">{rest.map((l) => <ListingCard key={l.id} l={l} />)}</div>
+        <Heading eyebrow="$3M and up" title="Waterfront mansions" sub="Multi-million dollar single-family homes on the water." />
+        <Suspense fallback={loading}><LuxuryHomes type="house" min={3000000} /></Suspense>
+      </section>
+      <section className="mx-auto max-w-7xl px-5 pb-20">
+        <Heading eyebrow="$2M and up" title="Waterfront condos" sub="High-end residences on the ocean, bay and Intracoastal." />
+        <Suspense fallback={loading}><LuxuryHomes type="condo" min={2000000} /></Suspense>
       </section>
       <section className="bg-silver py-20">
         <div className="mx-auto max-w-7xl px-5">
-          <Heading eyebrow="Pre-construction" title="Branded residences" sub="Hotel- and designer-branded towers with resort-style amenities." />
+          <Heading eyebrow="New Construction" title="Branded residences" sub="Hotel- and designer-branded towers with resort-style amenities." />
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">{branded.map((l) => <ListingCard key={l.id} l={l} />)}</div>
           <p className="mt-10 text-center"><Link href="/developments" className="font-semibold text-navy hover:underline"><T>See all developments →</T></Link></p>
         </div>
