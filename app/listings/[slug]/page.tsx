@@ -1,3 +1,4 @@
+import { Heart } from "@/components/Heart";
 import { Suspense } from "react";
 import Image from "next/image";
 import { BLUR } from "@/lib/blur";
@@ -65,7 +66,6 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
   const hoa = num("HOA"), tax = num("Taxes");
   const active = isActive(l);
   const video = l.video || videos[l.slug], mlsUrl = l.mlsUrl || mlsUrls[l.slug];
-  const mlsAsk = `https://wa.me/19545914770?text=${encodeURIComponent(`Hi Tony, please send me the MLS sheet for ${l.title}${l.mls ? " (MLS #" + l.mls + ")" : ""}.`)}`;
   const paragraphs = (l.paragraphs?.length ? l.paragraphs : [l.description]).filter((p) => !/whatsapp/i.test(p));
 
   const priceNum = l.price ? Number(l.price.replace(/[^0-9.]/g, "")) : 0;
@@ -87,9 +87,9 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
         <p className="mt-1 text-sm text-navy/65">{l.city ? `${l.city}, United States` : "South Florida, United States"}</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="ml-auto flex flex-wrap items-center gap-3">
-            {mlsUrl ? <a href={mlsUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>View on MLS</T></a>
-              : l.mls ? <a href={mlsAsk} className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>Request MLS sheet</T></a> : null}
+            {mlsUrl ? <a href={mlsUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>View on MLS</T></a> : null}
             <span className="text-2xl font-semibold text-navy">{active ? money(l.price) : l.status}</span>
+            <Heart id={l.id} className="relative border border-silver-dark" />
           </span>
         </div>
         {!active && <p className="mt-4 rounded border border-navy bg-silver px-4 py-3 text-sm font-semibold text-navy"><T>This property is currently off the market and is not available for sale. Contact Tony to hear about similar homes.</T></p>}

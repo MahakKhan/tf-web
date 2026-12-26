@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { places } from "@/lib/places";
 import type { Pin, LL } from "./ListingsMap";
 import { useSavedSearches } from "@/lib/saved";
+import { MlsHeart } from "@/components/Heart";
 
 const ListingsMap = dynamic(() => import("./ListingsMap"), { ssr: false, loading: () => <div className="h-full w-full bg-silver" /> });
 
@@ -201,7 +202,8 @@ export default function IdxSearch() {
             </div>
             <div className={`${view === "map" ? "hidden lg:grid" : "grid"} mt-5 gap-5 sm:grid-cols-2`}>
               {items.map((i, n) => (
-                <Link key={i.id} href={`/listings/mls/${i.id}`} onMouseEnter={() => setActive(n)} onMouseLeave={() => setActive(null)} className={`group overflow-hidden rounded-lg border bg-white shadow-sm transition hover:shadow-lg ${active === n ? "border-navy" : "border-silver-dark"}`}>
+                <div key={i.id} className="relative">
+                <Link href={`/listings/mls/${i.id}`} onMouseEnter={() => setActive(n)} onMouseLeave={() => setActive(null)} className={`group block h-full overflow-hidden rounded-lg border bg-white shadow-sm transition hover:shadow-lg ${active === n ? "border-navy" : "border-silver-dark"}`}>
                   <div className="relative aspect-[4/3] bg-silver">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {i.photo && <img src={i.photo} alt={i.address} loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover" />}
@@ -213,6 +215,8 @@ export default function IdxSearch() {
                     <p className="mt-2 text-[11px] leading-tight text-navy/50">MLS® {i.mls}{i.office ? ` · Listing courtesy of ${i.office}` : ""}</p>
                   </div>
                 </Link>
+                <MlsHeart home={{ ...i, rent }} />
+                </div>
               ))}
             </div>
             {state === "loading" && <p className="mt-6 text-center text-sm text-navy/60">Loading…</p>}

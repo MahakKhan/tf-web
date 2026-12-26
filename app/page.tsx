@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Heart } from "@/components/Heart";
 import { BLUR } from "@/lib/blur";
 import Link from "next/link";
 import DevTabs from "@/components/DevTabs";
@@ -60,7 +61,8 @@ export default async function Home() {
         <p className="mx-auto mt-3 max-w-2xl text-navy/70"><T>Hand-picked homes and residences across Miami, Weston, Aventura and Miami Beach.</T></p>
         <div className="mt-12 flex flex-wrap justify-center gap-6 text-left">
           {homes.map((l) => (
-            <Link key={l.id} href={`/listings/${l.slug}`} className="group relative block aspect-[3/4] w-full overflow-hidden rounded-lg bg-navy md:w-[calc((100%-3rem)/3)]">
+            <div key={l.id} className="relative w-full md:w-[calc((100%-3rem)/3)]">
+            <Link href={`/listings/${l.slug}`} className="group relative block aspect-[3/4] w-full overflow-hidden rounded-lg bg-navy">
               {l.image && <Image src={l.image} alt={l.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" placeholder="blur" blurDataURL={BLUR} loading="eager" />}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/60 to-transparent p-6 pt-24 text-white">
                 <p className="text-sm text-white">{l.city} • {isActive(l) ? money(l.price) : l.status}</p>
@@ -68,6 +70,8 @@ export default async function Home() {
                 <span className="mt-3 inline-block text-sm font-semibold text-white"><T>View Listing →</T></span>
               </div>
             </Link>
+            <Heart id={l.id} />
+            </div>
           ))}
         </div>
       </section>

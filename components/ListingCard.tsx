@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { BLUR } from "@/lib/blur";
 import Link from "next/link";
+import { Heart } from "@/components/Heart";
 import { Listing, hrefFor, money } from "@/lib/listingTypes";
 
 export default function ListingCard({ l }: { l: Listing }) {
   return (
-    <Link href={hrefFor(l)} className="group block overflow-hidden rounded-lg border border-silver-dark bg-white shadow-sm transition hover:shadow-xl">
+    <div className="relative">
+    <Link href={hrefFor(l)} className="group block h-full overflow-hidden rounded-lg border border-silver-dark bg-white shadow-sm transition hover:shadow-xl">
       <div className="relative aspect-[4/3] overflow-hidden bg-silver">
         {l.image && <Image src={l.image} alt={l.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" placeholder="blur" blurDataURL={BLUR} loading="eager" />}
       </div>
@@ -18,5 +20,7 @@ export default function ListingCard({ l }: { l: Listing }) {
         )}
       </div>
     </Link>
+    <Heart id={l.id} />
+    </div>
   );
 }

@@ -390,3 +390,10 @@ Object.assign(es, {
   "New Construction Deposit Structure": "Estructura de depósitos en obra nueva",
 });
 for (const [a, b] of [["Pre-construction towers, waterfront homes and move-in-ready residences — guided personally by Tony Fakiri, in English and Spanish.", "New construction towers, waterfront homes and move-in-ready residences — guided personally by Tony Fakiri, in English and Spanish."], ["Branded pre-construction towers and new residences across South Florida. Contact me for pricing and availability.", "Branded new construction towers and new residences across South Florida. Contact me for pricing and availability."], ["Whether you are eyeing a branded pre-construction residence, a waterfront condo or a family home in Weston, you get one direct line to me, honest guidance and access to the projects that matter.", "Whether you are eyeing a branded new construction residence, a waterfront condo or a family home in Weston, you get one direct line to me, honest guidance and access to the projects that matter."], ["Branded pre-construction access", "Branded new construction access"], ["Pre-Construction Access", "New Construction Access"], ["Resale and pre-construction", "Resale and new construction"], ["Resale, waterfront or pre-construction", "Resale, waterfront or new construction"]]) if (es[a]) es[b] = es[a].replace(/preconstrucci[oó]n/gi, "obra nueva");
+Object.assign(es, {
+  "Tony’s Listings": "Propiedades de Tony",
+  "Homes and condos listed with Tony, available now.": "Casas y condominios publicados con Tony, disponibles ahora.",
+  "No listings available right now.": "No hay propiedades disponibles en este momento.",
+  "Neighborhood market reports": "Informes de mercado por vecindario",
+  "Pick an area to see what is new: live listing counts, asking prices and the newest homes.": "Elija una zona para ver las novedades: propiedades activas, precios de venta solicitados y las casas más recientes.",
+});

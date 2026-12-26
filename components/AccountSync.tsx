@@ -10,7 +10,7 @@ export default function AccountSync() {
     const push = () => {
       if (!signedIn || applying) return;
       clearTimeout(timer);
-      timer = setTimeout(() => fetch("/api/account", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ favs: read("tf-fav"), searches: read("tf-searches") }) }).catch(() => {}), 600);
+      timer = setTimeout(() => fetch("/api/account", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ favs: read("tf-fav"), searches: read("tf-searches"), mls: read("tf-mls") }) }).catch(() => {}), 600);
     };
     async function start() {
       const me = await fetch("/api/auth/me", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
@@ -19,7 +19,9 @@ export default function AccountSync() {
       if (!srv?.ok) return;
       const favs = [...new Set<number>([...srv.favs, ...read("tf-fav")])];
       const seen = new Set<string>(); const searches = [...srv.searches, ...read("tf-searches")].filter((s: { query: string }) => !seen.has(s.query) && seen.add(s.query));
+      const have = new Set<string>(); const mls = [...(srv.mls || []), ...read("tf-mls")].filter((h: { id: string }) => !have.has(h.id) && have.add(h.id));
       applying = true;
+      localStorage.setItem("tf-mls", JSON.stringify(mls));
       localStorage.setItem("tf-fav", JSON.stringify(favs)); localStorage.setItem("tf-searches", JSON.stringify(searches));
       window.dispatchEvent(new Event("tf-store"));
       applying = false; signedIn = true;

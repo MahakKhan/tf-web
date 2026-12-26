@@ -68,4 +68,4 @@ export const uid = () => Date.now().toString(36) + Math.random().toString(36).sl
 // ---- Types ----
 export type Lead = { id: string; createdAt: string; kind: "lead" | "valuation" | "tour" | "enquiry"; interest: string; name: string; email: string; phone: string; message: string; fields: Record<string, unknown>; status: "new" | "contacted" | "closed"; emailed: boolean };
 export type Subscriber = { id: string; email: string; createdAt: string };
-export type User = { id: string; email: string; name: string; hash: string; createdAt: string; favs: number[]; searches: { id: string; label: string; query: string }[] };
+export type User = { id: string; email: string; name: string; hash: string; createdAt: string; favs: number[]; searches: { id: string; label: string; query: string }[]; mls?: import("./saved").MlsHome[] };

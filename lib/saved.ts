@@ -26,3 +26,11 @@ export function useSavedSearches() {
   const [items, write] = useStore<SavedSearch>("tf-searches");
   return { items, add: (s: SavedSearch) => write([...items.filter((x) => x.query !== s.query), s]), remove: (id: string) => write(items.filter((x) => x.id !== id)) };
 }
+
+/** MLS homes aren't in our own database, so a small snapshot is saved with each heart. */
+export type MlsHome = { id: string; address: string; price: number | null; photo: string | null; beds: number | null; baths: number | null; sqft: number | null; mls: string; office: string; rent?: boolean };
+export function useMlsFavs() {
+  const [items, write] = useStore<MlsHome>("tf-mls");
+  const toggle = (h: MlsHome) => write(items.some((x) => x.id === h.id) ? items.filter((x) => x.id !== h.id) : [...items, h]);
+  return { items, toggle };
+}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import EnquiryForm from "@/components/EnquiryForm";
+import { MlsHeart } from "@/components/Heart";
 import IdxGallery from "@/components/IdxGallery";
 import TourForm from "@/components/TourForm";
 import { bridge, esc, toDetail } from "@/lib/bridge";
@@ -37,7 +38,7 @@ async function Detail({ params }: PageProps<"/listings/mls/[id]">) {
       <div className="mx-auto max-w-7xl px-5 pb-20 pt-6">
         <nav className="text-xs text-navy/60"><Link href="/" className="hover:underline">Home</Link> › <Link href="/listings" className="hover:underline">Property search</Link> › <span className="text-navy">{l.address}</span></nav>
         <h1 className="mt-4 text-3xl text-navy md:text-4xl">{l.address}</h1>
-        <p className="mt-2 text-2xl font-semibold text-navy">{price}</p>
+        <div className="mt-2 flex items-center justify-between gap-4"><p className="text-2xl font-semibold text-navy">{price}</p><MlsHeart home={{ ...l, rent }} className="relative border border-silver-dark" /></div>
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-3">
           <div className="min-w-0 space-y-8 lg:col-span-2">
             <IdxGallery photos={l.photos.length ? l.photos : l.photo ? [l.photo] : []} title={l.address} />

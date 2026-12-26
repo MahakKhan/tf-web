@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { useFavs, useSavedSearches } from "@/lib/saved";
+import { useFavs, useMlsFavs, useSavedSearches } from "@/lib/saved";
 import { T } from "@/lib/i18n";
 
 type Me = { role: "admin" | "user"; email: string; name: string } | null;
@@ -10,14 +10,14 @@ const input = "w-full rounded border border-silver-dark bg-white px-3 py-3 text-
 export default function AccountView() {
   const [me, setMe] = useState<Me | undefined>(undefined);
   const [mode, setMode] = useState<"login" | "register">("login"); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
-  const { ids } = useFavs(); const { items } = useSavedSearches();
+  const { ids } = useFavs(); const { items } = useSavedSearches(); const mlsCount = useMlsFavs().items.length;
   const load = useCallback(() => { fetch("/api/auth/me", { cache: "no-store" }).then((r) => r.json()).then(setMe).catch(() => setMe(null)); }, []);
   useEffect(load, [load]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setErr("");
     const f = Object.fromEntries(new FormData(e.currentTarget));
-    const body = mode === "register" ? { ...f, favs: JSON.parse(localStorage.getItem("tf-fav") || "[]"), searches: JSON.parse(localStorage.getItem("tf-searches") || "[]") } : f;
+    const body = mode === "register" ? { ...f, favs: JSON.parse(localStorage.getItem("tf-fav") || "[]"), searches: JSON.parse(localStorage.getItem("tf-searches") || "[]"), mls: JSON.parse(localStorage.getItem("tf-mls") || "[]") } : f;
     const r = await fetch(`/api/auth/${mode}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((x) => x.json()).catch(() => ({ ok: false, error: "Network error" }));
     setBusy(false);
     if (r.ok) { window.dispatchEvent(new Event("tf-login")); load(); } else setErr(r.error || "Something went wrong.");
@@ -31,7 +31,7 @@ export default function AccountView() {
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-navy"><T>My account</T></p>
         <h1 className="mt-2 text-4xl text-navy">{me.name}</h1><p className="text-navy/60">{me.email}</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          <Link href="/saved" className="rounded-lg border border-silver-dark p-6 hover:shadow-md"><p className="font-display text-4xl text-navy">{ids.length}</p><p className="text-sm text-navy"><T>Saved homes</T></p></Link>
+          <Link href="/saved" className="rounded-lg border border-silver-dark p-6 hover:shadow-md"><p className="font-display text-4xl text-navy">{ids.length + mlsCount}</p><p className="text-sm text-navy"><T>Saved homes</T></p></Link>
           <Link href="/saved" className="rounded-lg border border-silver-dark p-6 hover:shadow-md"><p className="font-display text-4xl text-navy">{items.length}</p><p className="text-sm text-navy"><T>Saved searches</T></p></Link>
         </div>
         <p className="mt-6 text-sm text-navy/65"><T>Your saved homes and searches are kept with your account, so they follow you to any phone or computer.</T></p>

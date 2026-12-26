@@ -1,3 +1,4 @@
+import { cleanMls } from "@/lib/mlsFavs";
 import { hashPassword, ip, limited, sameOrigin, setSessionCookie } from "@/lib/auth";
 import { update, uid, type User } from "@/lib/db";
 
@@ -14,7 +15,7 @@ export async function POST(req: Request) {
   let created: User | null = null;
   await update<User[]>("users", [], (cur) => {
     if (cur.some((u) => u.email === email)) return cur;
-    created = { id: uid(), email, name, hash: hashPassword(password), createdAt: new Date().toISOString(), favs, searches };
+    created = { id: uid(), email, name, hash: hashPassword(password), createdAt: new Date().toISOString(), favs, searches, mls: cleanMls(b?.mls) };
     cur.push(created);
     return cur;
   });
