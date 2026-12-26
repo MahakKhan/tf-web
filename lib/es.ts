@@ -397,3 +397,8 @@ Object.assign(es, {
   "Neighborhood market reports": "Informes de mercado por vecindario",
   "Pick an area to see what is new: live listing counts, asking prices and the newest homes.": "Elija una zona para ver las novedades: propiedades activas, precios de venta solicitados y las casas más recientes.",
 });
+Object.assign(es, {
+  "Homes for sale": "Casas en venta", "New this week": "Nuevas esta semana", "Median asking price": "Precio medio solicitado",
+  "Rentals available": "Alquileres disponibles", "Median asking rent": "Alquiler medio solicitado",
+  "Live MIAMI MLS data for homes and condos currently listed. Asking prices, not sale prices. Deemed reliable but not guaranteed.": "Datos en vivo de MIAMI MLS sobre casas y condominios publicados actualmente. Precios solicitados, no precios de venta. Se consideran fiables, pero no están garantizados.",
+});
