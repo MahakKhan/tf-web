@@ -89,7 +89,7 @@ async function ListingPage({ params }: PageProps<"/listings/[slug]">) {
           <span className="ml-auto flex flex-wrap items-center gap-3">
             {mlsUrl ? <a href={mlsUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-navy px-4 py-2 text-sm font-semibold text-navy hover:bg-navy hover:text-white"><T>View on MLS</T></a> : null}
             <span className="text-2xl font-semibold text-navy">{active ? money(l.price) : l.status}</span>
-            <Heart id={l.id} className="relative border border-silver-dark" />
+            <Heart id={l.id} path={hrefFor(l)} title={l.title} className="relative" bordered />
           </span>
         </div>
         {!active && <p className="mt-4 rounded border border-navy bg-silver px-4 py-3 text-sm font-semibold text-navy"><T>This property is currently off the market and is not available for sale. Contact Tony to hear about similar homes.</T></p>}

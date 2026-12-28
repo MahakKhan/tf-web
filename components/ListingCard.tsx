@@ -20,7 +20,7 @@ export default function ListingCard({ l }: { l: Listing }) {
         )}
       </div>
     </Link>
-    <Heart id={l.id} />
+    <Heart id={l.id} path={hrefFor(l)} title={l.title} />
     </div>
   );
 }

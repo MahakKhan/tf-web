@@ -70,7 +70,7 @@ export default async function Home() {
                 <span className="mt-3 inline-block text-sm font-semibold text-white"><T>View Listing →</T></span>
               </div>
             </Link>
-            <Heart id={l.id} />
+            <Heart id={l.id} path={`/listings/${l.slug}`} title={l.title} />
             </div>
           ))}
         </div>

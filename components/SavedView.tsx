@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useFavs, useMlsFavs, useSavedSearches } from "@/lib/saved";
+import { Share } from "./Share";
 import type { Item } from "./ListingsExplorer";
 
 const money = (p: string | null) => (p ? "$" + Number(p).toLocaleString("en-US") : "Contact for pricing");
@@ -20,24 +21,24 @@ export default function SavedView({ items }: { items: Item[] }) {
       {saved.length + mls.items.length ? (
         <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {saved.map((i) => (
-            <div key={i.id} className="overflow-hidden rounded-lg border border-silver-dark bg-white shadow-sm">
-              <Link href={i.href} className="relative block aspect-[4/3] bg-silver">{i.image && <Image src={i.image} alt={i.title} fill sizes="33vw" className="object-cover" />}</Link>
+            <div key={i.id} className="rounded-lg border border-silver-dark bg-white shadow-sm">
+              <Link href={i.href} className="relative block aspect-[4/3] overflow-hidden rounded-t-lg bg-silver">{i.image && <Image src={i.image} alt={i.title} fill sizes="33vw" className="object-cover" />}</Link>
               <div className="p-5">
                 <p className="text-sm text-navy">{i.city || "South Florida"}</p>
                 <h3 className="mt-1 text-lg text-navy"><Link href={i.href} className="hover:text-navy hover:underline">{i.title}</Link></h3>
                 <p className="mt-1 font-semibold">{money(i.price)}</p>
-                <button onClick={() => toggle(i.id)} className="mt-3 text-sm text-navy/60 underline hover:text-navy">Remove</button>
+                <div className="mt-3 flex items-center justify-between"><button onClick={() => toggle(i.id)} className="text-sm text-navy/60 underline hover:text-navy">Remove</button><Share path={i.href} title={i.title} className="border border-silver-dark" /></div>
               </div>
             </div>
           ))}
           {mls.items.map((h) => (
-            <div key={h.id} className="overflow-hidden rounded-lg border border-silver-dark bg-white shadow-sm">
-              <Link href={`/listings/mls/${h.id}`} className="relative block aspect-[4/3] bg-silver">{/* eslint-disable-next-line @next/next/no-img-element */}{h.photo && <img src={h.photo} alt={h.address} referrerPolicy="no-referrer" className="h-full w-full object-cover" />}</Link>
+            <div key={h.id} className="rounded-lg border border-silver-dark bg-white shadow-sm">
+              <Link href={`/listings/mls/${h.id}`} className="relative block aspect-[4/3] overflow-hidden rounded-t-lg bg-silver">{/* eslint-disable-next-line @next/next/no-img-element */}{h.photo && <img src={h.photo} alt={h.address} referrerPolicy="no-referrer" className="h-full w-full object-cover" />}</Link>
               <div className="p-5">
                 <h3 className="text-lg text-navy"><Link href={`/listings/mls/${h.id}`} className="hover:underline">{h.address}</Link></h3>
                 <p className="mt-1 font-semibold">{h.price ? "$" + h.price.toLocaleString("en-US") + (h.rent ? "/mo" : "") : "Contact for price"}</p>
                 <p className="mt-1 text-[11px] text-navy/50">MLS® {h.mls}{h.office ? ` · Listing courtesy of ${h.office}` : ""}</p>
-                <button onClick={() => mls.toggle(h)} className="mt-3 text-sm text-navy/60 underline hover:text-navy">Remove</button>
+                <div className="mt-3 flex items-center justify-between"><button onClick={() => mls.toggle(h)} className="text-sm text-navy/60 underline hover:text-navy">Remove</button><Share path={`/listings/mls/${h.id}`} title={h.address} className="border border-silver-dark" /></div>
               </div>
             </div>
           ))}

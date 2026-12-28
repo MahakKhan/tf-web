@@ -407,3 +407,4 @@ Object.assign(es, {
   "Waterfront condos": "Condominios frente al agua", "High-end residences on the ocean, bay and Intracoastal.": "Residencias de alta gama frente al océano, la bahía y el Intracoastal.",
   "Waterfront mansions and high-end condos on the water across South Florida.": "Mansiones y condominios de lujo frente al agua en el sur de Florida.",
 });
+Object.assign(es, { "Share this home": "Compartir esta propiedad", "Share": "Compartir", "Link copied": "Enlace copiado" });

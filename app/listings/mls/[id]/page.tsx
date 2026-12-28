@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/listings/mls/[id]
   const { id } = await params;
   const l = await load(id).catch(() => null);
   if (!l) return {};
-  return pageMeta({ noindex: true, title: `${l.address}${l.price ? ` · $${l.price.toLocaleString("en-US")}` : ""}`, description: l.remarks.slice(0, 155) || `${l.address} listing details.`, path: `/listings/mls/${id}` });
+  return pageMeta({ noindex: true, title: `${l.address}${l.price ? ` · $${l.price.toLocaleString("en-US")}` : ""}`, description: l.remarks.slice(0, 155) || `${l.address} listing details.`, path: `/listings/mls/${id}`, image: l.photo || l.photos[0] });
 }
 
 const Row = ({ k, v }: { k: string; v: string | null }) => v ? <div className="flex justify-between gap-4 border-b border-silver py-2.5 text-sm"><dt className="font-semibold text-navy">{k}</dt><dd className="text-right text-navy/75">{v}</dd></div> : null;
@@ -38,7 +38,7 @@ async function Detail({ params }: PageProps<"/listings/mls/[id]">) {
       <div className="mx-auto max-w-7xl px-5 pb-20 pt-6">
         <nav className="text-xs text-navy/60"><Link href="/" className="hover:underline">Home</Link> › <Link href="/listings" className="hover:underline">Property search</Link> › <span className="text-navy">{l.address}</span></nav>
         <h1 className="mt-4 text-3xl text-navy md:text-4xl">{l.address}</h1>
-        <div className="mt-2 flex items-center justify-between gap-4"><p className="text-2xl font-semibold text-navy">{price}</p><MlsHeart home={{ ...l, rent }} className="relative border border-silver-dark" /></div>
+        <div className="mt-2 flex items-center justify-between gap-4"><p className="text-2xl font-semibold text-navy">{price}</p><MlsHeart home={{ ...l, rent }} className="relative" bordered /></div>
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-3">
           <div className="min-w-0 space-y-8 lg:col-span-2">
             <IdxGallery photos={l.photos.length ? l.photos : l.photo ? [l.photo] : []} title={l.address} />
